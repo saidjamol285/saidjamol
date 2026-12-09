@@ -1,0 +1,3370 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SMART BULK 2.0 PREMIUM — Shaxsiy Fitness & Mass Gain Tizimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            emerald: {50:'#fff4ec',100:'#ffe4d0',200:'#ffc8a0',300:'#ffa566',400:'#ff8a3d',500:'#ff6a00',600:'#e65f00',700:'#b84a00',800:'#8a3800',900:'#5c2500',950:'#2e1200'},
+            amber: {300:'#ffd98a',400:'#ffc247',500:'#ffa800',600:'#d98a00'},
+            slate: {200:'#e4e4e7',300:'#d4d4d8',400:'#a0a0ab',500:'#71717a',600:'#52525b',700:'#34343c',800:'#26262d',900:'#17171c',950:'#0b0b0d'},
+            obsidian: '#0b0b0d',
+            card: '#17171c',
+            cardHover: '#212128',
+            emeraldNeon: '#ff6a00',
+            goldAccent: '#ffa800',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #0b0b0d;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 106, 0, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(255, 168, 0, 0.07), transparent 35%);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a31;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff6a00;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(23, 23, 28, 0.95), rgba(18, 18, 22, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 106, 0, 0.22);
+    }
+    .premium-gold-border {
+      border: 1px solid rgba(255, 168, 0, 0.28);
+      box-shadow: 0 12px 30px -12px rgba(255, 168, 0, 0.14);
+    }
+    .tab-active {
+      color: #ff6a00;
+    }
+    .tab-active svg {
+      stroke: #ff6a00;
+      filter: drop-shadow(0 0 6px rgba(255, 106, 0, 0.5));
+    }
+    .muscle-zone {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .muscle-zone:hover {
+      filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 106, 0, 0.6));
+    }
+    .muscle-selected {
+      stroke: #ffa800 !important;
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 10px rgba(255, 168, 0, 0.75));
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+
+    /* ===== SMART BULK Premium theme layer ===== */
+    :root { --sb-orange:#ff6a00; --sb-glass:rgba(255,255,255,.055); }
+    body { background-attachment: fixed; font-feature-settings: 'cv11','ss01'; }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025)) , rgba(23,23,28,.82);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 14px 36px -14px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .glass-card:hover { transform: translateY(-2px); border-color: rgba(255,106,0,.35); box-shadow: 0 18px 40px -14px rgba(255,106,0,.18), inset 0 1px 0 rgba(255,255,255,.08); }
+    button { transition: transform .12s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    button:active { transform: scale(.97); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--sb-orange); outline-offset: 2px; }
+    input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(255,106,0,.7) !important; box-shadow: 0 0 0 3px rgba(255,106,0,.18); }
+    header { box-shadow: 0 1px 0 rgba(255,106,0,.18), 0 12px 30px -20px rgba(0,0,0,.9); }
+    nav.fixed, nav[class*="fixed"] { padding-bottom: env(safe-area-inset-bottom); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    @media print {
+      header, nav, #toastContainer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #17171c !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        color: #17171c !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-10 selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast / Xabar bildirishnoma qutisi -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Yuqori Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0b0b0d]/88 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-amber-500 flex items-center justify-center font-black text-slate-950 text-base shadow-lg shadow-emerald-500/20 shrink-0">
+          2.0
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-extrabold text-sm sm:text-lg tracking-tight text-white truncate">
+              SMART BULK <span class="text-emerald-400">2.0</span> <span class="text-amber-400 text-xs sm:text-sm font-black">PREMIUM</span>
+            </h1>
+            <span id="offlineBadge" class="hidden px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">Oflayn</span>
+          </div>
+          <p id="headerProfileSummary" class="text-[11px] sm:text-xs text-slate-400 truncate">19 yosh • 179 sm • Maqsad: 80.0 kg</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigatsiya -->
+      <nav class="hidden xl:flex items-center gap-1 bg-slate-900/90 p-1 rounded-2xl border border-white/10">
+        <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500/15 text-emerald-400">Asosiy & AI</button>
+        <button onclick="switchTab('nutrition')" data-nav="nutrition" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">Nutrition 2.0</button>
+        <button onclick="switchTab('workout')" data-nav="workout" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">3D Mashqlar</button>
+        <button onclick="switchTab('musclemap')" data-nav="musclemap" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">Muscle Map</button>
+        <button onclick="switchTab('progress')" data-nav="progress" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">Progress 2.0</button>
+        <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">Profil & Eslatma</button>
+      </nav>
+
+      <!-- Tablet / Kichik Desktop menyu -->
+      <div class="hidden sm:flex xl:hidden items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-white/10">
+        <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400">Asosiy</button>
+        <button onclick="switchTab('nutrition')" data-nav="nutrition" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Ovqat</button>
+        <button onclick="switchTab('workout')" data-nav="workout" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">3D</button>
+        <button onclick="switchTab('musclemap')" data-nav="musclemap" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Mushak</button>
+        <button onclick="switchTab('progress')" data-nav="progress" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Grafik</button>
+        <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Profil</button>
+      </div>
+
+      <!-- O'ng tarafdagi tezkor status -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="text-right hidden md:block">
+          <div id="liveClock" class="text-sm font-bold text-white tabular-nums">00:00:00</div>
+          <div id="nextEventHint" class="text-[11px] text-emerald-400 font-medium">Keyingi: 07:00 Nonushta</div>
+        </div>
+        <button onclick="requestNotificationPermission()" id="headerBellBtn" title="Bildirishnomalarni yoqish" class="relative p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-300 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span id="bellDot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Asosiy Kontent Konteyneri -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- ==================== 1. DASHBOARD + AI FITNESS COACH ==================== -->
+    <section id="tab-dashboard" class="tab-section space-y-6 animate-fade-up">
+
+      <!-- Yuqori KPI Kartochkalar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Vazn Maqsadi -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2 gap-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hozirgi Vazn</span>
+            <span id="dashGoalDeltaBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-emerald-500/15 text-emerald-400">+12.0 kg maqsad</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="dashCurrentWeight" class="text-2xl sm:text-3xl font-black text-white">68.0</span>
+            <span id="dashGoalWeightLabel" class="text-xs sm:text-sm text-slate-400 font-semibold">/ 80.0 kg</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="dashWeightBar" class="bg-gradient-to-r from-emerald-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 5%"></div>
+          </div>
+          <p id="dashWeightLeft" class="text-[11px] text-slate-400 mt-2">80.0 kg gacha 12.0 kg qoldi (0%)</p>
+        </div>
+
+        <!-- Kunlik Kaloriya -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2 gap-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kunlik Kaloriya</span>
+            <span id="dashGoalModeBadge" class="text-xs font-bold text-amber-400">Massa</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="dashKcalCurrent" class="text-2xl sm:text-3xl font-black text-white">0</span>
+            <span id="dashKcalTarget" class="text-xs sm:text-sm text-slate-400 font-semibold">/ 3150 kkal</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="dashKcalBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="dashKcalLeft" class="text-[11px] text-slate-400 mt-2">Yana 3150 kkal kerak</p>
+        </div>
+
+        <!-- Suv Balansi -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2 gap-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Suv Balansi</span>
+            <button onclick="addWater(250)" class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500/30 transition">+250 ml</button>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="dashWaterCurrent" class="text-2xl sm:text-3xl font-black text-sky-400">0.00</span>
+            <span id="dashWaterTarget" class="text-xs sm:text-sm text-slate-400 font-semibold">/ 3.25 L</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="dashWaterBar" class="bg-sky-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="dashWaterCount" class="text-[11px] text-slate-400 mt-2">0 stakan (250 ml) ichildi</p>
+        </div>
+
+        <!-- Kunlik Intizom -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2 gap-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kunlik Vazifalar</span>
+            <span id="dashStreakBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-amber-500/15 text-amber-400">🔥 1 kun</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="dashTasksDone" class="text-2xl sm:text-3xl font-black text-white">0</span>
+            <span id="dashTasksTotal" class="text-xs sm:text-sm text-slate-400 font-semibold">/ 6 vazifa</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="dashTasksBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">SMART BULK 2.0 kundalik intizom</p>
+        </div>
+      </div>
+
+      <!-- AI FITNESS COACH PANELI -->
+      <div class="glass-card premium-gold-border rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 font-black text-lg shrink-0">
+              AI
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-lg sm:text-xl font-black text-white">AI Fitness Coach</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  ● Aqlli Tahlil Faol
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                  Mahalliy AI Dvigatel (API-siz)
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Kunlik ovqatlanish, suv, vazn va maqsadingizga asoslangan avtomatik tahlil hamda amaliy tavsiyalar
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="aiFocusSelect" onchange="renderAICoach()" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-xs font-bold text-slate-200 focus:outline-none focus:border-emerald-500">
+              <option value="auto">Maqsadga mos (Avto)</option>
+              <option value="nutrition">Ovqatlanish va kaloriya</option>
+              <option value="workout">Mashg‘ulot va tiklanish</option>
+              <option value="weight">Vazn dinamikasi</option>
+            </select>
+            <button onclick="refreshAICoachAnalysis()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-emerald-500/20">
+              ↻ Natijani Tahlil Qilish
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Holat Xulosasi -->
+        <div id="aiCoachSummaryBox" class="mt-4 p-4 rounded-xl bg-slate-900/90 border border-white/10"></div>
+
+        <!-- AI Tavsiyalar Kartochkalari -->
+        <div id="aiCoachCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4"></div>
+      </div>
+
+      <!-- Makroelementlar Paneli -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Kunlik Makroelementlar Hisoblagichi</h2>
+            <p id="macroSubtitleText" class="text-xs text-slate-400">Profil sozlamalariga ko‘ra avtomatik hisoblangan kunlik me’yor</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchTab('musclemap')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/25 font-bold text-xs transition">
+              Muscle Map
+            </button>
+            <button onclick="switchTab('nutrition')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
+              + Ovqat qo‘shish
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-900/80 border border-white/5 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm font-bold text-emerald-400">Oqsil (Protein)</span>
+              <span id="macroProteinText" class="text-xs font-bold text-white">0 / 145 g</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div id="macroProteinBar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">Mushak tolalarini tiklash va o‘stirish uchun asos</p>
+          </div>
+
+          <div class="bg-slate-900/80 border border-white/5 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm font-bold text-amber-400">Uglevodlar</span>
+              <span id="macroCarbText" class="text-xs font-bold text-white">0 / 425 g</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div id="macroCarbBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">Faol kun davomida energiya va glikogen zaxirasi</p>
+          </div>
+
+          <div class="bg-slate-900/80 border border-white/5 rounded-xl p-4">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm font-bold text-rose-400">Foydali Yog‘lar</span>
+              <span id="macroFatText" class="text-xs font-bold text-white">0 / 95 g</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div id="macroFatBar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">Gormonal muvozanat va kaloriya zichligi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Ustunli Bo'lim: Kun Tartibi Eslatmalari + Kunlik Vazifalar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">07:30 – 00:00 Smart Kun Tartibi</h2>
+              <p class="text-xs text-slate-400">Kun davomida ovqat, suv va tiklanish jadvali</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">Avto-eslatma</span>
+          </div>
+          <div id="timelineContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-white">Kunlik Vazifalar Ro‘yxati</h2>
+              <button onclick="resetDailyTasks()" class="text-xs text-slate-400 hover:text-emerald-400 underline">Yangi kun</button>
+            </div>
+            <div id="dailyChecklist" class="space-y-2.5"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-sky-500/20">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-bold text-white">Suv Ichish Nazorati</h3>
+                <p id="waterTargetDesc" class="text-xs text-slate-400">Maqsad: 3.25 L — muntazam ichish tavsiya etiladi</p>
+              </div>
+              <span id="waterPercentBadge" class="text-sm font-extrabold text-sky-400">0%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4">
+              <button onclick="addWater(250)" class="py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-bold text-xs sm:text-sm transition">
+                +250 ml
+              </button>
+              <button onclick="addWater(500)" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-sky-500/20">
+                +500 ml
+              </button>
+              <button onclick="removeWater(250)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition">
+                -250 ml
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. NUTRITION 2.0 ==================== -->
+    <section id="tab-nutrition" class="tab-section hidden space-y-6 animate-fade-up">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Yangi ovqat qo'shish + Rasm tahlili -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-lg font-bold text-white">Nutrition 2.0 — Ovqat Qo‘shish</h2>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">O‘zbek Bazasi</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Taomni qo‘lda kiriting, o‘zbek taomlari bazasidan qidiring yoki rasm yuklang</p>
+
+            <form id="addFoodForm" onsubmit="handleAddFood(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Taom yoki mahsulot nomi</label>
+                <input type="text" id="foodName" required placeholder="Masalan: 4 ta tuxum + 2 bo‘lak non" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Kaloriya (kkal)</label>
+                  <input type="number" id="foodKcal" required min="1" max="5000" placeholder="550" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Vaqt</label>
+                  <input type="time" id="foodTime" value="12:30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-400 mb-1">Oqsil (g)</label>
+                  <input type="number" id="foodProtein" required min="0" max="300" step="0.5" placeholder="28" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-amber-400 mb-1">Uglevod (g)</label>
+                  <input type="number" id="foodCarbs" required min="0" max="600" step="0.5" placeholder="60" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-rose-400 mb-1">Yog‘ (g)</label>
+                  <input type="number" id="foodFat" required min="0" max="200" step="0.5" placeholder="20" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20 mt-2">
+                + Kunlik Ratsionga Qo‘shish
+              </button>
+            </form>
+
+            <!-- Ovqat rasmini yuklash (Taxminiy tahlil) -->
+            <div class="mt-5 pt-5 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Ovqat Rasmi Orqali Taxminiy Baholash</h3>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold">FAQAT TAXMINIY</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Haqiqiy AI rasm tanish API ulanmagan. Yuklangan rasm asosida kiritilgan yoki tanlangan o‘zbek taomiga ko‘ra <strong class="text-amber-300">faqat taxminiy</strong> ko‘rsatkich chiqariladi.
+              </p>
+
+              <div class="flex items-center gap-2">
+                <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-dashed border-amber-500/40 text-amber-300 text-xs font-bold text-center cursor-pointer transition">
+                  📷 Ovqat Rasmini Tanlash
+                  <input type="file" id="foodPhotoInput" accept="image/*" onchange="handleFoodImageUpload(event)" class="hidden" />
+                </label>
+                <select id="photoHintSelect" class="px-2.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                  <option value="palov">Palov</option>
+                  <option value="lagmon">Lag‘mon</option>
+                  <option value="manti">Manti</option>
+                  <option value="shashlik">Shashlik</option>
+                  <option value="tuxum_non">Tuxum & Non</option>
+                  <option value="tovuq_guruch">Tovuq & Guruch</option>
+                  <option value="moshkichiri">Moshkichiri</option>
+                </select>
+              </div>
+
+              <div id="foodPhotoPreviewBox" class="hidden p-3 rounded-xl bg-slate-900/95 border border-amber-500/30 space-y-2.5">
+                <div class="flex items-center gap-3">
+                  <img id="foodPhotoPreviewImg" src="" alt="Ovqat rasmi" class="w-16 h-16 rounded-xl object-cover border border-white/10 shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-extrabold uppercase text-amber-400">⚠ Taxminiy natija (AI API ulanmagan)</div>
+                    <div id="photoEstimateTitle" class="text-xs font-bold text-white truncate mt-0.5"></div>
+                    <div id="photoEstimateMacros" class="text-[11px] text-slate-300 mt-0.5"></div>
+                  </div>
+                </div>
+                <button type="button" onclick="applyPhotoEstimateToForm()" class="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-xs transition">
+                  Taxminiy qiymatlarni formaga o‘tkazish
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kengaytirilgan O'zbek Taomlari Bazasi -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">O‘zbek Taomlari va Mahsulotlar Bazasi</h3>
+                <p class="text-[11px] text-slate-400">1-bosishda kunlik ovqatga qo‘shing</p>
+              </div>
+              <input type="text" id="foodSearchInput" oninput="renderPresetFoods()" placeholder="Qidirish..." class="w-28 sm:w-36 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div id="presetFoodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Bugungi yeyilgan ovqatlar ro'yxati + Tahrirlanadigan Kunlik Reja -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-white">Bugun Iste‘mol Qilingan Ovqatlar</h2>
+                <p id="nutritionSummaryLine" class="text-xs text-emerald-400 font-semibold mt-0.5">Jami: 0 kkal • 0g Oqsil • 0g Uglevod • 0g Yog‘</p>
+              </div>
+              <button onclick="clearTodaysMeals()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-bold border border-rose-500/20 transition">
+                Ro‘yxatni tozalash
+              </button>
+            </div>
+            <div id="foodLogList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Kunlik Ovqatlanish Rejasini O'zgartirish / Boshqarish -->
+          <div class="glass-card rounded-2xl p-5 border-amber-500/20">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-amber-400">Kunlik Ovqatlanish Rejasi (Tahrirlanuvchi)</h3>
+                <p class="text-xs text-slate-400">Rejadagi bandlarni o‘zgartiring, yangisini qo‘shing yoki bugungi ratsionga yuklang</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="resetDefaultMealPlan()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">
+                  Standart reja
+                </button>
+                <button onclick="loadRecommendedPlan()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                  Hammasini bugunga qo‘shish
+                </button>
+              </div>
+            </div>
+
+            <div id="recommendedPlanList" class="space-y-2 text-xs mb-4"></div>
+
+            <!-- Rejaga yangi ovqat qo'shish -->
+            <form onsubmit="handleAddPlanItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-white/10">
+              <input type="time" id="planTimeInput" value="15:30" required class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs" />
+              <input type="text" id="planNameInput" placeholder="Yangi reja taomi..." required class="sm:col-span-5 px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs" />
+              <input type="number" id="planKcalInput" placeholder="Kkal" min="10" max="3000" required class="sm:col-span-2 px-2.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-white text-xs" />
+              <button type="submit" class="sm:col-span-3 py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-bold text-xs transition">
+                + Rejaga qo‘sh
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 3D WORKOUT TRAINER + REZINA ESPANDER ==================== -->
+    <section id="tab-workout" class="tab-section hidden space-y-6 animate-fade-up">
+
+      <div class="glass-card rounded-2xl p-5 border-emerald-500/20">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">3D WORKOUT TRAINER</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">UY + REZINA ESPANDER</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">35–45 daqiqa</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-white mt-2">A / B / C Mashg‘ulot Tizimi va Vizual Namoyish</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Ko‘krak, yelka, biceps, triceps, orqa, qorin, bilak va <strong class="text-amber-400">rezina espander</strong> mashqlari — har bir mashq uchun 3D-stilizatsiyali animatsion/interaktiv namoyish mavjud.
+            </p>
+          </div>
+
+          <!-- Dam olish taymeri -->
+          <div class="bg-slate-900/95 border border-white/10 rounded-2xl p-4 flex items-center justify-between sm:justify-start gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Setlar aro dam taymeri</div>
+              <div id="restTimerDisplay" class="text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums">01:30</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="startRestTimer(60)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">60s</button>
+              <button onclick="startRestTimer(90)" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">90s</button>
+              <button onclick="stopRestTimer()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 text-xs font-bold">To‘xtat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kunlik Split Tanlash Tugmalari (A / B / C / Espander / Tiklanish) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mt-5 pt-5 border-t border-white/10">
+          <button onclick="selectWorkoutDay('A')" data-wday="A" class="wday-btn p-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-left transition">
+            <div class="text-xs font-bold text-emerald-400">A KUN</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Ko‘krak, Yelka, Triceps</div>
+          </button>
+          <button onclick="selectWorkoutDay('B')" data-wday="B" class="wday-btn p-3 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800 text-left transition">
+            <div class="text-xs font-bold text-slate-400">B KUN</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Orqa, Biceps, Bilak</div>
+          </button>
+          <button onclick="selectWorkoutDay('C')" data-wday="C" class="wday-btn p-3 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800 text-left transition">
+            <div class="text-xs font-bold text-slate-400">C KUN</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Oyoqlar, Qorin, Bilak</div>
+          </button>
+          <button onclick="selectWorkoutDay('BAND')" data-wday="BAND" class="wday-btn p-3 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800 text-left transition">
+            <div class="text-xs font-bold text-amber-400">ESPANDER</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Rezina Espander (To‘liq)</div>
+          </button>
+          <button onclick="selectWorkoutDay('R')" data-wday="R" class="wday-btn col-span-2 sm:col-span-1 p-3 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800 text-left transition">
+            <div class="text-xs font-bold text-sky-400">TIKLANISH</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Cho‘zilish & O‘sish</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mashqlar Kartochkalari -->
+      <div id="workoutExercisesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Mashqni yakunlash tugmasi -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-white">Bugungi mashg‘ulotni tugatdingizmi?</h3>
+          <p class="text-xs text-slate-400">Belgilash orqali kunlik vazifani avtomatik bajarilgan deb belgilang</p>
+        </div>
+        <button onclick="completeTodaysWorkout()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition">
+          ✓ Mashg‘ulotni Yakunlash
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MUSCLE MAP (INTERAKTIV TANA XARITASI) ==================== -->
+    <section id="tab-musclemap" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Interaktiv Anatomiya</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Muscle Map — Old va Orqa Mushak Guruhlari</h2>
+            <p class="text-xs text-slate-400 mt-1">Tanadagi istalgan mushak sohasini bosing — shu mushakka mos mashqlar, setlar va texnika ochiladi</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="setMuscleView('front')" id="btnFrontView" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition">Old Ko‘rinish</button>
+            <button onclick="setMuscleView('back')" id="btnBackView" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">Orqa Ko‘rinish</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Interaktiv SVG Tana Xaritasi -->
+          <div class="lg:col-span-5 bg-slate-950/90 rounded-2xl border border-white/10 p-4 flex flex-col items-center">
+            <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+              <button onclick="selectMuscleGroup('chest')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Ko‘krak</button>
+              <button onclick="selectMuscleGroup('shoulders')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Yelka</button>
+              <button onclick="selectMuscleGroup('biceps')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Biceps</button>
+              <button onclick="selectMuscleGroup('triceps')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Triceps</button>
+              <button onclick="selectMuscleGroup('back')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Orqa</button>
+              <button onclick="selectMuscleGroup('abs')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Qorin</button>
+              <button onclick="selectMuscleGroup('forearms')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Bilak</button>
+              <button onclick="selectMuscleGroup('legs')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-[11px] font-bold text-emerald-300">Oyoq</button>
+            </div>
+
+            <!-- OLD KO'RINISH SVG -->
+            <svg id="muscleMapFrontSvg" viewBox="0 0 260 420" class="w-64 sm:w-72 h-auto select-none">
+              <circle cx="130" cy="42" r="22" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+              <rect x="119" y="62" width="22" height="16" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <ellipse id="m-front-shoulders-l" onclick="selectMuscleGroup('shoulders')" cx="88" cy="92" rx="18" ry="13" fill="#ff6a00" fill-opacity="0.45" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-front-shoulders-r" onclick="selectMuscleGroup('shoulders')" cx="172" cy="92" rx="18" ry="13" fill="#ff6a00" fill-opacity="0.45" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <path id="m-front-chest-l" onclick="selectMuscleGroup('chest')" d="M96 86 Q112 80 128 88 L128 122 Q108 124 94 112 Z" fill="#ff6a00" fill-opacity="0.55" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <path id="m-front-chest-r" onclick="selectMuscleGroup('chest')" d="M164 86 Q148 80 132 88 L132 122 Q152 124 166 112 Z" fill="#ff6a00" fill-opacity="0.55" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-front-abs" onclick="selectMuscleGroup('abs')" x="108" y="126" width="44" height="68" rx="8" fill="#ffa800" fill-opacity="0.35" stroke="#ffa800" stroke-width="1.8" class="muscle-zone"/>
+              <line x1="130" y1="128" x2="130" y2="192" stroke="#ffa800" stroke-opacity="0.5" stroke-width="1.5"/>
+              <line x1="110" y1="148" x2="150" y2="148" stroke="#ffa800" stroke-opacity="0.5" stroke-width="1.5"/>
+              <line x1="110" y1="170" x2="150" y2="170" stroke="#ffa800" stroke-opacity="0.5" stroke-width="1.5"/>
+              <ellipse id="m-front-biceps-l" onclick="selectMuscleGroup('biceps')" cx="74" cy="128" rx="11" ry="22" fill="#ff6a00" fill-opacity="0.5" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-front-biceps-r" onclick="selectMuscleGroup('biceps')" cx="186" cy="128" rx="11" ry="22" fill="#ff6a00" fill-opacity="0.5" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-front-forearms-l" onclick="selectMuscleGroup('forearms')" cx="64" cy="176" rx="9" ry="24" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-front-forearms-r" onclick="selectMuscleGroup('forearms')" cx="196" cy="176" rx="9" ry="24" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-front-legs-l" onclick="selectMuscleGroup('legs')" x="94" y="202" width="32" height="105" rx="12" fill="#ff6a00" fill-opacity="0.4" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-front-legs-r" onclick="selectMuscleGroup('legs')" x="134" y="202" width="32" height="105" rx="12" fill="#ff6a00" fill-opacity="0.4" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-front-calves-l" onclick="selectMuscleGroup('legs')" x="98" y="318" width="24" height="72" rx="10" fill="#ff6a00" fill-opacity="0.3" stroke="#ff6a00" stroke-width="1.5" class="muscle-zone"/>
+              <rect id="m-front-calves-r" onclick="selectMuscleGroup('legs')" x="138" y="318" width="24" height="72" rx="10" fill="#ff6a00" fill-opacity="0.3" stroke="#ff6a00" stroke-width="1.5" class="muscle-zone"/>
+              <text x="130" y="412" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">OLD KO‘RINISH (FRONT)</text>
+            </svg>
+
+            <!-- ORQA KO'RINISH SVG -->
+            <svg id="muscleMapBackSvg" viewBox="0 0 260 420" class="w-64 sm:w-72 h-auto select-none hidden">
+              <circle cx="130" cy="42" r="22" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+              <rect x="119" y="62" width="22" height="16" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <ellipse id="m-back-shoulders-l" onclick="selectMuscleGroup('shoulders')" cx="88" cy="92" rx="18" ry="13" fill="#ff6a00" fill-opacity="0.45" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-back-shoulders-r" onclick="selectMuscleGroup('shoulders')" cx="172" cy="92" rx="18" ry="13" fill="#ff6a00" fill-opacity="0.45" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <path id="m-back-back" onclick="selectMuscleGroup('back')" d="M95 84 L165 84 L154 176 L106 176 Z" fill="#ff6a00" fill-opacity="0.52" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-back-triceps-l" onclick="selectMuscleGroup('triceps')" cx="74" cy="128" rx="11" ry="22" fill="#ffa800" fill-opacity="0.45" stroke="#ffa800" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-back-triceps-r" onclick="selectMuscleGroup('triceps')" cx="186" cy="128" rx="11" ry="22" fill="#ffa800" fill-opacity="0.45" stroke="#ffa800" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-back-forearms-l" onclick="selectMuscleGroup('forearms')" cx="64" cy="176" rx="9" ry="24" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8" class="muscle-zone"/>
+              <ellipse id="m-back-forearms-r" onclick="selectMuscleGroup('forearms')" cx="196" cy="176" rx="9" ry="24" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-back-legs-l" onclick="selectMuscleGroup('legs')" x="94" y="186" width="32" height="120" rx="12" fill="#ff6a00" fill-opacity="0.4" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-back-legs-r" onclick="selectMuscleGroup('legs')" x="134" y="186" width="32" height="120" rx="12" fill="#ff6a00" fill-opacity="0.4" stroke="#ff6a00" stroke-width="1.8" class="muscle-zone"/>
+              <rect id="m-back-calves-l" onclick="selectMuscleGroup('legs')" x="98" y="318" width="24" height="72" rx="10" fill="#ff6a00" fill-opacity="0.3" stroke="#ff6a00" stroke-width="1.5" class="muscle-zone"/>
+              <rect id="m-back-calves-r" onclick="selectMuscleGroup('legs')" x="138" y="318" width="24" height="72" rx="10" fill="#ff6a00" fill-opacity="0.3" stroke="#ff6a00" stroke-width="1.5" class="muscle-zone"/>
+              <text x="130" y="412" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">ORQA KO‘RINISH (BACK)</text>
+            </svg>
+          </div>
+
+          <!-- Tanlangan Mushak Guruhi Mashqlari -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-amber-400">Tanlangan Soha</span>
+                  <h3 id="selectedMuscleTitle" class="text-xl font-black text-white mt-0.5">Ko‘krak Mushaklari</h3>
+                </div>
+                <button onclick="switchTab('workout')" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 font-bold text-xs border border-emerald-500/30 transition">
+                  3D Mashqlarga o‘tish →
+                </button>
+              </div>
+              <p id="selectedMuscleDesc" class="text-xs text-slate-400 mt-1.5"></p>
+            </div>
+
+            <div id="muscleExercisesContainer" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROGRESS 2.0 (GRAFIK, HISOBOTLAR, SAQLASH) ==================== -->
+    <section id="tab-progress" class="tab-section hidden space-y-6 animate-fade-up">
+
+      <!-- Vazn Maqsadi Katta Paneli -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Progress 2.0 • Transformatsiya</span>
+            <h2 id="progressGoalHeading" class="text-xl sm:text-2xl font-black text-white mt-0.5">68.0 kg → 80.0 kg (+12.0 kg Maqsad)</h2>
+            <p class="text-xs text-slate-400 mt-1">Xavfsiz va barqaror o‘sish tavsiyasi: haftasiga +0.3 – 0.6 kg</p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-900/90 px-4 py-3 rounded-2xl border border-white/10">
+            <div>
+              <div class="text-[11px] text-slate-400">BMI</div>
+              <div id="bmiValue" class="text-lg font-black text-white">21.2</div>
+            </div>
+            <div class="h-8 w-px bg-white/10"></div>
+            <div>
+              <div class="text-[11px] text-slate-400">O‘zgarish</div>
+              <div id="gainedWeightStat" class="text-lg font-black text-amber-400">+0.0 kg</div>
+            </div>
+            <div class="h-8 w-px bg-white/10"></div>
+            <div>
+              <div class="text-[11px] text-slate-400">Bajarilish</div>
+              <div id="goalCompletionStat" class="text-lg font-black text-emerald-400">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pt-1">
+          <div class="flex justify-between text-xs font-bold mb-2">
+            <span id="progressStartLabel" class="text-slate-400">Start: 68.0 kg</span>
+            <span id="progressPercentLabel" class="text-emerald-400 text-sm">0% bajarildi</span>
+            <span id="progressTargetLabel" class="text-amber-400">Maqsad: 80.0 kg</span>
+          </div>
+          <div class="w-full h-4 bg-slate-900 rounded-full p-1 border border-white/10 overflow-hidden">
+            <div id="mainGoalProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-700" style="width: 2%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vazn Kiritish va Grafik -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white mb-1">Bugungi Vaznni Kiritish</h3>
+            <p class="text-xs text-slate-400 mb-4">Ertalabki o‘lchov eng aniq natijani beradi</p>
+
+            <form onsubmit="handleAddWeight(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Vazningiz (kg)</label>
+                <input type="number" id="weightInput" required step="0.1" min="35" max="200" placeholder="68.5" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/10 text-white text-lg font-bold focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Sana</label>
+                <input type="date" id="weightDateInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+                Vaznni Saqlash
+              </button>
+            </form>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">So‘nggi O‘lchovlar</h4>
+            <div id="weightHistoryList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">Vazn O‘zgarish Grafigi</h3>
+              <p class="text-xs text-slate-400">Yashil chiziq — vazn tarixi • Oltin chiziq — maqsad vazn</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Jonli Grafik</span>
+          </div>
+          <div id="chartContainer" class="relative w-full flex-1 min-h-[280px] bg-slate-900/60 rounded-xl border border-white/5 p-2">
+            <canvas id="weightChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Haftalik va Oylik Hisobotlar + Rasm / PDF Saqlash -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-black text-white">Haftalik va Oylik Hisobotlar</h3>
+            <p class="text-xs text-slate-400">Natijalarni tahlil qiling va rasm (PNG) yoki PDF ko‘rinishida saqlang</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="downloadProgressReportImage()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-emerald-500/20">
+              🖼 Rasm (PNG) Qilib Saqlash
+            </button>
+            <button onclick="saveProgressReportPDF()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-amber-500/20">
+              📄 PDF / Chop Etish
+            </button>
+          </div>
+        </div>
+
+        <div id="reportsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PROFIL, HISOB-KITOBLAR, BILDIRISHNOMA & SAQLASH ==================== -->
+    <section id="tab-settings" class="tab-section hidden space-y-6 animate-fade-up">
+
+      <!-- Profil va Kaloriya/Makro Sozlamalari -->
+      <div class="glass-card premium-gold-border rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Shaxsiy Profil va Me’yorlar</span>
+            <h2 class="text-xl font-black text-white mt-0.5">Yosh, Bo‘y, Vazn va Maqsadni Sozlash</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              O‘zgartirilganda kunlik kaloriya, oqsil, uglevod, yog‘ va suv me’yorlari xavfsiz tamoyillar asosida qayta hisoblanadi
+            </p>
+          </div>
+          <button onclick="resetProfileToDefault80()" class="self-start sm:self-auto px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-white/10 transition">
+            Standart (80 kg) tiklash
+          </button>
+        </div>
+
+        <form id="profileSettingsForm" onsubmit="handleSaveProfileSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Yosh (yil)</label>
+            <input type="number" id="profAge" min="14" max="85" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm font-bold focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Bo‘y (sm)</label>
+            <input type="number" id="profHeight" min="130" max="230" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm font-bold focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Hozirgi vazn (kg)</label>
+            <input type="number" id="profCurrentWeight" step="0.1" min="35" max="200" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm font-bold focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-amber-400 mb-1">Maqsad vazn (kg)</label>
+            <input type="number" id="profGoalWeight" step="0.1" min="40" max="200" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-amber-500/30 text-white text-sm font-bold focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emerald-400 mb-1">Kunlik faollik</label>
+            <select id="profActivity" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs font-bold focus:outline-none focus:border-emerald-500">
+              <option value="1.35">Yengil (o‘qish/ofis)</option>
+              <option value="1.55">O‘rtacha faol</option>
+              <option value="1.72">Yuqori faol (kun bo‘yi harakat)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <p id="safeRecommendationHint" class="text-xs text-emerald-300/90"></p>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 shrink-0">
+              ✓ Profil va Me’yorlarni Saqlash
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Real Bildirishnomalar Sozlamalari -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-white">Bildirishnomalar va Eslatmalar Tizimi</h2>
+              <p class="text-xs text-slate-400 mt-1">Ovqat, suv va mashq vaqti kelganda avtomatik ogohlantirish</p>
+            </div>
+            <span id="notifStatusBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-bold">Tekshirilmoqda</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2 text-xs text-slate-300 leading-relaxed">
+            <p><strong class="text-emerald-400">1. Brauzer / Ilova ichida:</strong> Quyidagi tugmani bossangiz, ilova ochiq yoki fonda turganda belgilangan vaqtlarda ovozli va ekran bildirishnomasi chiqadi.</p>
+            <p><strong class="text-amber-400">2. Ilova yopiq bo‘lganda ham ishlashi uchun:</strong> Pastdagi <strong>"Taqvimga Eslatmalarni Yuklash (.ics)"</strong> tugmasini bosib, eslatmalarni telefoningiz taqvimiga qo‘shing.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="requestNotificationPermission()" class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+              🔔 Bildirishnomalarni Yoqish
+            </button>
+            <button onclick="sendTestNotification()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-white/10 transition">
+              🔊 Test Bildirishnoma Yuborish
+            </button>
+          </div>
+
+          <button onclick="downloadCalendarICS()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg shadow-amber-500/20">
+            📅 Barcha Eslatmalarni Telefon/PC Taqvimga Saqlash (.ics)
+          </button>
+
+          <div class="pt-3 border-t border-white/10">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Avtomatik Eslatma Vaqtlari</h3>
+            <div id="reminderTogglesList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Oflayn Rejim va Ma'lumotlarni Saqlash -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-white">Ma’lumotlarni Saqlash va Oflayn Ishlash</h2>
+            <p class="text-xs text-slate-400 mt-1">Barcha natijalaringiz qurilmangiz xotirasida (<code>smart_bulk_80kg_v1</code>) saqlanadi</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
+              <div class="text-xs text-slate-400">Saqlash Holati</div>
+              <div class="text-sm font-extrabold text-emerald-400 mt-1">✓ LocalStorage Faol</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
+              <div class="text-xs text-slate-400">Oflayn Kesh (PWA)</div>
+              <div id="swStatusText" class="text-sm font-extrabold text-emerald-400 mt-1">✓ Tayyor</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+            <h3 class="text-sm font-bold text-white">Zaxira Nusxa (Backup)</h3>
+            <p class="text-xs text-slate-400">Ma’lumotlarni xavfsiz saqlash yoki boshqa qurilmaga ko‘chirish uchun JSON zaxira faylidan foydalaning.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="exportUserData()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold text-xs border border-emerald-500/30 transition">
+                ⬇ Ma’lumotlarni Yuklab Olish (.json)
+              </button>
+              <label class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs border border-amber-500/30 transition text-center cursor-pointer">
+                ⬆ Zaxira Faylni Tiklash
+                <input type="file" accept=".json" onchange="importUserData(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-2 text-xs text-slate-300">
+            <h3 class="text-sm font-bold text-emerald-400">📲 Android va iPhone Brauzerida O‘rnatish:</h3>
+            <p><strong>Android (Chrome):</strong> Yuqori o‘ngdagi <strong>⋮</strong> → <em>"Asosiy ekranga qo‘shish"</em> ni bosing.</p>
+            <p><strong>iPhone (Safari):</strong> Pastdagi <strong>Ulashish</strong> → <em>"Ekran 'Domoy' ga qo‘shish"</em> ni tanlang.</p>
+            <p><strong>Oflayn rejim:</strong> Faylni ochganingizdan so‘ng internet uzilsa ham barcha mahalliy funksiyalar ishlayveradi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobil Pastki Navigatsiya Paneli -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b101d]/95 backdrop-blur-xl border-t border-white/10 px-1.5 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchTab('dashboard')" data-mnav="dashboard" class="mnav-btn tab-active flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Asosiy
+      </button>
+      <button onclick="switchTab('nutrition')" data-mnav="nutrition" class="mnav-btn text-slate-400 flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        Ovqat
+      </button>
+      <button onclick="switchTab('workout')" data-mnav="workout" class="mnav-btn text-slate-400 flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        3D
+      </button>
+      <button onclick="switchTab('musclemap')" data-mnav="musclemap" class="mnav-btn text-slate-400 flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Mushak
+      </button>
+      <button onclick="switchTab('progress')" data-mnav="progress" class="mnav-btn text-slate-400 flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+        Grafik
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'smart_bulk_80kg_v1';
+
+    // Mahalliy sana (UTC emas): tungi 00:00-05:00 oralig'ida kun xato hisoblanmasligi uchun
+    function localDate(d = new Date()) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    // Foydalanuvchi matnini HTMLga xavfsiz qo'yish (XSS himoyasi)
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function restSeconds(txt) {
+      const n = parseInt(txt, 10);
+      return n > 0 && n <= 600 ? n : 90;
+    }
+    // Yangi kun boshlanganda kunlik ma'lumotlarni tiklash (streak faqat ketma-ket kunlar uchun)
+    function applyDayRollover(s) {
+      const today = localDate();
+      if (s.lastActiveDate === today) return s;
+      const yesterday = localDate(new Date(Date.now() - 86400000));
+      const doneEnough = Array.isArray(s.dailyTasks) && s.dailyTasks.filter(t => t.done).length >= 4;
+      s.streak = (s.lastActiveDate === yesterday && doneEnough) ? (s.streak || 1) + 1 : 1;
+      s.lastActiveDate = today;
+      s.meals = [];
+      s.waterMl = 0;
+      s.completedExercises = {};
+      s.triggeredToday = {};
+      if (Array.isArray(s.dailyTasks)) s.dailyTasks.forEach(t => t.done = false);
+      return s;
+    }
+    function sanitizeImported(imp) {
+      const def = getDefaultState();
+      const s = { ...def };
+      if (imp.profile && typeof imp.profile === 'object') s.profile = { ...def.profile, ...imp.profile };
+      if (Array.isArray(imp.meals)) s.meals = imp.meals.filter(m => m && typeof m.name === 'string' && Number.isFinite(Number(m.kcal)));
+      if (Array.isArray(imp.mealPlan)) s.mealPlan = imp.mealPlan.filter(m => m && typeof m.name === 'string' && /^\d{2}:\d{2}$/.test(m.time));
+      if (Array.isArray(imp.weightHistory)) s.weightHistory = imp.weightHistory.filter(w => w && /^\d{4}-\d{2}-\d{2}$/.test(w.date) && Number.isFinite(w.weight) && w.weight > 20 && w.weight < 300);
+      if (Array.isArray(imp.dailyTasks)) s.dailyTasks = imp.dailyTasks.filter(t => t && typeof t.id === 'string' && typeof t.text === 'string');
+      if (Array.isArray(imp.reminders)) s.reminders = imp.reminders.filter(r => r && typeof r.id === 'string' && /^\d{2}:\d{2}$/.test(r.time) && typeof r.title === 'string');
+      if (!s.mealPlan.length) s.mealPlan = def.mealPlan;
+      if (!s.weightHistory.length) s.weightHistory = def.weightHistory;
+      if (!s.dailyTasks.length) s.dailyTasks = def.dailyTasks;
+      if (!s.reminders.length) s.reminders = def.reminders;
+      s.weightHistory.sort((a, b) => a.date.localeCompare(b.date));
+      s.currentWeight = s.weightHistory[s.weightHistory.length - 1].weight;
+      s.profile.currentWeight = s.currentWeight;
+      if (Number.isFinite(imp.waterMl)) s.waterMl = Math.max(0, imp.waterMl);
+      if (Number.isFinite(imp.streak)) s.streak = Math.max(1, imp.streak);
+      if (imp.completedExercises && typeof imp.completedExercises === 'object') s.completedExercises = imp.completedExercises;
+      if (typeof imp.lastActiveDate === 'string') s.lastActiveDate = imp.lastActiveDate;
+      s.triggeredToday = {};
+      s.targets = calculateSafeTargets(s.profile);
+      return applyDayRollover(s);
+    }
+
+    function calculateSafeTargets(profile) {
+      const age = Math.min(85, Math.max(14, Number(profile.age) || 19));
+      const heightCm = Math.min(230, Math.max(130, Number(profile.heightCm) || 179));
+      const currentWeight = Math.min(200, Math.max(35, Number(profile.currentWeight) || 68.0));
+      const goalWeight = Math.min(200, Math.max(40, Number(profile.goalWeight) || 80.0));
+      const activityFactor = Number(profile.activityFactor) || 1.72;
+
+      const bmr = 10 * currentWeight + 6.25 * heightCm - 5 * age + 5;
+      const tdee = bmr * activityFactor;
+
+      const diff = goalWeight - currentWeight;
+      let adjustment = 0;
+      let modeLabel = 'Muvozanat';
+
+      if (diff > 0.5) {
+        adjustment = diff >= 5 ? 450 : 350;
+        modeLabel = `Massa (+${adjustment})`;
+      } else if (diff < -0.5) {
+        adjustment = Math.abs(diff) >= 5 ? -450 : -350;
+        modeLabel = `Sog'lom kamayish (${adjustment})`;
+      } else {
+        adjustment = 0;
+        modeLabel = 'Vaznni saqlash';
+      }
+
+      const rawKcal = Math.round(tdee + adjustment);
+      const kcal = Math.min(4200, Math.max(1650, rawKcal));
+
+      const protein = Math.min(220, Math.max(85, Math.round(currentWeight * 2.05)));
+      const fat = Math.min(130, Math.max(45, Math.round((kcal * 0.26) / 9)));
+      const carbs = Math.max(120, Math.round((kcal - (protein * 4 + fat * 9)) / 4));
+      const waterMl = Math.min(4500, Math.max(2500, Math.round((currentWeight * 46) / 50) * 50));
+
+      return { kcal, protein, carbs, fat, waterMl, modeLabel };
+    }
+
+    function getDefaultMealPlan() {
+      return [
+        { time: '07:00', name: 'Nonushta: 4 tuxum + 80g yulaf bo‘tqasi + 1 banan', kcal: 780, protein: 38, carbs: 98, fat: 25 },
+        { time: '10:30', name: 'Sumkadagi tamaddi: 2 banan + 60g yong‘oq-mayiz', kcal: 520, protein: 11, carbs: 74, fat: 22 },
+        { time: '13:30', name: 'Tushlik: 250g guruch/grechka + 160g tovuq/go‘sht + salat', kcal: 760, protein: 46, carbs: 96, fat: 18 },
+        { time: '17:30', name: 'Kechki tamaddi: 300ml kefir + 2 ta sendvich (pishloq/go‘sht)', kcal: 540, protein: 24, carbs: 64, fat: 20 },
+        { time: '21:00', name: 'Tashqarida kechki ovqat: 1 porsiya ovqat + non', kcal: 550, protein: 26, carbs: 75, fat: 15 },
+        { time: '00:15', name: 'Uyqudan oldin: 150g tvorog + 200ml iliq sut', kcal: 310, protein: 31, carbs: 18, fat: 11 }
+      ];
+    }
+
+    function getDefaultState() {
+      const today = localDate();
+      const profile = {
+        age: 19,
+        heightCm: 179,
+        startWeight: 68.0,
+        currentWeight: 68.0,
+        goalWeight: 80.0,
+        activityFactor: 1.72
+      };
+      return {
+        lastActiveDate: today,
+        profile: profile,
+        targets: calculateSafeTargets(profile),
+        currentWeight: 68.0,
+        weightHistory: [
+          { date: today, weight: 68.0 }
+        ],
+        meals: [],
+        mealPlan: getDefaultMealPlan(),
+        waterMl: 0,
+        streak: 1,
+        selectedWorkoutDay: 'A',
+        selectedMuscle: 'chest',
+        aiCoachSeed: 1,
+        completedExercises: {},
+        dailyTasks: [
+          { id: 't1', text: '07:00 Nonushta va olib ketishga tamaddi tayyorlash', done: false },
+          { id: 't2', text: 'Kunlik kaloriya va oqsil me’yorini bajarish', done: false },
+          { id: 't3', text: 'Kunlik toza suv me’yorini ichish', done: false },
+          { id: 't4', text: 'Mashg‘ulotni bajarish (yoki tiklanish kuni)', done: false },
+          { id: 't5', text: 'Kechki oqsil (tvorog/sut) qabul qilish', done: false },
+          { id: 't6', text: 'Kamida 7 soat sifatli uyquga yotish', done: false }
+        ],
+        reminders: [
+          { id: 'r1', time: '06:40', title: 'Uyg‘onish & 1 stakan suv', desc: 'Ertalabki uyg‘onish va cho‘zilish mashqlari', enabled: true },
+          { id: 'r2', time: '07:00', title: '1-Ovqat: Nonushta', desc: '4 tuxum, yulaf bo‘tqasi, banan. Sumkaga tamaddi soling!', enabled: true },
+          { id: 'r3', time: '10:30', title: '2-Ovqat: Olib ketilgan tamaddi', desc: 'Yong‘oq + banan + sendvich yoki uy geyneri + suv', enabled: true },
+          { id: 'r4', time: '13:30', title: '3-Ovqat: To‘yimli Tushlik', desc: 'Guruch/grechka + tovuq yoki mol go‘shti + salat', enabled: true },
+          { id: 'r5', time: '17:00', title: '4-Ovqat: Kechki tamaddi', desc: 'Kefir/sut + bulochka yoki yong‘oq-mayiz + suv', enabled: true },
+          { id: 'r6', time: '20:30', title: '5-Ovqat: Kechki ovqat', desc: 'Tashqarida oqsilli taom + suv ichish', enabled: true },
+          { id: 'r7', time: '00:05', title: 'Uyga qaytish & Mashq / Tvorog vaqti', desc: 'Mashq kuni bo‘lsa mashq, so‘ng 150g tvorog + sut', enabled: true }
+        ],
+        triggeredToday: {}
+      };
+    }
+
+    function loadState() {
+      const def = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+        applyDayRollover(parsed);
+
+        const mergedProfile = { ...def.profile, ...(parsed.profile || {}) };
+        if (typeof parsed.currentWeight === 'number') {
+          mergedProfile.currentWeight = parsed.currentWeight;
+        }
+        const computedTargets = calculateSafeTargets(mergedProfile);
+
+        return {
+          ...def,
+          ...parsed,
+          profile: mergedProfile,
+          targets: computedTargets,
+          mealPlan: Array.isArray(parsed.mealPlan) && parsed.mealPlan.length > 0 ? parsed.mealPlan : def.mealPlan,
+          weightHistory: Array.isArray(parsed.weightHistory) && parsed.weightHistory.length > 0 ? parsed.weightHistory : def.weightHistory,
+          dailyTasks: Array.isArray(parsed.dailyTasks) && parsed.dailyTasks.length > 0 ? parsed.dailyTasks : def.dailyTasks,
+          reminders: Array.isArray(parsed.reminders) && parsed.reminders.length > 0 ? parsed.reminders : def.reminders
+        };
+      } catch (e) {
+        console.error('Saqlangan ma’lumotni o‘qishda xato:', e);
+        return def;
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Xotiraga saqlashda xatolik yuz berdi', 'error');
+      }
+    }
+
+    const PRESET_FOODS = [
+      { name: '4 ta qaynatilgan/qovurilgan tuxum + 2 non', kcal: 460, protein: 28, carbs: 36, fat: 22 },
+      { name: 'Yulaf bo‘tqasi (100g) + sut + 1 banan', kcal: 540, protein: 18, carbs: 88, fat: 12 },
+      { name: 'Uy Geyneri (Sut 300ml + Banan + Yulaf + Yong‘oq)', kcal: 680, protein: 24, carbs: 85, fat: 26 },
+      { name: 'Tovuq ko‘kragi (150g) + Guruch (200g pishgan)', kcal: 520, protein: 42, carbs: 68, fat: 6 },
+      { name: 'Mol go‘shtli palov (1 porsiya ~300g)', kcal: 720, protein: 28, carbs: 82, fat: 30 },
+      { name: 'Qovurma lag‘mon (1 porsiya)', kcal: 640, protein: 26, carbs: 78, fat: 24 },
+      { name: 'Suyuq lag‘mon (1 kosa)', kcal: 470, protein: 21, carbs: 58, fat: 16 },
+      { name: 'Manti (5 dona, mol go‘shtli)', kcal: 560, protein: 25, carbs: 64, fat: 22 },
+      { name: 'Mol go‘shti shashlik (2 six) + piyoz/non', kcal: 510, protein: 38, carbs: 34, fat: 24 },
+      { name: 'Moshkichiri (1 porsiya)', kcal: 450, protein: 20, carbs: 66, fat: 11 },
+      { name: 'Mastova + qatiq + 1 bo‘lak non', kcal: 430, protein: 19, carbs: 56, fat: 14 },
+      { name: 'Somsa (go‘shtli, 2 dona)', kcal: 540, protein: 20, carbs: 58, fat: 25 },
+      { name: 'Yong‘oq va mayiz aralashmasi (70g)', kcal: 380, protein: 9, carbs: 34, fat: 24 },
+      { name: 'Tvorog 5% (180g) + 1 choy qoshiq asal', kcal: 260, protein: 30, carbs: 14, fat: 9 },
+      { name: '2 ta Banan + 250ml Sut/Kefir', kcal: 340, protein: 11, carbs: 58, fat: 7 },
+      { name: 'Grechka (200g pishgan) + 150g go‘sht', kcal: 490, protein: 37, carbs: 52, fat: 14 }
+    ];
+
+    const PHOTO_ESTIMATE_MAP = {
+      palov: { name: 'Taxminiy: O‘zbek palovi (1 porsiya)', kcal: 700, protein: 27, carbs: 80, fat: 29 },
+      lagmon: { name: 'Taxminiy: Lag‘mon (1 porsiya)', kcal: 580, protein: 24, carbs: 68, fat: 21 },
+      manti: { name: 'Taxminiy: Manti (5 dona)', kcal: 550, protein: 25, carbs: 62, fat: 22 },
+      shashlik: { name: 'Taxminiy: Go‘sht shashlik + non', kcal: 520, protein: 36, carbs: 36, fat: 24 },
+      tuxum_non: { name: 'Taxminiy: Tuxum va non nonushtasi', kcal: 460, protein: 26, carbs: 40, fat: 20 },
+      tovuq_guruch: { name: 'Taxminiy: Tovuq va guruch porsiyasi', kcal: 520, protein: 40, carbs: 66, fat: 8 },
+      moshkichiri: { name: 'Taxminiy: Moshkichiri (1 porsiya)', kcal: 450, protein: 20, carbs: 66, fat: 11 }
+    };
+
+    let latestPhotoEstimate = null;
+
+    /* ================================================================
+       MASHQ HARAKAT NAMOYISHI
+       2D skelet (FK/IK) + SMIL animatsiya. Har bir mashqning o‘z poza va
+       jihozlari (stul, stol, espander, ryukzak...) bor — hammasi alohida.
+       ================================================================ */
+    const SEG = { torso: 40, neck: 17, thigh: 34, shin: 33, uarm: 24, farm: 24, hand: 10 };
+    const VIS_EQ = '#a3e635';
+    const VIS_CYCLE = 4.8;
+    const VIS_DEFVB = [-6, 176];
+    const _rad = a => a * Math.PI / 180;
+    const _dir = (a, l) => [Math.cos(_rad(a)) * l, Math.sin(_rad(a)) * l];
+    const _add = (p, v) => [p[0] + v[0], p[1] + v[1]];
+    const _mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const _lerp2 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const _ease = t => t * t * (3 - 2 * t);
+
+    // Primitivlar: {tag, n:{raqamli atributlar}, s:'statik atributlar'}
+    const vL = (x1, y1, x2, y2, s) => ({ tag: 'line', n: { x1, y1, x2, y2 }, s });
+    const vC = (cx, cy, r, s) => ({ tag: 'circle', n: { cx, cy, r }, s });
+    const vR = (x, y, width, height, s) => ({ tag: 'rect', n: { x, y, width, height }, s });
+    const vT = (x, y, txt, s) => ({ tag: 'text', n: { x, y }, s, txt });
+    const lnS = (c, w, op) => `stroke="${c}" stroke-width="${w}" stroke-linecap="round"` + (op ? ` stroke-opacity="${op}"` : '');
+    const segL = (a, b, c, w, op) => vL(a[0], a[1], b[0], b[1], lnS(c, w, op));
+
+    // Ikki bo‘g‘inli teskari kinematika (tirsak/tizza)
+    function ik2(A, T, l1, l2, bend) {
+      const dx = T[0] - A[0], dy = T[1] - A[1];
+      const d = Math.hypot(dx, dy) || 0.001;
+      const dd = Math.min(l1 + l2 - 0.05, Math.max(Math.abs(l1 - l2) + 0.5, d));
+      const ux = dx / d, uy = dy / d;
+      const a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd);
+      const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+      return {
+        mid: [A[0] + ux * a - uy * h * bend, A[1] + uy * a + ux * h * bend],
+        end: [A[0] + ux * dd, A[1] + uy * dd]
+      };
+    }
+
+    // Yon tomondan ko‘rinish (odam o‘ngga qaragan)
+    function sideJoints(p) {
+      const P = [p.px, p.py];
+      const S = _add(P, _dir(p.t, SEG.torso));
+      const H = _add(S, _dir(p.t + (p.hd || 0), SEG.neck));
+      const AR = [S[0] + (p.sox || 0), S[1]];
+      let E, W;
+      if (p.hx !== undefined) { const r = ik2(AR, [p.hx, p.hy], SEG.uarm, SEG.farm, p.ab === undefined ? 1 : p.ab); E = r.mid; W = r.end; }
+      else { E = _add(AR, _dir(p.ua, SEG.uarm)); W = _add(E, _dir(p.fa, SEG.farm)); }
+      let K, F;
+      if (p.fx !== undefined) { const r = ik2(P, [p.fx, p.fy], SEG.thigh, SEG.shin, p.lb === undefined ? -1 : p.lb); K = r.mid; F = r.end; }
+      else { K = _add(P, _dir(p.th, SEG.thigh)); F = _add(K, _dir(p.sh, SEG.shin)); }
+      let K2 = null, F2 = null;
+      if (p.rfx !== undefined) { const r = ik2(P, [p.rfx, p.rfy], SEG.thigh, SEG.shin, p.lb2 === undefined ? -1 : p.lb2); K2 = r.mid; F2 = r.end; }
+      const Hd = p.ha !== undefined ? _add(W, _dir(p.ha, SEG.hand)) : null;
+      return { P, S, AR, H, E, W, K, F, K2, F2, Hd };
+    }
+
+    // Old tomondan ko‘rinish (faqat yon ko‘tarish uchun)
+    function frontJoints(p) {
+      const P = [p.px, p.py];
+      const M = _add(P, _dir(p.t, SEG.torso));
+      const H = _add(M, _dir(p.t + (p.hd || 0), SEG.neck));
+      const SR = [M[0] + 15, M[1] + 3], SL = [M[0] - 15, M[1] + 3];
+      const aa = p.aa, fb = p.fb || 0;
+      const sn = Math.sin, cs = Math.cos, r = _rad;
+      const ER = [SR[0] + sn(r(aa)) * SEG.uarm, SR[1] + cs(r(aa)) * SEG.uarm];
+      const WR = [ER[0] + sn(r(aa + fb)) * SEG.farm, ER[1] + cs(r(aa + fb)) * SEG.farm];
+      const EL = [SL[0] - sn(r(aa)) * SEG.uarm, SL[1] + cs(r(aa)) * SEG.uarm];
+      const WL = [EL[0] - sn(r(aa + fb)) * SEG.farm, EL[1] + cs(r(aa + fb)) * SEG.farm];
+      return { P, M, H, SR, SL, ER, WR, EL, WL, HR: [P[0] + 8, P[1]], HL: [P[0] - 8, P[1]], FR: [P[0] + 12, 150], FL: [P[0] - 12, 150] };
+    }
+
+    function sideBody(J, p) {
+      const pr = [];
+      const o = pt => [pt[0] - 5, pt[1]];
+      const dot = (pt, r, s) => vC(pt[0], pt[1], r, s);
+      // uzoqdagi oyoq / orqadagi oyoq
+      if (!J.K2) { pr.push(segL(o(J.P), o(J.K), '#38bdf8', 6, 0.4), segL(o(J.K), o(J.F), '#38bdf8', 6, 0.4)); }
+      else {
+        pr.push(segL(J.P, J.K2, '#38bdf8', 6.5, 0.7), segL(J.K2, J.F2, '#38bdf8', 6.5, 0.7));
+        pr.push(segL(J.F2, [J.F2[0] - 10, J.F2[1] + 1], '#38bdf8', 4.5, 0.7));
+      }
+      // uzoqdagi qo‘l
+      pr.push(segL(o(J.AR), o(J.E), '#ffa800', 5, 0.4), segL(o(J.E), o(J.W), '#ffa800', 5, 0.4));
+      // tana
+      pr.push(segL(J.P, J.S, '#ff6a00', 9));
+      // yaqin oyoq
+      pr.push(segL(J.P, J.K, '#38bdf8', 7.5), segL(J.K, J.F, '#38bdf8', 7.5));
+      if (!p.nofoot) pr.push(segL(J.F, [J.F[0] + 11, J.F[1]], '#38bdf8', 5));
+      pr.push(dot(J.K, 2.4, 'fill="#fff" fill-opacity="0.85"'));
+      // bo‘yin va bosh
+      pr.push(segL(J.S, J.H, '#cbd5e1', 3.5));
+      pr.push(dot(J.H, 8.5, 'fill="#1e293b" stroke="#e2e8f0" stroke-width="2"'));
+      // yaqin qo‘l
+      pr.push(segL(J.S, J.AR, '#ff6a00', 7), segL(J.AR, J.E, '#ffa800', 6.5), segL(J.E, J.W, '#ffa800', 6.5));
+      pr.push(dot(J.E, 2.4, 'fill="#fff" fill-opacity="0.85"'));
+      if (J.Hd) { pr.push(segL(J.W, J.Hd, '#fde68a', 5)); pr.push(dot(J.Hd, 3, 'fill="#fde68a"')); }
+      else pr.push(dot(J.W, 3.8, 'fill="#fde68a"'));
+      pr.push(dot(J.AR, 4.6, 'fill="#ff6a00" stroke="#0b0b0d" stroke-width="1"'));
+      return pr;
+    }
+
+    function frontBody(J) {
+      const pr = [];
+      pr.push(segL(J.HR, J.FR, '#38bdf8', 7.5), segL(J.HL, J.FL, '#38bdf8', 7.5));
+      pr.push(segL(J.FR, [J.FR[0] + 8, J.FR[1]], '#38bdf8', 5), segL(J.FL, [J.FL[0] - 8, J.FL[1]], '#38bdf8', 5));
+      pr.push(segL(J.HL, J.HR, '#ff6a00', 8));
+      pr.push(segL(J.P, J.M, '#ff6a00', 10));
+      pr.push(segL(J.SL, J.SR, '#ff6a00', 8));
+      pr.push(segL(J.M, J.H, '#cbd5e1', 3.5));
+      pr.push(vC(J.H[0], J.H[1], 8.5, 'fill="#1e293b" stroke="#e2e8f0" stroke-width="2"'));
+      pr.push(segL(J.SR, J.ER, '#ffa800', 6.5), segL(J.ER, J.WR, '#ffa800', 6.5));
+      pr.push(segL(J.SL, J.EL, '#ffa800', 6.5), segL(J.EL, J.WL, '#ffa800', 6.5));
+      pr.push(vC(J.ER[0], J.ER[1], 2.4, 'fill="#fff" fill-opacity="0.85"'), vC(J.EL[0], J.EL[1], 2.4, 'fill="#fff" fill-opacity="0.85"'));
+      pr.push(vC(J.WR[0], J.WR[1], 3.8, 'fill="#fde68a"'), vC(J.WL[0], J.WL[1], 3.8, 'fill="#fde68a"'));
+      return pr;
+    }
+
+    function lerpPose(a, b, t) {
+      const o = {};
+      for (const k in a) o[k] = (typeof a[k] === 'number' && typeof b[k] === 'number') ? a[k] + (b[k] - a[k]) * t : a[k];
+      for (const k in b) if (!(k in o)) o[k] = b[k];
+      return o;
+    }
+
+    function sceneAt(vis, t) {
+      const p = lerpPose(vis.poses[0], vis.poses[1], t);
+      const front = vis.view === 'front';
+      const J = front ? frontJoints(p) : sideJoints(p);
+      const pr = [];
+      if (vis.back) vis.back(J, p).forEach(x => pr.push(x));
+      if (vis.hl) vis.hl(J, p).forEach(pt => pr.push(Object.assign(vC(pt[0], pt[1], 14, 'fill="#ff6a00" fill-opacity="0.3"'), { pulse: true })));
+      (front ? frontBody(J, p) : sideBody(J, p)).forEach(x => pr.push(x));
+      if (vis.front) vis.front(J, p).forEach(x => pr.push(x));
+      return pr;
+    }
+
+    // Vaqt chizig‘i: A holatda to‘xtash → B ga harakat → B da to‘xtash → A ga qaytish
+    const VIS_TL = (() => {
+      const N = 11, hold1 = 0.1, move = 0.4, hold2 = 0.1;
+      const kt = [0, hold1], tp = [0, 0];
+      for (let i = 1; i <= N; i++) { kt.push(hold1 + move * i / N); tp.push(_ease(i / N)); }
+      const t2 = hold1 + move + hold2;
+      kt.push(t2); tp.push(1);
+      for (let i = 1; i <= N; i++) { kt.push(t2 + move * i / N); tp.push(_ease(1 - i / N)); }
+      kt[kt.length - 1] = 1;
+      return { kt: kt.map(v => v.toFixed(4)).join(';'), tp };
+    })();
+
+    const _f1 = v => String(Math.round(v * 10) / 10);
+
+    function primsToSvg(scenes, animate) {
+      return scenes[0].map((pr, j) => {
+        let attrs = '', anims = '';
+        for (const k in pr.n) {
+          const vals = scenes.map(sc => sc[j].n[k]);
+          attrs += ` ${k}="${_f1(vals[0])}"`;
+          if (animate && scenes.length > 1 && Math.max(...vals) - Math.min(...vals) > 0.05) {
+            anims += `<animate attributeName="${k}" values="${vals.map(_f1).join(';')}" keyTimes="${VIS_TL.kt}" dur="${VIS_CYCLE}s" repeatCount="indefinite"/>`;
+          }
+        }
+        if (animate && pr.pulse) {
+          anims += '<animate attributeName="fill-opacity" values="0.15;0.5;0.15" dur="1.4s" repeatCount="indefinite"/>' +
+                   '<animate attributeName="r" values="11;18;11" dur="1.4s" repeatCount="indefinite"/>';
+        }
+        if (pr.tag === 'text') return `<text${attrs} ${pr.s || ''}>${pr.txt}</text>`;
+        return `<${pr.tag}${attrs} ${pr.s || ''}>${anims}</${pr.tag}>`;
+      }).join('');
+    }
+
+    function visAnimSvg(vis, animate) {
+      const single = !!vis.single;
+      const scenes = (single || !animate) ? [sceneAt(vis, 0)] : VIS_TL.tp.map(t => sceneAt(vis, t));
+      let inner = primsToSvg(scenes, animate);
+      if (single) {
+        return svgWrap(inner + `<text x="28" y="${capY(vis)}" font-size="8.6" font-weight="700" fill="#fdba74">${vis.caps[0]}</text>`, 'ex-anim', vis.title, vis);
+      }
+      const capS = 'font-size="8.6" font-weight="700" fill="#fdba74"'; const cy = capY(vis);
+      let caps;
+      if (animate) {
+        caps = `<text x="28" y="${cy}" ${capS}>${vis.caps[0]}<animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.27;0.31;0.79;0.83;1" dur="${VIS_CYCLE}s" repeatCount="indefinite"/></text>` +
+               `<text x="28" y="${cy}" ${capS} opacity="0">${vis.caps[1]}<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.27;0.31;0.79;0.83;1" dur="${VIS_CYCLE}s" repeatCount="indefinite"/></text>`;
+      } else {
+        caps = `<text x="28" y="${cy}" ${capS}>${vis.caps[0]}</text>`;
+      }
+      return svgWrap(inner + caps, 'ex-anim', vis.title, vis);
+    }
+
+    function visStaticSvg(vis, idx) {
+      return svgWrap(primsToSvg([sceneAt(vis, idx)], false), 'ex-still', vis.title + ' — ' + (idx + 1) + '-holat', vis);
+    }
+
+    function svgWrap(inner, cls, label, vis) {
+      const vb = (vis && vis.vb) || VIS_DEFVB;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 ${vb[0]} 260 ${vb[1]}" preserveAspectRatio="xMidYMid meet" class="${cls} block w-full h-auto select-none" role="img" aria-label="${label}">${inner}</svg>`;
+    }
+    const capY = vis => ((vis.vb || VIS_DEFVB)[0]) + 14;
+
+    // ---------- Jihozlar ----------
+    const floorBack = () => [
+      vR(0, 150, 300, 24, 'fill="rgba(255,255,255,0.05)"'),
+      vL(0, 150, 300, 150, 'stroke="#64748b" stroke-width="2"')
+    ];
+    const chairProps = (x0, x1, seatY, label) => [
+      vR(x0, seatY - 38, 5, 44, 'fill="#475569" rx="2"'),
+      vR(x0 + 4, seatY + 6, 5, 150 - seatY - 6, 'fill="#334155"'),
+      vR(x1 - 9, seatY + 6, 5, 150 - seatY - 6, 'fill="#334155"'),
+      vR(x0, seatY, x1 - x0, 6, 'fill="#64748b" rx="2"'),
+      vT((x0 + x1) / 2, seatY + 24, label || 'stul', 'font-size="9" fill="#94a3b8" text-anchor="middle"')
+    ];
+    const bandLine = (a, b) => vL(a[0], a[1], b[0], b[1], 'stroke="#a3e635" stroke-width="3.4" stroke-linecap="round"');
+    const bandLoop = (x0, x1) => vL(x0, 148.5, x1, 148.5, 'stroke="#a3e635" stroke-width="4" stroke-linecap="round"');
+    const bandTag = (x, y) => vT(x, y, 'espander', 'font-size="9" fill="#a3e635" text-anchor="middle"');
+    const dumbbell = (pt) => vC(pt[0], pt[1], 6.5, 'fill="#a3e635" stroke="#3f6212" stroke-width="2"');
+    const sideLabel = (txt, y) => vT(272, y, txt, 'font-size="8.5" fill="#94a3b8" text-anchor="end"');
+
+    // Tana to‘g‘ri chiziq: oyoq uchlari F da, yelka balandligi sy bo‘lgan poza (plank/otjimaniya/stol ostida tortilish)
+    function bodyLine(F, sy) {
+      const Lb = SEG.torso + SEG.thigh + SEG.shin, Ll = SEG.thigh + SEG.shin;
+      const th = Math.asin(Math.max(-1, Math.min(1, (F[1] - sy) / Lb)));
+      return { th, px: F[0] + Ll * Math.cos(th), py: F[1] - Ll * Math.sin(th), t: -th * 180 / Math.PI, sx: F[0] + Lb * Math.cos(th) };
+    }
+    function plankPoses(F, syTop, syBot, handY, extra, handX, ab) {
+      const a = bodyLine(F, syTop), b = bodyLine(F, syBot);
+      const hx = handX === undefined ? a.sx : handX;
+      const mk = m => Object.assign({ px: m.px, py: m.py, t: m.t, hd: 0, hx, hy: handY, ab: ab === undefined ? 1 : ab, fx: F[0], fy: F[1], lb: -1 }, extra || {});
+      return [mk(a), mk(b)];
+    }
+
+    const STAND = { px: 150, py: 83, t: -90, hd: 0, th: 90, sh: 90, sox: 8 };
+    const stand = (o) => Object.assign({}, STAND, o);
+
+    // ---------- 17 ta mashq ----------
+    const VIS = {};
+
+    // 1) Klassik otjimaniya
+    {
+      const [A, B] = plankPoses([104, 150], 102, 126, 150, { hd: 12, nofoot: true });
+      VIS.push = {
+        vb: [60, 110], title: 'Klassik otjimaniya', mus: 'Ko‘krak • Old yelka • Triceps', view: 'side', poses: [A, B],
+        caps: ['1) Yuqorida: qo‘llar tik, tana tekis', '2) Pastda: ko‘krak polga yaqin'],
+        d: ['Qo‘llar yelka ostida to‘liq to‘g‘rilangan, tana boshdan tovongacha bir chiziq.', 'Tirsaklar 45° ga orqaga bukilgan, ko‘krak polga 3–5 sm yaqin, tana tekis.'],
+        back: floorBack, hl: J => [_lerp2(J.S, J.P, 0.22)]
+      };
+    }
+
+    // 2) Oyoqlar balandda otjimaniya
+    {
+      const [A, B] = plankPoses([88, 108], 102, 126, 150, { hd: 12, nofoot: true });
+      VIS.decline = {
+        vb: [52, 118], title: 'Oyoqlar balandda otjimaniya', mus: 'Yuqori ko‘krak • Old yelka', view: 'side', poses: [A, B],
+        caps: ['1) Oyoq stulda, qo‘llar tik', '2) Pastga: bosh polga yaqin'],
+        d: ['Oyoq uchlari stul ustida, qo‘llar polda yelka ostida, tana to‘g‘ri.', 'Tirsaklar bukilib, ko‘krak va bosh polga yaqin — yuqori ko‘krak cho‘ziladi.'],
+        back: () => floorBack().concat(chairProps(46, 100, 112, 'stul')),
+        hl: J => [_lerp2(J.S, J.P, 0.2)]
+      };
+    }
+
+    // 3) Pike push-up
+    VIS.pike = {
+      vb: [56, 114], title: 'Pike otjimaniya (yelka)', mus: 'Yelka (deltalar) • Triceps', view: 'side',
+      poses: [
+        { px: 152.7, py: 84.2, t: 28, hd: 15, hx: 186, hy: 150, ab: 1, fx: 140, fy: 150, lb: -1, nofoot: true },
+        { px: 178.4, py: 94.5, t: 52, hd: 15, hx: 186, hy: 150, ab: 1, fx: 140, fy: 150, lb: -1, nofoot: true }
+      ],
+      caps: ['1) Tos baland, tana teskari “V”', '2) Bosh qo‘llar orasiga tushadi'],
+      d: ['Tos eng yuqorida, oyoq va qo‘llar deyarli tik — tana teskari “V” shaklida.', 'Tirsaklar bukilib, bosh qo‘llar oldiga polga yaqin tushadi; tos baland qoladi.'],
+      back: floorBack, hl: J => [[J.S[0] + 2, J.S[1] - 3]]
+    };
+
+    // 4) Stul chetida dips
+    VIS.dips = {
+      vb: [14, 156], title: 'Stul chetida dips', mus: 'Triceps • Old yelka', view: 'side',
+      poses: [
+        { px: 110.9, py: 99.4, t: -100, hd: 15, hx: 98, hy: 107, ab: 1, fx: 150, fy: 150, lb: -1 },
+        { px: 110.9, py: 123.4, t: -100, hd: 15, hx: 98, hy: 107, ab: 1, fx: 150, fy: 150, lb: -1 }
+      ],
+      caps: ['1) Qo‘llar tik, tos stuldan oldinda', '2) Tirsaklar orqaga 90° gacha'],
+      d: ['Kaftlar stul chetida, qo‘llar to‘g‘ri, dumba stuldan oldinda, tovonlar polda.', 'Tirsaklar orqaga 90° gacha bukilgan, tana stulga yaqin tik tushgan.'],
+      back: () => floorBack().concat(chairProps(30, 100, 110, 'stul')), hl: J => [_mid(J.S, J.E)]
+    };
+
+    // 5) Stol ostida tortilish
+    {
+      const A = bodyLine([85, 148], 139), B = bodyLine([85, 148], 112);
+      const mk = m => ({ px: m.px, py: m.py, t: m.t, hd: 0, hx: 188, hy: 92, ab: -1, fx: 85, fy: 148, lb: -1, nofoot: true });
+      VIS.row = {
+        vb: [52, 118], title: 'Stol ostida tortilish', mus: 'Orqa (keng bel) • Biceps', view: 'side', poses: [mk(A), mk(B)],
+        caps: ['1) Osilib turing, qo‘llar tik', '2) Ko‘krak stol chetiga tortiladi'],
+        d: ['Stol ostida yotib, chetidan ushlang; tana tovondan yelkagacha tekis, qo‘llar to‘g‘ri.', 'Tirsaklar orqaga tortilib, ko‘krak stol chetiga yaqin; kuraklar siqilgan.'],
+        back: () => floorBack().concat([
+          vR(186, 92, 6, 58, 'fill="#334155" fill-opacity="0.5"'),
+          vR(44, 92, 6, 58, 'fill="#334155"'),
+          vR(34, 82, 160, 10, 'fill="#64748b" rx="2"'),
+          vT(112, 76, 'stol (mustahkam!)', 'font-size="9" fill="#94a3b8" text-anchor="middle"')
+        ]),
+        hl: J => [_add(_mid(J.S, J.P), [0, 7])]
+      };
+    }
+
+    // 6) Superman
+    VIS.superman = {
+      vb: [90, 80], title: 'Polda “Superman” kurak tortish', mus: 'Bel • Orqa • Trapetsiya', view: 'side',
+      poses: [
+        { px: 137, py: 142, t: 0, hd: 0, ua: -6, fa: -6, th: 180, sh: 180, nofoot: true },
+        { px: 137, py: 142, t: -14, hd: 14, ua: -195, fa: -60, th: 192, sh: 192, nofoot: true }
+      ],
+      caps: ['1) Qorinda yoting, qo‘llar oldinda', '2) Ko‘krak ko‘tarilib, tirsaklar orqaga'],
+      d: ['Qorin bilan polda yoting, qo‘llar va oyoqlar cho‘zilgan, bo‘yin neytral.', 'Ko‘krak va oyoqlar polda ko‘tarilgan, tirsaklar yonboshga “W” shaklida tortilgan.'],
+      back: floorBack, hl: J => [_add(_mid(J.P, J.S), [0, -6])]
+    };
+
+    // 7) Ryukzak bilan biceps
+    VIS.curl = {
+      title: 'Ryukzak bilan biceps bukish', mus: 'Biceps • Bilak', view: 'side',
+      poses: [stand({ ua: 93, fa: 92 }), stand({ ua: 93, fa: -75 })],
+      caps: ['1) Tirsak tanada, qo‘l pastda', '2) Faqat bilak bukilib ko‘tariladi'],
+      d: ['Tik turing, tirsaklar tanaga yopishgan, ryukzak qo‘lda pastga osilgan.', 'Tirsak joyida qoladi, bilak yelkagacha ko‘tarilgan — biceps siqilgan.'],
+      back: J => floorBack().concat([
+        vR(J.W[0] - 11, J.W[1] + 3, 22, 27, 'fill="#3f6212" stroke="#a3e635" stroke-width="2" rx="5"'),
+        vL(J.W[0] - 6, J.W[1] + 12, J.W[0] + 6, J.W[1] + 12, 'stroke="#a3e635" stroke-width="2" stroke-linecap="round"'),
+        vT(256, 90, 'ryukzak', 'font-size="9" fill="#a3e635" text-anchor="middle"')
+      ]),
+      hl: J => [_add(_mid(J.S, J.E), [7, 0])]
+    };
+
+    // 8) Bilak bukish (kaft yuqoriga)
+    const seatedWrist = (ha) => ({ px: 138, py: 116, t: -55, hd: -35, ua: 95, fa: 0, th: 0, sh: 90, ha });
+    const seatedBack = () => floorBack().concat([
+      vR(110, 82, 5, 42, 'fill="#475569" rx="2"'),
+      vR(114, 124, 5, 26, 'fill="#334155"'), vR(152, 124, 5, 26, 'fill="#334155"'),
+      vR(110, 118, 52, 6, 'fill="#64748b" rx="2"')
+    ]);
+    VIS.wristcurl = {
+      vb: [36, 134], title: 'Bilak bukish (kaft yuqoriga)', mus: 'Bilak (bukuvchi mushaklar)', view: 'side',
+      poses: [seatedWrist(70), seatedWrist(-60)],
+      caps: ['1) Panja pastga bo‘shaydi', '2) Panjani yuqoriga buking'],
+      d: ['Stulda o‘tirib, bilak tizzada, panja tizzadan chiqib turibdi, kaft yuqoriga; og‘irlik pastga osilgan.', 'Faqat panja yuqoriga bukilgan, bilak tizzada qimirlamaydi.'],
+      back: () => seatedBack().concat([sideLabel('kaft yuqoriga ↑', 66)]),
+      front: J => [dumbbell(J.Hd)], hl: J => [_mid(J.E, J.W)]
+    };
+
+    // 9) Bolgar split squat
+    VIS.split = {
+      vb: [4, 166], title: 'Bolgarcha split squat', mus: 'Son • Dumba • Boldir', view: 'side',
+      poses: [
+        { px: 132, py: 92, t: -90, hd: 0, sox: 8, ua: 90, fa: 92, fx: 166, fy: 150, lb: -1, rfx: 80, rfy: 110, lb2: -1 },
+        { px: 132, py: 112, t: -90, hd: 0, sox: 8, ua: 90, fa: 92, fx: 166, fy: 150, lb: -1, rfx: 80, rfy: 110, lb2: -1 }
+      ],
+      caps: ['1) Orqa oyoq stulda, tik turing', '2) Old tizza 90° gacha cho‘kadi'],
+      d: ['Orqa oyoq uchi stulda, old oyoq oldinda; tana tik, old oyoq deyarli to‘g‘ri.', 'Tana tik holda cho‘kilgan: old tizza 90° atrofida, orqa tizza polga yaqin.'],
+      back: () => floorBack().concat(chairProps(52, 100, 112, 'stul')), hl: J => [_mid(J.P, J.K)]
+    };
+
+    // 10) Chuqur squat
+    VIS.squat = {
+      title: 'Sekin templi chuqur squat', mus: 'Son • Dumba', view: 'side',
+      poses: [
+        { px: 130, py: 83, t: -90, hd: 0, sox: 8, ua: 90, fa: 90, fx: 130, fy: 150, lb: -1 },
+        { px: 104, py: 118, t: -62, hd: -18, sox: 8, ua: -5, fa: -5, fx: 130, fy: 150, lb: -1 }
+      ],
+      caps: ['1) Tik turing, tovon polda', '2) 3 soniyada chuqur cho‘ming'],
+      d: ['Oyoq yelka kengligida, tana tik, qo‘llar pastda yoki oldinga.', 'Tos orqaga-pastga, tizza oyoq uchi yo‘nalishida, tovon polda, qo‘llar muvozanat uchun oldinga.'],
+      back: floorBack, hl: J => [_mid(J.P, J.K)]
+    };
+
+    // 11a) Plank (qimirlamaydi — ushlab turiladi)
+    {
+      const m = bodyLine([80, 150], 122);
+      VIS.plank = {
+        vb: [84, 86], title: 'Plank (ushlab turish)', mus: 'Qorin • Core • Dumba', view: 'side', single: true,
+        poses: [{ px: m.px, py: m.py, t: m.t, hd: 12, ua: 90, fa: 0, fx: 80, fy: 150, lb: -1, nofoot: true }],
+        caps: ['Tirsak yelka ostida, tana tekis (45–60 s)'],
+        d: ['Tirsak yelka ostida, tana to‘g‘ri chiziq, qorin va dumba tarang.'],
+        back: floorBack, hl: J => [_add(_lerp2(J.P, J.S, 0.3), [0, 6])]
+      };
+      VIS.plank.poses.push(VIS.plank.poses[0]);
+    }
+
+    // 11b) Pastki press (oyoq ko‘tarish)
+    VIS.legraise = {
+      vb: [52, 118], title: 'Pastki press (oyoq ko‘tarish)', mus: 'Pastki qorin', view: 'side',
+      poses: [
+        { px: 150, py: 142, t: 180, hd: 0, ua: -14, fa: 10, th: -5, sh: -5, nofoot: true },
+        { px: 150, py: 142, t: 180, hd: 0, ua: -14, fa: 10, th: -90, sh: -90, nofoot: true }
+      ],
+      caps: ['1) Yotib, oyoqlar polga yaqin', '2) Oyoqlar tik 90° ga ko‘tariladi'],
+      d: ['Orqada yotib, bel polga bosilgan, oyoqlar polga tegmay turibdi.', 'Oyoqlar to‘g‘ri holda tik ko‘tarilgan; pastga 3 soniyada tushiring.'],
+      back: floorBack, hl: J => [_add(_lerp2(J.P, J.S, 0.3), [0, -3])]
+    };
+
+    // 12) Teskari bilak yozish (kaft pastga)
+    VIS.wristext = {
+      vb: [36, 134], title: 'Teskari bilak yozish (kaft pastga)', mus: 'Bilak (yozuvchi mushaklar)', view: 'side',
+      poses: [seatedWrist(65), seatedWrist(-28)],
+      caps: ['1) Panja pastga osilgan', '2) Panja orqasini ko‘taring'],
+      d: ['Bilak tizzada, kaft pastga qaragan, panja tizzadan chiqib pastga osilgan.', 'Panja yuqoriga ko‘tarilgan, bilak tizzadan ko‘tarilmaydi.'],
+      back: () => seatedBack().concat([sideLabel('kaft pastga ↓', 66)]),
+      front: J => [dumbbell(J.Hd)], hl: J => [_mid(J.E, J.W)]
+    };
+
+    // 13) Espander bilan ko‘krakka itarish
+    VIS.bandchest = {
+      title: 'Espander ko‘krak itarish', mus: 'Ko‘krak • Triceps', view: 'side',
+      poses: [stand({ ua: 112, fa: -12 }), stand({ ua: 5, fa: 5 })],
+      caps: ['1) Qo‘llar ko‘krak yonida', '2) Oldinga to‘liq cho‘ziladi'],
+      d: ['Espander orqadan o‘tgan, qo‘llar ko‘krak yonida, tirsaklar orqaga.', 'Qo‘llar oldinga to‘liq cho‘zilgan, espander tarang, ko‘krak siqilgan.'],
+      back: floorBack,
+      front: J => [bandLine([139, 58], J.W), vC(139, 58, 3.5, 'fill="#a3e635"'), bandTag(114, 46)],
+      hl: J => [_add(_lerp2(J.S, J.P, 0.2), [4, 0])]
+    };
+
+    // 14) Espander bilan tortish (engashib)
+    VIS.bandrow = {
+      title: 'Espander bilan tortish', mus: 'Orqa • Biceps', view: 'side',
+      poses: [
+        { px: 112, py: 96, t: -35, hd: -5, sox: 6, hx: 142, hy: 120, ab: 1, fx: 120, fy: 150, lb: -1 },
+        { px: 112, py: 96, t: -35, hd: -5, sox: 6, hx: 126, hy: 92, ab: 1, fx: 120, fy: 150, lb: -1 }
+      ],
+      caps: ['1) Engashib, qo‘llar pastda', '2) Tirsaklar orqaga, kuraklar siqiladi'],
+      d: ['Espander oyoq ostida, tana 45° engashgan, qo‘llar pastda, orqa tekis.', 'Tirsaklar orqaga tortilgan, qo‘llar belga yaqin, kuraklar birlashgan.'],
+      back: floorBack, front: J => [bandLoop(108, 132), bandLine([124, 148.5], J.W), bandTag(128, 166)],
+      hl: J => [_add(_mid(J.S, J.P), [-2, -6])]
+    };
+
+    // 15) Espander bilan yon ko‘tarish (old ko‘rinish)
+    VIS.bandlat = {
+      title: 'Espander bilan yon ko‘tarish', mus: 'Yelka (o‘rta delta)', view: 'front',
+      poses: [
+        { px: 150, py: 83, t: -90, hd: 0, aa: 6, fb: -6 },
+        { px: 150, py: 83, t: -90, hd: 0, aa: 88, fb: -10 }
+      ],
+      caps: ['1) Qo‘llar yon tomonda pastda', '2) Yelka balandligigacha ko‘taring'],
+      d: ['Espander oyoq ostida, qo‘llar tana yonida pastda (old tomondan ko‘rinish).', 'Qo‘llar yon tomonga yelka balandligigacha ko‘tarilgan, tirsak sal bukilgan.'],
+      back: () => floorBack().concat([bandLoop(134, 166)]),
+      front: J => [bandLine([164, 148.5], J.WR), bandLine([136, 148.5], J.WL), bandTag(150, 166)],
+      hl: J => [[J.SR[0] + 5, J.SR[1]], [J.SL[0] - 5, J.SL[1]]]
+    };
+
+    // 16a) Espander bilan biceps
+    VIS.bandcurl = {
+      title: 'Espander biceps', mus: 'Biceps', view: 'side',
+      poses: [stand({ ua: 93, fa: 92 }), stand({ ua: 93, fa: -75 })],
+      caps: ['1) Qo‘l pastda, espander tarang', '2) Tirsakni qimirlatmay buking'],
+      d: ['Espander oyoq ostida, tirsak tanada, qo‘l pastga cho‘zilgan.', 'Faqat bilak bukilib yelkagacha ko‘tarilgan, tirsak joyida.'],
+      back: floorBack, front: J => [bandLoop(138, 162), bandLine([150, 148.5], J.W), bandTag(176, 166)],
+      hl: J => [_add(_mid(J.S, J.E), [7, 0])]
+    };
+
+    // 16b) Espander bilan triceps (bosh orqasidan)
+    VIS.bandtri = {
+      vb: [-30, 200], title: 'Espander triceps (bosh orqasidan)', mus: 'Triceps', view: 'side',
+      poses: [stand({ ua: -80, fa: 165 }), stand({ ua: -80, fa: -82 })],
+      caps: ['1) Tirsak tepada, bilak bukilgan', '2) Qo‘lni tepaga to‘liq tiklang'],
+      d: ['Tirsak boshga yaqin tepada, bilak bosh orqasiga bukilgan; espander orqada oyoq ostida.', 'Qo‘l tepaga to‘liq tiklangan, tirsak boshga yaqin joyida, triceps siqilgan.'],
+      back: J => floorBack().concat([bandLoop(138, 162), bandLine([148, 148.5], J.W)]),
+      hl: J => [_add(_mid(J.S, J.E), [-7, 0])]
+    };
+
+    // 17) Tiklanish: nafas bilan cho‘zilish
+    VIS.stretch = {
+      vb: [-30, 200], title: 'Cho‘zilish va chuqur nafas', mus: 'Butun tana', view: 'side',
+      poses: [stand({ ua: 90, fa: 90 }), stand({ t: -95, hd: -10, ua: -100, fa: -100 })],
+      caps: ['1) Nafas chiqaring, qo‘llar pastda', '2) Nafas oling, qo‘llarni cho‘zing'],
+      d: ['Tik turing, yelkalar bo‘sh, qo‘llar pastda, nafas chiqarilgan.', 'Qo‘llar tepaga cho‘zilgan, ko‘krak ochilgan, chuqur nafas olinadi; 5 soniya ushlang.'],
+      back: floorBack, hl: J => [_add(_lerp2(J.S, J.P, 0.2), [4, 0])]
+    };
+
+    // Kartochka uchun HTML blok (kesh bilan)
+    const _visCache = {};
+    function buildVisualBlock(key) {
+      const vis = VIS[key];
+      if (!vis) return '';
+      const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!_visCache[key]) {
+        _visCache[key] = {
+          anim: visAnimSvg(vis, !reduce),
+          s0: vis.single ? '' : visStaticSvg(vis, 0),
+          s1: vis.single ? '' : visStaticSvg(vis, 1)
+        };
+      }
+      const c = _visCache[key];
+      const still = (svg, n, text) => `<div class="rounded-lg bg-black/30 border border-white/5 p-1.5">${svg}<div class="text-[10.5px] leading-snug text-slate-300 mt-1"><b class="text-emerald-400">${n}-holat.</b> ${text}</div></div>`;
+      return `
+        <div data-vis class="rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-white/10 p-2.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 truncate">${vis.title}</div>
+              <div class="text-[10.5px] text-slate-400 truncate">🎯 ${vis.mus}</div>
+            </div>
+            ${reduce ? '' : `<button type="button" onclick="toggleVisPlay(this)" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10.5px] font-bold text-slate-200 border border-white/10">⏸ To‘xtat</button>`}
+          </div>
+          ${c.anim}
+          ${vis.single ? `<p class="text-[10.5px] leading-snug text-slate-300 mt-1.5">${vis.d[0]}</p>` : `<div class="grid grid-cols-2 gap-2 mt-2">${still(c.s0, 1, vis.d[0])}${still(c.s1, 2, vis.d[1])}</div>`}
+        </div>`;
+    }
+
+    function toggleVisPlay(btn) {
+      const svg = btn.closest('[data-vis]') && btn.closest('[data-vis]').querySelector('svg.ex-anim');
+      if (!svg || !svg.pauseAnimations) return;
+      if (svg.animationsPaused()) { svg.unpauseAnimations(); btn.textContent = '⏸ To‘xtat'; }
+      else { svg.pauseAnimations(); btn.textContent = '▶ Davom'; }
+    }
+
+    // Bir nechta harakat (masalan Plank + Pastki press) ketma-ket ko‘rsatiladi
+    function buildVisuals(keys) {
+      return `<div class="space-y-2.5">${keys.map(buildVisualBlock).join('')}</div>`;
+    }
+
+    const WORKOUT_PROGRAMS = {
+      A: {
+        title: 'A Kun: Ko‘krak, Yelka va Triceps',
+        subtitle: 'Yuqori tana massasi va kuchini oshiruvchi asosiy mashqlar',
+        exercises: [
+          {
+            id: 'a1',
+            name: 'Klassik Otjimaniya (Push-ups)',
+            sets: '4 set × 12–18 marta',
+            rest: '90 soniya',
+            muscles: 'Ko‘krak, Old yelka, Triceps',
+            visual: buildVisuals(['push']),
+            steps: [
+              'Qo‘llarni yelka kengligidan biroz kengroq qo‘ying.',
+              'Tanani tekis tutib ko‘krakni pastga tushiring (2 soniya), yuqoriga kuch bilan itaring.',
+              'Belni bukmasdan va boshni pastga osiltirmasdan bajaring.'
+            ]
+          },
+          {
+            id: 'a2',
+            name: 'Oyoqlar Balandda Otjimaniya (Decline Push-ups)',
+            sets: '4 set × 10–14 marta',
+            rest: '90 soniya',
+            muscles: 'Yuqori ko‘krak va Old yelka',
+            visual: buildVisuals(['decline']),
+            steps: [
+              'Oyoq uchlarini divan yoki stul ustiga qo‘ying.',
+              'Ko‘krakning yuqori qismini taranglashtirib sekin pastga tushing.',
+              'Ko‘krak qafasining hajmini kengaytirish uchun samarali.'
+            ]
+          },
+          {
+            id: 'a3',
+            name: 'Pike Push-ups (Yelka Uchun Jim)',
+            sets: '3 set × 8–12 marta',
+            rest: '90 soniya',
+            muscles: 'Yelka (Deltalar)',
+            visual: buildVisuals(['pike']),
+            steps: [
+              'Tosni yuqoriga ko‘tarib, teskari "V" holatiga kiring.',
+              'Tirsaklarni bukib boshni qo‘llar orasiga yo‘naltiring.',
+              'Yelka mushaklari bilan yuqoriga ko‘tariling.'
+            ]
+          },
+          {
+            id: 'a4',
+            name: 'Stul Chetida Dips (Triceps)',
+            sets: '3 set × 12–16 marta',
+            rest: '75 soniya',
+            muscles: 'Triceps',
+            visual: buildVisuals(['dips']),
+            steps: [
+              'Mustahkam stul yoki divan chetiga kaftlar bilan tayaning.',
+              'Tirsaklarni orqaga bukib 90 gradusgacha tushing.',
+              'Tricepsni siqib yuqoriga ko‘tariling.'
+            ]
+          }
+        ]
+      },
+      B: {
+        title: 'B Kun: Orqa, Biceps va Bilak',
+        subtitle: 'Keng orqa, kuchli biceps va mustahkam bilak uchun mashqlar',
+        exercises: [
+          {
+            id: 'b1',
+            name: 'Stol Ostida Tortilish (Inverted Row)',
+            sets: '4 set × 10–15 marta',
+            rest: '90 soniya',
+            muscles: 'Orqa (Keng bel) va Biceps',
+            visual: buildVisuals(['row']),
+            steps: [
+              'Mustahkam stol ostiga yoting va chetidan mahkam ushlang.',
+              'Tanani tekis tutib ko‘krakni stolga yaqinlashtiring.',
+              'Kuraklarni bir-biriga siqib sekin pastga tushing.'
+            ]
+          },
+          {
+            id: 'b2',
+            name: 'Polda "Superman" Kurak Tortish',
+            sets: '4 set × 15 marta',
+            rest: '60 soniya',
+            muscles: 'Orqa va Trapetsiya',
+            visual: buildVisuals(['superman']),
+            steps: [
+              'Qorin bilan yotib, qo‘llarni oldinga cho‘zing.',
+              'Ko‘krakni biroz ko‘tarib, tirsaklarni yonboshga torting.',
+              'Yuqorida 2 soniya ushlab turing.'
+            ]
+          },
+          {
+            id: 'b3',
+            name: 'Ryukzak / Og‘irlik Bilan Biceps Bukish',
+            sets: '4 set × 12–15 marta',
+            rest: '75 soniya',
+            muscles: 'Biceps',
+            visual: buildVisuals(['curl']),
+            steps: [
+              'Tirsaklarni tanaga yaqin tutib, ryukzakni yelkagacha ko‘taring.',
+              'Bicepsni tebratmasdan, sekin pastga tushiring.'
+            ]
+          },
+          {
+            id: 'b4',
+            name: 'Bilak Bukish va Panja Siqish (Forearms)',
+            sets: '3 set × 15–20 marta',
+            rest: '60 soniya',
+            muscles: 'Bilak (Forearms)',
+            visual: buildVisuals(['wristcurl']),
+            steps: [
+              'Bilakni tizza yoki stolga qo‘yib, kaftni yuqoriga va pastga buring.',
+              'Har bir takrorda bilak mushagini oxirigacha qising.'
+            ]
+          }
+        ]
+      },
+      C: {
+        title: 'C Kun: Oyoqlar, Qorin va Bilak',
+        subtitle: 'Umumiy massa, oyoq kuchi va qorin pressi mashqlari',
+        exercises: [
+          {
+            id: 'c1',
+            name: 'Bolgarcha Split Squat (Bir Oyoqli)',
+            sets: '4 set × 10–12 (har oyoqqa)',
+            rest: '90 soniya',
+            muscles: 'Oyoqlar (Kvadriceps & Dumba)',
+            visual: buildVisuals(['split']),
+            steps: [
+              'Bir oyoq orqadagi tayanchda, oldingi oyoq bilan pastga tushing.',
+              'Gavdani tik tutib, tovon orqali yuqoriga ko‘tariling.'
+            ]
+          },
+          {
+            id: 'c2',
+            name: 'Sekin Templi Chuqur Squat',
+            sets: '4 set × 15–20 marta',
+            rest: '75 soniya',
+            muscles: 'Oyoqlar',
+            visual: buildVisuals(['squat']),
+            steps: [
+              '3 soniya pastga tushing, 1 soniya to‘xtang va yuqoriga turing.',
+              'Tizzalar oyoq uchi yo‘nalishida bo‘lsin.'
+            ]
+          },
+          {
+            id: 'c3',
+            name: 'Plank va Pastki Press (Qorin)',
+            sets: '3 set × 45–60s / 15 marta',
+            rest: '60 soniya',
+            muscles: 'Qorin (Press)',
+            visual: buildVisuals(['plank', 'legraise']),
+            steps: [
+              'Qorin mushaklarini tarang tutib, belni cho‘ktirmang.',
+              'Nafas olishni bir maromda saqlang.'
+            ]
+          },
+          {
+            id: 'c4',
+            name: 'Teskari Bilak Yozish (Wrist Extensions)',
+            sets: '3 set × 15 marta',
+            rest: '60 soniya',
+            muscles: 'Bilak',
+            visual: buildVisuals(['wristext']),
+            steps: [
+              'Kaft pastga qaragan holda bilakni yuqoriga ko‘taring.',
+              'Sekin boshlang‘ich holatga qaytaring.'
+            ]
+          }
+        ]
+      },
+      BAND: {
+        title: 'Rezina Espander Mashg‘uloti (Resistance Band)',
+        subtitle: 'Doimiy qarshilik ostida mushakni maksimal charchatish va shakllantirish',
+        exercises: [
+          {
+            id: 'band1',
+            name: 'Espander Bilan Ko‘krakka Itarish (Band Chest Press)',
+            sets: '4 set × 12–16 marta',
+            rest: '75 soniya',
+            muscles: 'Ko‘krak, Old yelka, Triceps',
+            visual: buildVisuals(['bandchest']),
+            steps: [
+              'Rezina espanderni orqa tomondan (eshik yoki tana atrofidan) o‘tkazing.',
+              'Qo‘llarni oldinga to‘liq cho‘zib ko‘krakni qising, sekin qayting.'
+            ]
+          },
+          {
+            id: 'band2',
+            name: 'Espander Bilan Tortish (Band Bent-Over Row)',
+            sets: '4 set × 12–16 marta',
+            rest: '75 soniya',
+            muscles: 'Orqa, Biceps, Bilak',
+            visual: buildVisuals(['bandrow']),
+            steps: [
+              'Espanderni oyoq ostiga bosib, gavdani 45° engashtiring.',
+              'Tirsaklarni orqaga tortib, kuraklarni birlashtiring.'
+            ]
+          },
+          {
+            id: 'band3',
+            name: 'Espander Bilan Yelka Ko‘tarish (Band Lateral Raise)',
+            sets: '3 set × 15–20 marta',
+            rest: '60 soniya',
+            muscles: 'Yelka (O‘rta delta)',
+            visual: buildVisuals(['bandlat']),
+            steps: [
+              'Espander ustida turib, qo‘llarni yon tomonga yelka balandligigacha ko‘taring.',
+              'Silkitmasdan, nazorat ostida pastga tushiring.'
+            ]
+          },
+          {
+            id: 'band4',
+            name: 'Espander Bilan Biceps va Triceps Super-set',
+            sets: '3 set × 15 marta',
+            rest: '60 soniya',
+            muscles: 'Biceps, Triceps, Bilak',
+            visual: buildVisuals(['bandcurl', 'bandtri']),
+            steps: [
+              'Avval oyoq ostidagi espander bilan bicepsni buking, keyin yuqoridan tricepsga uzating.',
+              'Qo‘l qon aylanishini kuchaytiradi va hajm beradi.'
+            ]
+          }
+        ]
+      },
+      R: {
+        title: 'Tiklanish Kuni (Mushaklar O‘sish Kuni)',
+        subtitle: 'Mushak tolalari dam olish va to‘g‘ri ovqatlanish vaqtida tiklanadi',
+        exercises: [
+          {
+            id: 'r1',
+            name: 'To‘liq Tana Cho‘zilishi va Nafas Mashqi',
+            sets: '10–15 daqiqa',
+            rest: 'Erkin',
+            muscles: 'Barcha mushak guruhlari',
+            visual: buildVisuals(['stretch']),
+            steps: [
+              'Ko‘krak, orqa, oyoq va bilaklarni og‘riqsiz, mayin cho‘zing.',
+              'Bugun kaloriya va suv me’yorini to‘liq bajaring.'
+            ]
+          }
+        ]
+      }
+    };
+
+    const MUSCLE_MAP_DATA = {
+      chest: {
+        title: 'Ko‘krak Mushaklari (Pectoralis)',
+        desc: 'Ko‘krak hajmini oshirish uchun otjimaniya, oyoq balandda otjimaniya va rezina espander itarish mashqlari tavsiya etiladi.',
+        exercises: ['a1', 'a2', 'band1']
+      },
+      shoulders: {
+        title: 'Yelka Mushaklari (Deltoids)',
+        desc: 'Keng yelka ko‘rinishi uchun Pike push-ups va espanderda yon tomonga ko‘tarish mashqlari juda samarali.',
+        exercises: ['a3', 'a1', 'band3']
+      },
+      biceps: {
+        title: 'Biceps (Ikki boshli mushak)',
+        desc: 'Tirsakni mahkam tutgan holda sekin ko‘tarish va tushirish (eksentrik faza) biceps o‘sishi uchun kalit.',
+        exercises: ['b3', 'b1', 'band4']
+      },
+      triceps: {
+        title: 'Triceps (Uch boshli mushak)',
+        desc: 'Qo‘l hajmining katta qismini tashkil etadi. Dips va espander mashqlari bilan faol ishlaydi.',
+        exercises: ['a4', 'a1', 'band4']
+      },
+      back: {
+        title: 'Orqa Mushaklari (Latissimus & Trapetsiya)',
+        desc: 'V-shakldagi tana uchun stol ostida tortilish, espander tortish va kurakni siqish mashqlarini bajaring.',
+        exercises: ['b1', 'b2', 'band2']
+      },
+      abs: {
+        title: 'Qorin Mushaklari (Core / Press)',
+        desc: 'Tana barqarorligi va belni himoya qilish uchun plank va pastki press mashqlari foydali.',
+        exercises: ['c3']
+      },
+      forearms: {
+        title: 'Bilak Mushaklari (Forearms)',
+        desc: 'Kuchli tutish va bilak qalinligi uchun bilak bukish, espander va tortish mashqlari tavsiya etiladi.',
+        exercises: ['b4', 'c4', 'b3']
+      },
+      legs: {
+        title: 'Oyoq Mushaklari (Kvadriceps, Dumba, Boldir)',
+        desc: 'Oyoq mashqlari katta mushak guruhlarini ishlatib, umumiy tana massasi va kuchini rivojlantiradi.',
+        exercises: ['c1', 'c2']
+      }
+    };
+
+    function findExerciseById(exId) {
+      for (const key of Object.keys(WORKOUT_PROGRAMS)) {
+        const found = WORKOUT_PROGRAMS[key].exercises.find(e => e.id === exId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function buildAICoachInsights() {
+      const totals = appState.meals.reduce((acc, m) => {
+        acc.kcal += Number(m.kcal || 0);
+        acc.protein += Number(m.protein || 0);
+        acc.carbs += Number(m.carbs || 0);
+        acc.fat += Number(m.fat || 0);
+        return acc;
+      }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+
+      const cw = Number(appState.currentWeight || appState.profile.currentWeight || 68.0);
+      const gw = Number(appState.profile.goalWeight || 80.0);
+      const diff = Number((gw - cw).toFixed(1));
+      const kcalTarget = appState.targets.kcal;
+      const protTarget = appState.targets.protein;
+      const waterTarget = appState.targets.waterMl;
+
+      const kcalRatio = kcalTarget > 0 ? totals.kcal / kcalTarget : 0;
+      const protRatio = protTarget > 0 ? totals.protein / protTarget : 0;
+      const waterRatio = waterTarget > 0 ? appState.waterMl / waterTarget : 0;
+      const doneTasks = appState.dailyTasks.filter(t => t.done).length;
+
+      let goalSummary = '';
+      if (diff > 0.5) {
+        goalSummary = `Maqsadingiz ${gw.toFixed(1)} kg (+${diff} kg). Xavfsiz massa yig‘ish uchun kunlik ${kcalTarget} kkal va ${protTarget}g oqsil me’yori belgilangan.`;
+      } else if (diff < -0.5) {
+        goalSummary = `Maqsadingiz ${gw.toFixed(1)} kg (${diff} kg). Mushakni saqlagan holda vazn kamaytirish uchun ${kcalTarget} kkal va ${protTarget}g oqsil tavsiya etiladi.`;
+      } else {
+        goalSummary = `Siz maqsad vazningizga (${gw.toFixed(1)} kg) yaqin/mos holatdasiz. Natijani barqaror ushlash uchun ${kcalTarget} kkal rejimi mos.`;
+      }
+
+      const statusScore = Math.min(100, Math.round(
+        (Math.min(1, kcalRatio) * 35) +
+        (Math.min(1, protRatio) * 30) +
+        (Math.min(1, waterRatio) * 15) +
+        ((doneTasks / Math.max(1, appState.dailyTasks.length)) * 20)
+      ));
+
+      const cards = [
+        {
+          tag: 'Ovqatlanish Tahlili',
+          color: 'text-emerald-400',
+          title: kcalRatio < 0.5
+            ? `Yana ${Math.max(0, Math.round(kcalTarget - totals.kcal))} kkal qoldi`
+            : kcalRatio <= 1.1
+            ? 'Kaloriya ritmi sog‘lom yo‘nalishda'
+            : 'Kaloriya me’yoridan biroz oshdi',
+          body: kcalRatio < 0.5
+            ? 'Kaloriya zichligi yuqori taomlar (yulaf + sut + banan, guruch + go‘sht yoki yong‘oq) qo‘shing.'
+            : kcalRatio <= 1.1
+            ? `Oqsil ko‘rsatkichi: ${Math.round(totals.protein)}/${protTarget}g. Kun davomida oqsilni 3–4 ovqatga bo‘ling.`
+            : 'Keyingi taomda ortiqcha yog‘li va shirin mahsulotlarni kamaytirib, oqsil va sabzavotga e’tibor bering.'
+        },
+        {
+          tag: 'Mashg‘ulot & Tiklanish',
+          color: 'text-amber-400',
+          title: `Joriy split: ${appState.selectedWorkoutDay} Kun`,
+          body: appState.selectedWorkoutDay === 'R'
+            ? 'Tiklanish kuni: yengil cho‘zilish qiling va uyquni boy bermang — mushaklar dam olishda o‘sadi.'
+            : 'Har bir setda texnikani to‘g‘ri bajaring, dam olish taymeridan (60–90s) foydalaning va mashqdan keyin oqsil qabul qiling.'
+        },
+        {
+          tag: 'Suv & Maqsad Strategiyasi',
+          color: 'text-sky-400',
+          title: `Suv: ${(appState.waterMl / 1000).toFixed(2)} / ${(waterTarget / 1000).toFixed(2)} L`,
+          body: waterRatio < 0.6
+            ? 'Suv yetishmasligi mashq unumdorligini pasaytiradi. Yaqin 1 soat ichida 250–500 ml suv iching.'
+            : 'Suv balansi yaxshi! Haftalik vaznni bir xil vaqtda o‘lchab, keskin o‘zgarishlarsiz oldinga harakatlaning.'
+        }
+      ];
+
+      return { statusScore, goalSummary, cards };
+    }
+
+    function renderAICoach() {
+      const summaryBox = document.getElementById('aiCoachSummaryBox');
+      const cardsGrid = document.getElementById('aiCoachCardsGrid');
+      if (!summaryBox || !cardsGrid) return;
+
+      const focus = document.getElementById('aiFocusSelect')?.value || 'auto';
+      const insights = buildAICoachInsights();
+
+      summaryBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+              AI Kunlik Indeksi: ${insights.statusScore}/100 • Fokus: ${focus.toUpperCase()}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${insights.goalSummary}</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold shrink-0">
+            Tavsiya #${appState.aiCoachSeed || 1}
+          </div>
+        </div>
+      `;
+
+      let filteredCards = insights.cards;
+      if (focus === 'nutrition') filteredCards = [insights.cards[0], insights.cards[2], insights.cards[1]];
+      if (focus === 'workout') filteredCards = [insights.cards[1], insights.cards[2], insights.cards[0]];
+      if (focus === 'weight') filteredCards = [insights.cards[2], insights.cards[0], insights.cards[1]];
+
+      cardsGrid.innerHTML = filteredCards.map(c => `
+        <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider ${c.color}">${c.tag}</div>
+          <h3 class="text-sm font-extrabold text-white">${c.title}</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">${c.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function refreshAICoachAnalysis() {
+      appState.aiCoachSeed = (appState.aiCoachSeed || 1) + 1;
+      saveState();
+      renderAICoach();
+      showToast('AI Fitness Coach kunlik natijalarni qayta tahlil qildi!', 'success');
+    }
+
+    function renderAll() {
+      appState.targets = calculateSafeTargets(appState.profile);
+      updateHeaderAndProfileLabels();
+      updateDashboardKPIs();
+      renderAICoach();
+      renderTimeline();
+      renderChecklist();
+      renderPresetFoods();
+      renderFoodLog();
+      renderRecommendedPlan();
+      renderWorkoutDay(appState.selectedWorkoutDay);
+      renderMuscleMap();
+      renderProgressTab();
+      renderProfileSettingsForm();
+      renderReminderToggles();
+      updateNotificationUI();
+    }
+
+    function updateHeaderAndProfileLabels() {
+      const p = appState.profile;
+      const cw = Number(appState.currentWeight || p.currentWeight || 68.0);
+      const gw = Number(p.goalWeight || 80.0);
+      document.getElementById('headerProfileSummary').textContent =
+        `${p.age} yosh • ${p.heightCm} sm • ${cw.toFixed(1)} → ${gw.toFixed(1)} kg`;
+
+      document.getElementById('macroSubtitleText').textContent =
+        `${p.age} yosh, ${p.heightCm} sm, ${cw.toFixed(1)} kg → ${gw.toFixed(1)} kg uchun avtomatik me’yor`;
+
+      document.getElementById('waterTargetDesc').textContent =
+        `Maqsad: ${(appState.targets.waterMl / 1000).toFixed(2)} L — muntazam suv ichish tavsiya etiladi`;
+    }
+
+    function updateDashboardKPIs() {
+      const p = appState.profile;
+      const cw = Number(appState.currentWeight || 68.0);
+      const startW = Number(p.startWeight || 68.0);
+      const goalW = Number(p.goalWeight || 80.0);
+
+      const diffTotal = goalW - startW;
+      const diffCurrent = cw - startW;
+
+      let pct = 0;
+      if (Math.abs(diffTotal) > 0.05) {
+        pct = Math.min(100, Math.max(0, Math.round((diffCurrent / diffTotal) * 100)));
+      } else {
+        pct = 100;
+      }
+
+      const remaining = Math.abs(goalW - cw).toFixed(1);
+      const deltaSign = goalW >= cw ? '+' : '-';
+      document.getElementById('dashGoalDeltaBadge').textContent = `${deltaSign}${remaining} kg maqsad`;
+      document.getElementById('dashCurrentWeight').textContent = cw.toFixed(1);
+      document.getElementById('dashGoalWeightLabel').textContent = `/ ${goalW.toFixed(1)} kg`;
+      document.getElementById('dashWeightBar').style.width = `${Math.max(4, pct)}%`;
+      document.getElementById('dashWeightLeft').textContent =
+        `${goalW.toFixed(1)} kg gacha ${remaining} kg qoldi (${pct}%)`;
+
+      const totals = appState.meals.reduce((acc, m) => {
+        acc.kcal += Number(m.kcal || 0);
+        acc.protein += Number(m.protein || 0);
+        acc.carbs += Number(m.carbs || 0);
+        acc.fat += Number(m.fat || 0);
+        return acc;
+      }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+
+      const kcalTarget = appState.targets.kcal;
+      const kcalPct = Math.min(100, Math.round((totals.kcal / kcalTarget) * 100));
+      const kcalLeft = Math.max(0, kcalTarget - totals.kcal);
+
+      document.getElementById('dashGoalModeBadge').textContent = appState.targets.modeLabel;
+      document.getElementById('dashKcalCurrent').textContent = Math.round(totals.kcal);
+      document.getElementById('dashKcalTarget').textContent = `/ ${kcalTarget} kkal`;
+      document.getElementById('dashKcalBar').style.width = `${kcalPct}%`;
+      document.getElementById('dashKcalLeft').textContent =
+        kcalLeft > 0 ? `Yana ${Math.round(kcalLeft)} kkal kerak` : '✓ Kunlik kaloriya me’yori bajarildi!';
+
+      const pTarget = appState.targets.protein;
+      const cTarget = appState.targets.carbs;
+      const fTarget = appState.targets.fat;
+
+      document.getElementById('macroProteinText').textContent = `${Math.round(totals.protein)} / ${pTarget} g`;
+      document.getElementById('macroProteinBar').style.width = `${Math.min(100, Math.round((totals.protein / pTarget) * 100))}%`;
+
+      document.getElementById('macroCarbText').textContent = `${Math.round(totals.carbs)} / ${cTarget} g`;
+      document.getElementById('macroCarbBar').style.width = `${Math.min(100, Math.round((totals.carbs / cTarget) * 100))}%`;
+
+      document.getElementById('macroFatText').textContent = `${Math.round(totals.fat)} / ${fTarget} g`;
+      document.getElementById('macroFatBar').style.width = `${Math.min(100, Math.round((totals.fat / fTarget) * 100))}%`;
+
+      const waterTarget = appState.targets.waterMl;
+      const waterL = (appState.waterMl / 1000).toFixed(2);
+      const waterTargetL = (waterTarget / 1000).toFixed(2);
+      const waterPct = Math.min(100, Math.round((appState.waterMl / waterTarget) * 100));
+      const glasses = Math.floor(appState.waterMl / 250);
+
+      document.getElementById('dashWaterCurrent').textContent = waterL;
+      document.getElementById('dashWaterTarget').textContent = `/ ${waterTargetL} L`;
+      document.getElementById('dashWaterBar').style.width = `${waterPct}%`;
+      document.getElementById('dashWaterCount').textContent = `${glasses} stakan (250 ml) ichildi`;
+      document.getElementById('waterPercentBadge').textContent = `${waterPct}%`;
+
+      const doneTasks = appState.dailyTasks.filter(t => t.done).length;
+      const totalTasks = appState.dailyTasks.length;
+      document.getElementById('dashTasksDone').textContent = doneTasks;
+      document.getElementById('dashTasksTotal').textContent = `/ ${totalTasks} vazifa`;
+      document.getElementById('dashTasksBar').style.width = `${Math.round((doneTasks / totalTasks) * 100)}%`;
+      document.getElementById('dashStreakBadge').textContent = `🔥 ${appState.streak} kun`;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      container.innerHTML = appState.reminders.map(item => {
+        const [hh, mm] = item.time.split(':').map(Number);
+        const itemMin = hh * 60 + mm;
+        const isPast = currentMinutes > itemMin + 30;
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-xl border ${isPast ? 'bg-slate-900/40 border-white/5 opacity-70' : 'bg-slate-900/90 border-white/10'}">
+            <div class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-extrabold text-xs tabular-nums shrink-0 mt-0.5">
+              ${item.time}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-white truncate">${esc(item.title)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${esc(item.desc)}</div>
+            </div>
+            <span class="text-[11px] font-semibold ${item.enabled ? 'text-emerald-400' : 'text-slate-500'}">
+              ${item.enabled ? '🔔' : '🔕'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('dailyChecklist');
+      container.innerHTML = appState.dailyTasks.map(task => `
+        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/80 border border-white/5 cursor-pointer transition select-none">
+          <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="w-5 h-5 rounded-md accent-emerald-500 cursor-pointer shrink-0" />
+          <span class="text-xs sm:text-sm ${task.done ? 'line-through text-slate-500' : 'text-slate-200 font-medium'}">${esc(task.text)}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderPresetFoods() {
+      const grid = document.getElementById('presetFoodsGrid');
+      const query = (document.getElementById('foodSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = PRESET_FOODS.filter(f => f.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 text-center py-4 text-xs text-slate-500">Mos taom topilmadi</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const realIdx = PRESET_FOODS.indexOf(f);
+        return `
+          <button type="button" onclick="quickAddPresetFood(${realIdx})" class="p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-left transition group">
+            <div class="text-xs font-bold text-slate-200 group-hover:text-emerald-400 line-clamp-1">${f.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
+              <span class="text-amber-400 font-semibold">${f.kcal} kkal</span>
+              <span>O:${f.protein}g • U:${f.carbs}g • Y:${f.fat}g</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFoodLog() {
+      const list = document.getElementById('foodLogList');
+      const totals = appState.meals.reduce((acc, m) => {
+        acc.kcal += Number(m.kcal || 0);
+        acc.protein += Number(m.protein || 0);
+        acc.carbs += Number(m.carbs || 0);
+        acc.fat += Number(m.fat || 0);
+        return acc;
+      }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+
+      document.getElementById('nutritionSummaryLine').textContent =
+        `Jami: ${Math.round(totals.kcal)} kkal • ${Math.round(totals.protein)}g Oqsil • ${Math.round(totals.carbs)}g Uglevod • ${Math.round(totals.fat)}g Yog‘`;
+
+      if (appState.meals.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl bg-slate-900/50 border border-dashed border-white/10">
+            <p class="text-sm font-semibold text-slate-400">Hali bugun ovqat kiritilmagan</p>
+            <p class="text-xs text-slate-500 mt-1">Chap tarafdan ovqat kiriting yoki o‘zbek taomlari bazasidan tanlang</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = appState.meals.map(meal => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/90 border border-white/10">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-bold text-slate-300 tabular-nums">${meal.time || '--:--'}</span>
+              <h4 class="text-xs sm:text-sm font-bold text-white truncate">${esc(meal.name)}</h4>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-400 mt-1.5">
+              <span class="text-amber-400 font-bold">${meal.kcal} kkal</span>
+              <span class="text-emerald-400">Oqsil: ${meal.protein}g</span>
+              <span>Uglevod: ${meal.carbs}g</span>
+              <span>Yog‘: ${meal.fat}g</span>
+            </div>
+          </div>
+          <button onclick="deleteFood('${meal.id}')" title="O‘chirish" class="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderRecommendedPlan() {
+      const container = document.getElementById('recommendedPlanList');
+      container.innerHTML = appState.mealPlan.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-white/5">
+          <div class="min-w-0 flex-1">
+            <span class="text-amber-400 font-bold mr-1.5 tabular-nums">${item.time}</span>
+            <span class="text-slate-200 font-medium">${esc(item.name)}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-emerald-400 font-bold">${item.kcal} kkal</span>
+            <button type="button" onclick="editPlanItem(${idx})" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold">Tahrir</button>
+            <button type="button" onclick="deletePlanItem(${idx})" class="px-2 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-[11px] font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWorkoutDay(dayKey) {
+      if (!WORKOUT_PROGRAMS[dayKey]) dayKey = 'A';
+      appState.selectedWorkoutDay = dayKey;
+      saveState();
+
+      document.querySelectorAll('.wday-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-wday') === dayKey;
+        btn.className = isSelected
+          ? 'wday-btn p-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-left transition'
+          : 'wday-btn p-3 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800 text-left transition';
+      });
+
+      const program = WORKOUT_PROGRAMS[dayKey];
+      const grid = document.getElementById('workoutExercisesGrid');
+
+      grid.innerHTML = program.exercises.map((ex, idx) => {
+        const isDone = !!appState.completedExercises[ex.id];
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border ${isDone ? 'border-emerald-500/50 bg-emerald-950/10' : 'border-white/10'}">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">${ex.muscles}</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${idx + 1}. ${ex.name}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-extrabold shrink-0">${ex.sets}</span>
+              </div>
+
+              <div class="mb-4">${ex.visual}</div>
+
+              <div class="space-y-1.5 mb-4">
+                <div class="text-xs font-bold text-slate-300">Bajarish texnikasi:</div>
+                <ul class="space-y-1 text-xs text-slate-400 list-disc pl-4">
+                  ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <button onclick="startRestTimer(restSeconds('${ex.rest}'))" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+                ⏱ Dam: ${ex.rest}
+              </button>
+              <button onclick="toggleExerciseDone('${ex.id}')" class="px-4 py-2 rounded-xl font-bold text-xs transition ${isDone ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}">
+                ${isDone ? '✓ Bajarildi' : 'Bajarildi deb belgilash'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectWorkoutDay(dayKey) {
+      renderWorkoutDay(dayKey);
+    }
+
+    function setMuscleView(view) {
+      const frontSvg = document.getElementById('muscleMapFrontSvg');
+      const backSvg = document.getElementById('muscleMapBackSvg');
+      const btnFront = document.getElementById('btnFrontView');
+      const btnBack = document.getElementById('btnBackView');
+
+      if (view === 'back') {
+        frontSvg.classList.add('hidden');
+        backSvg.classList.remove('hidden');
+        btnBack.className = 'px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition';
+        btnFront.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition';
+      } else {
+        backSvg.classList.add('hidden');
+        frontSvg.classList.remove('hidden');
+        btnFront.className = 'px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs transition';
+        btnBack.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition';
+      }
+    }
+
+    function selectMuscleGroup(groupKey) {
+      if (!MUSCLE_MAP_DATA[groupKey]) return;
+      appState.selectedMuscle = groupKey;
+      saveState();
+      renderMuscleMap();
+    }
+
+    function renderMuscleMap() {
+      const key = MUSCLE_MAP_DATA[appState.selectedMuscle] ? appState.selectedMuscle : 'chest';
+      const info = MUSCLE_MAP_DATA[key];
+
+      document.querySelectorAll('.muscle-zone').forEach(el => el.classList.remove('muscle-selected'));
+      document.querySelectorAll(`[id^="m-front-${key}"], [id^="m-back-${key}"]`).forEach(el => {
+        el.classList.add('muscle-selected');
+      });
+
+      const titleEl = document.getElementById('selectedMuscleTitle');
+      const descEl = document.getElementById('selectedMuscleDesc');
+      const container = document.getElementById('muscleExercisesContainer');
+      if (!titleEl || !descEl || !container) return;
+
+      titleEl.textContent = info.title;
+      descEl.textContent = info.desc;
+
+      container.innerHTML = info.exercises.map(exId => {
+        const ex = findExerciseById(exId);
+        if (!ex) return '';
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-extrabold text-white">${ex.name}</div>
+                <div class="text-[11px] text-emerald-400 font-semibold">${ex.muscles}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold shrink-0">${ex.sets}</span>
+            </div>
+            <div>${ex.visual}</div>
+            <ul class="space-y-1 text-xs text-slate-400 list-disc pl-4">
+              ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProgressTab() {
+      const p = appState.profile;
+      const cw = Number(appState.currentWeight || 68.0);
+      const startW = Number(p.startWeight || 68.0);
+      const goalW = Number(p.goalWeight || 80.0);
+      const heightM = Number(p.heightCm || 179) / 100;
+      const bmi = (cw / (heightM * heightM)).toFixed(1);
+      const gained = (cw - startW).toFixed(1);
+
+      const diffTotal = goalW - startW;
+      const diffCurrent = cw - startW;
+      const pct = Math.abs(diffTotal) > 0.05
+        ? Math.min(100, Math.max(0, Math.round((diffCurrent / diffTotal) * 100)))
+        : 100;
+
+      document.getElementById('progressGoalHeading').textContent =
+        `${startW.toFixed(1)} kg → ${goalW.toFixed(1)} kg (${goalW >= startW ? '+' : ''}${diffTotal.toFixed(1)} kg Maqsad)`;
+      document.getElementById('progressStartLabel').textContent = `Start: ${startW.toFixed(1)} kg`;
+      document.getElementById('progressTargetLabel').textContent = `Maqsad: ${goalW.toFixed(1)} kg`;
+      document.getElementById('bmiValue').textContent = bmi;
+      document.getElementById('gainedWeightStat').textContent = `${Number(gained) >= 0 ? '+' : ''}${gained} kg`;
+      document.getElementById('goalCompletionStat').textContent = `${pct}%`;
+      document.getElementById('progressPercentLabel').textContent = `${pct}% bajarildi (${cw.toFixed(1)} kg)`;
+      document.getElementById('mainGoalProgressBar').style.width = `${Math.max(3, pct)}%`;
+
+      const dateInput = document.getElementById('weightDateInput');
+      if (!dateInput.value) {
+        dateInput.value = localDate();
+      }
+
+      const list = document.getElementById('weightHistoryList');
+      const sorted = [...appState.weightHistory].sort((a, b) => b.date.localeCompare(a.date));
+      list.innerHTML = sorted.map(entry => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-white/5 text-xs">
+          <span class="text-slate-400 font-medium">${entry.date}</span>
+          <div class="flex items-center gap-3">
+            <span class="font-extrabold text-white">${Number(entry.weight).toFixed(1)} kg</span>
+            ${sorted.length > 1 ? `<button onclick="deleteWeightEntry('${entry.date}')" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      drawWeightChart();
+      renderWeeklyMonthlyReports();
+    }
+
+    function renderWeeklyMonthlyReports() {
+      const grid = document.getElementById('reportsGrid');
+      if (!grid) return;
+
+      const sorted = [...appState.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
+      const now = new Date();
+      const sevenDaysAgo = localDate(new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000));
+      const thirtyDaysAgo = localDate(new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000));
+
+      const weekEntries = sorted.filter(e => e.date >= sevenDaysAgo);
+      const monthEntries = sorted.filter(e => e.date >= thirtyDaysAgo);
+
+      const weekDelta = weekEntries.length >= 2
+        ? (Number(weekEntries[weekEntries.length - 1].weight) - Number(weekEntries[0].weight)).toFixed(1)
+        : '0.0';
+
+      const monthDelta = monthEntries.length >= 2
+        ? (Number(monthEntries[monthEntries.length - 1].weight) - Number(monthEntries[0].weight)).toFixed(1)
+        : '0.0';
+
+      const doneTasks = appState.dailyTasks.filter(t => t.done).length;
+      const taskRate = Math.round((doneTasks / Math.max(1, appState.dailyTasks.length)) * 100);
+
+      grid.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-1.5">
+          <div class="text-xs font-bold uppercase text-emerald-400">Haftalik Hisobot (7 kun)</div>
+          <div class="text-lg font-black text-white">Vazn o‘zgarishi: ${Number(weekDelta) >= 0 ? '+' : ''}${weekDelta} kg</div>
+          <p class="text-xs text-slate-400">O‘lchovlar soni: ${weekEntries.length} ta • Sog‘lom oraliq: +0.3 – +0.6 kg/hafta</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-1.5">
+          <div class="text-xs font-bold uppercase text-amber-400">Oylik Hisobot (30 kun)</div>
+          <div class="text-lg font-black text-white">Vazn o‘zgarishi: ${Number(monthDelta) >= 0 ? '+' : ''}${monthDelta} kg</div>
+          <p class="text-xs text-slate-400">Intizom seriyasi: ${appState.streak} kun • O‘lchovlar: ${monthEntries.length} ta</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-1.5">
+          <div class="text-xs font-bold uppercase text-sky-400">Bugungi Maqsadlar</div>
+          <div class="text-lg font-black text-white">Vazifalar: ${doneTasks}/${appState.dailyTasks.length} (${taskRate}%)</div>
+          <p class="text-xs text-slate-400">Me’yor: ${appState.targets.kcal} kkal • ${appState.targets.protein}g oqsil</p>
+        </div>
+      `;
+    }
+
+    function drawWeightChart() {
+      const canvas = document.getElementById('weightChartCanvas');
+      const container = document.getElementById('chartContainer');
+      if (!canvas || !container) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = container.getBoundingClientRect();
+      const width = Math.max(280, rect.width - 16);
+      const height = Math.max(260, rect.height - 16);
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const data = [...appState.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
+      const goalW = Number(appState.profile.goalWeight || 80.0);
+      const weights = data.map(d => Number(d.weight));
+      const minW = Math.floor(Math.min(65, goalW - 5, ...weights) - 1);
+      const maxW = Math.ceil(Math.max(82, goalW + 2, ...weights) + 1);
+
+      const pad = { top: 24, right: 24, bottom: 34, left: 46 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+      const yForWeight = (w) => pad.top + plotH - ((w - minW) / Math.max(1, maxW - minW)) * plotH;
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+
+      const step = Math.max(2, Math.ceil((maxW - minW) / 8));
+      for (let w = minW; w <= maxW; w += step) {
+        const y = yForWeight(w);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+        ctx.fillText(`${w}kg`, 6, y + 4);
+      }
+
+      const goalY = yForWeight(goalW);
+      ctx.save();
+      ctx.strokeStyle = '#ffa800';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, goalY);
+      ctx.lineTo(pad.left + plotW, goalY);
+      ctx.stroke();
+      ctx.fillStyle = '#ffa800';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText(`MAQSAD: ${goalW.toFixed(1)} KG`, pad.left + 8, goalY - 6);
+      ctx.restore();
+
+      if (data.length === 0) return;
+
+      const points = data.map((d, i) => {
+        const x = data.length === 1
+          ? pad.left + plotW / 2
+          : pad.left + (i / (data.length - 1)) * plotW;
+        const y = yForWeight(Number(d.weight));
+        return { x, y, weight: Number(d.weight), date: d.date };
+      });
+
+      if (points.length > 1) {
+        const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+        grad.addColorStop(0, 'rgba(255, 106, 0, 0.35)');
+        grad.addColorStop(1, 'rgba(255, 106, 0, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, pad.top + plotH);
+        points.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(points[points.length - 1].x, pad.top + plotH);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#ff6a00';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        points.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+      }
+
+      points.forEach((p, idx) => {
+        ctx.fillStyle = '#ff6a00';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0b0b0d';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText(`${p.weight.toFixed(1)}`, p.x - 12, p.y - 10);
+
+        if (idx === 0 || idx === points.length - 1 || points.length <= 6) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '10px Inter, sans-serif';
+          ctx.fillText(p.date.slice(5), p.x - 14, pad.top + plotH + 18);
+        }
+      });
+    }
+
+    function downloadProgressReportImage() {
+      drawWeightChart();
+      const chartCanvas = document.getElementById('weightChartCanvas');
+      if (!chartCanvas) {
+        showToast('Grafik topilmadi', 'error');
+        return;
+      }
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 900;
+      exportCanvas.height = 560;
+      const ctx = exportCanvas.getContext('2d');
+
+      ctx.fillStyle = '#0b0b0d';
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      ctx.fillStyle = '#ff6a00';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillText('SMART BULK 2.0 PREMIUM — Progress Hisoboti', 32, 48);
+
+      const cw = Number(appState.currentWeight || 68.0);
+      const gw = Number(appState.profile.goalWeight || 80.0);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText(
+        `Profil: ${appState.profile.age} yosh • ${appState.profile.heightCm} sm • Vazn: ${cw.toFixed(1)} kg / Maqsad: ${gw.toFixed(1)} kg • Kunlik me'yor: ${appState.targets.kcal} kkal`,
+        32, 80
+      );
+
+      ctx.drawImage(chartCanvas, 32, 105, 836, 415);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.fillText(`Sana: ${localDate()} • Sog‘lom va barqaror natija sari`, 32, 540);
+
+      const url = exportCanvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SMART_BULK_2.0_Progress_${localDate()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Progress hisoboti PNG rasm shaklida yuklab olindi!', 'success');
+    }
+
+    function saveProgressReportPDF() {
+      showToast('PDF saqlash oynasi ochilmoqda ("Save as PDF" ni tanlang)...', 'info');
+      setTimeout(() => window.print(), 250);
+    }
+
+    function renderProfileSettingsForm() {
+      const p = appState.profile;
+      const ageEl = document.getElementById('profAge');
+      if (!ageEl) return;
+      ageEl.value = p.age;
+      document.getElementById('profHeight').value = p.heightCm;
+      document.getElementById('profCurrentWeight').value = Number(appState.currentWeight || p.currentWeight || 68.0).toFixed(1);
+      document.getElementById('profGoalWeight').value = Number(p.goalWeight || 80.0).toFixed(1);
+      document.getElementById('profActivity').value = String(p.activityFactor || 1.72);
+
+      document.getElementById('safeRecommendationHint').textContent =
+        `Hisoblangan xavfsiz me’yor: ${appState.targets.kcal} kkal • ${appState.targets.protein}g oqsil • ${appState.targets.carbs}g uglevod • ${appState.targets.fat}g yog‘ • ${(appState.targets.waterMl / 1000).toFixed(2)}L suv.`;
+    }
+
+    function handleSaveProfileSettings(e) {
+      e.preventDefault();
+      const age = parseInt(document.getElementById('profAge').value, 10);
+      const heightCm = parseInt(document.getElementById('profHeight').value, 10);
+      const currentWeight = parseFloat(document.getElementById('profCurrentWeight').value);
+      const goalWeight = parseFloat(document.getElementById('profGoalWeight').value);
+      const activityFactor = parseFloat(document.getElementById('profActivity').value);
+
+      if (isNaN(age) || isNaN(heightCm) || isNaN(currentWeight) || isNaN(goalWeight)) {
+        showToast('Ma’lumotlarni to‘g‘ri kiriting', 'error');
+        return;
+      }
+      if (age < 14 || age > 85 || heightCm < 130 || heightCm > 230 || currentWeight < 35 || currentWeight > 200 || goalWeight < 40 || goalWeight > 200) {
+        showToast('Qiymatlar oralig‘i: yosh 14–85, bo‘y 130–230, vazn 35–200 kg', 'error');
+        return;
+      }
+
+      appState.profile = {
+        ...appState.profile,
+        age,
+        heightCm,
+        currentWeight,
+        goalWeight,
+        activityFactor
+      };
+      appState.currentWeight = currentWeight;
+      appState.targets = calculateSafeTargets(appState.profile);
+
+      const today = localDate();
+      const idx = appState.weightHistory.findIndex(w => w.date === today);
+      if (idx >= 0) appState.weightHistory[idx].weight = currentWeight;
+      else appState.weightHistory.push({ date: today, weight: currentWeight });
+
+      saveState();
+      renderAll();
+      showToast(`Profil yangilandi! Yangi kunlik me’yor: ${appState.targets.kcal} kkal`, 'success');
+    }
+
+    function resetProfileToDefault80() {
+      appState.profile = {
+        ...appState.profile,
+        age: 19,
+        heightCm: 179,
+        goalWeight: 80.0,
+        activityFactor: 1.72
+      };
+      appState.targets = calculateSafeTargets(appState.profile);
+      saveState();
+      renderAll();
+      showToast('Standart 80.0 kg maqsad va 19 yosh / 179 sm profil tiklandi', 'info');
+    }
+
+    function renderReminderToggles() {
+      const list = document.getElementById('reminderTogglesList');
+      list.innerHTML = appState.reminders.map(r => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-white/5">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white"><span class="text-emerald-400 mr-1.5">${r.time}</span>${esc(r.title)}</div>
+          </div>
+          <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleReminder('${r.id}')" class="w-4 h-4 accent-emerald-500 cursor-pointer shrink-0" />
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === tabName;
+        btn.classList.toggle('bg-emerald-500/15', active);
+        btn.classList.toggle('text-emerald-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mnav') === tabName;
+        btn.className = active
+          ? 'mnav-btn tab-active flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition'
+          : 'mnav-btn text-slate-400 flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition';
+      });
+
+      if (tabName === 'progress') {
+        setTimeout(drawWeightChart, 60);
+      }
+      if (tabName === 'musclemap') {
+        renderMuscleMap();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleAddFood(e) {
+      e.preventDefault();
+      const name = document.getElementById('foodName').value.trim();
+      const kcal = Number(document.getElementById('foodKcal').value);
+      const protein = Number(document.getElementById('foodProtein').value) || 0;
+      const carbs = Number(document.getElementById('foodCarbs').value) || 0;
+      const fat = Number(document.getElementById('foodFat').value) || 0;
+      const time = document.getElementById('foodTime').value || '12:00';
+
+      if (!name || !(kcal > 0) || kcal > 5000 || protein < 0 || carbs < 0 || fat < 0) {
+        showToast('Nom va kaloriya (1–5000) to‘g‘ri kiritilishi shart', 'error');
+        return;
+      }
+
+      appState.meals.unshift({
+        id: 'm_' + Date.now(),
+        name, kcal, protein, carbs, fat, time
+      });
+
+      saveState();
+      renderAll();
+      e.target.reset();
+      document.getElementById('foodTime').value = new Date().toTimeString().slice(0, 5);
+      showToast(`"${name}" (+${kcal} kkal) qo‘shildi!`, 'success');
+    }
+
+    function quickAddPresetFood(idx) {
+      const f = PRESET_FOODS[idx];
+      if (!f) return;
+      const nowTime = new Date().toTimeString().slice(0, 5);
+      appState.meals.unshift({
+        id: 'm_' + Date.now(),
+        name: f.name,
+        kcal: f.kcal,
+        protein: f.protein,
+        carbs: f.carbs,
+        fat: f.fat,
+        time: nowTime
+      });
+      saveState();
+      renderAll();
+      showToast(`+${f.kcal} kkal (${f.name.slice(0, 24)}...) qo‘shildi`, 'success');
+    }
+
+    function handleFoodImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const hintKey = document.getElementById('photoHintSelect').value || 'palov';
+        const base = PHOTO_ESTIMATE_MAP[hintKey] || PHOTO_ESTIMATE_MAP.palov;
+        latestPhotoEstimate = { ...base };
+
+        document.getElementById('foodPhotoPreviewImg').src = e.target.result;
+        document.getElementById('photoEstimateTitle').textContent = `${base.name} (Fayl: ${file.name})`;
+        document.getElementById('photoEstimateMacros').textContent =
+          `Taxminan ${base.kcal} kkal • O:${base.protein}g • U:${base.carbs}g • Y:${base.fat}g`;
+        document.getElementById('foodPhotoPreviewBox').classList.remove('hidden');
+        showToast('Rasm yuklandi. Natija haqiqiy AI API ulanmagani sabab faqat taxminiy!', 'info');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyPhotoEstimateToForm() {
+      if (!latestPhotoEstimate) return;
+      document.getElementById('foodName').value = latestPhotoEstimate.name;
+      document.getElementById('foodKcal').value = latestPhotoEstimate.kcal;
+      document.getElementById('foodProtein').value = latestPhotoEstimate.protein;
+      document.getElementById('foodCarbs').value = latestPhotoEstimate.carbs;
+      document.getElementById('foodFat').value = latestPhotoEstimate.fat;
+      showToast('Taxminiy qiymatlar ovqat formasiga o‘tkazildi', 'success');
+    }
+
+    function deleteFood(id) {
+      appState.meals = appState.meals.filter(m => m.id !== id);
+      saveState();
+      renderAll();
+      showToast('Taom o‘chirildi', 'info');
+    }
+
+    function clearTodaysMeals() {
+      appState.meals = [];
+      saveState();
+      renderAll();
+      showToast('Bugungi ovqatlar ro‘yxati tozalandi', 'info');
+    }
+
+    function handleAddPlanItem(e) {
+      e.preventDefault();
+      const time = document.getElementById('planTimeInput').value || '15:30';
+      const name = document.getElementById('planNameInput').value.trim();
+      const kcal = Number(document.getElementById('planKcalInput').value);
+      if (!name || !kcal) return;
+
+      const protein = Math.round((kcal * 0.2) / 4);
+      const carbs = Math.round((kcal * 0.52) / 4);
+      const fat = Math.round((kcal * 0.28) / 9);
+
+      appState.mealPlan.push({ time, name, kcal, protein, carbs, fat });
+      appState.mealPlan.sort((a, b) => a.time.localeCompare(b.time));
+      saveState();
+      renderRecommendedPlan();
+      e.target.reset();
+      showToast('Kunlik rejaga yangi taom qo‘shildi', 'success');
+    }
+
+    function editPlanItem(idx) {
+      const item = appState.mealPlan[idx];
+      if (!item) return;
+      const newName = prompt('Rejadagi taom nomini o‘zgartiring:', item.name);
+      if (newName && newName.trim()) {
+        item.name = newName.trim();
+      }
+      const newKcalStr = prompt('Kaloriyani kiriting (kkal):', String(item.kcal));
+      const newKcal = parseInt(newKcalStr, 10);
+      if (!isNaN(newKcal) && newKcal > 0) {
+        item.kcal = newKcal;
+        item.protein = Math.round((newKcal * 0.2) / 4);
+        item.carbs = Math.round((newKcal * 0.52) / 4);
+        item.fat = Math.round((newKcal * 0.28) / 9);
+      }
+      saveState();
+      renderRecommendedPlan();
+      showToast('Reja bandi yangilandi', 'success');
+    }
+
+    function deletePlanItem(idx) {
+      appState.mealPlan.splice(idx, 1);
+      saveState();
+      renderRecommendedPlan();
+      showToast('Reja bandi o‘chirildi', 'info');
+    }
+
+    function resetDefaultMealPlan() {
+      appState.mealPlan = getDefaultMealPlan();
+      saveState();
+      renderRecommendedPlan();
+      showToast('Standart kunlik ovqatlanish rejasi tiklandi', 'info');
+    }
+
+    function loadRecommendedPlan() {
+      appState.mealPlan.forEach((item, i) => {
+        appState.meals.push({
+          id: 'rec_' + Date.now() + '_' + i,
+          name: item.name,
+          kcal: item.kcal,
+          protein: item.protein || Math.round((item.kcal * 0.2) / 4),
+          carbs: item.carbs || Math.round((item.kcal * 0.52) / 4),
+          fat: item.fat || Math.round((item.kcal * 0.28) / 9),
+          time: item.time
+        });
+      });
+      saveState();
+      renderAll();
+      showToast('Kunlik ovqatlanish rejasidagi taomlar bugunga yuklandi!', 'success');
+    }
+
+    function addWater(ml) {
+      appState.waterMl = Math.min(8000, (appState.waterMl || 0) + ml);
+      if (appState.waterMl >= appState.targets.waterMl) {
+        const waterTask = appState.dailyTasks.find(t => t.id === 't3');
+        if (waterTask) waterTask.done = true;
+      }
+      saveState();
+      renderAll();
+      playBeep(660, 0.08);
+      showToast(`+${ml} ml suv qo‘shildi! Jami: ${(appState.waterMl / 1000).toFixed(2)} L`, 'success');
+    }
+
+    function removeWater(ml) {
+      appState.waterMl = Math.max(0, (appState.waterMl || 0) - ml);
+      saveState();
+      renderAll();
+    }
+
+    function toggleTask(taskId) {
+      const task = appState.dailyTasks.find(t => t.id === taskId);
+      if (task) {
+        task.done = !task.done;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function resetDailyTasks() {
+      appState.dailyTasks.forEach(t => t.done = false);
+      saveState();
+      renderAll();
+      showToast('Kunlik vazifalar yangilandi', 'info');
+    }
+
+    function toggleExerciseDone(exId) {
+      appState.completedExercises[exId] = !appState.completedExercises[exId];
+      saveState();
+      renderWorkoutDay(appState.selectedWorkoutDay);
+    }
+
+    function completeTodaysWorkout() {
+      const program = WORKOUT_PROGRAMS[appState.selectedWorkoutDay] || WORKOUT_PROGRAMS.A;
+      program.exercises.forEach(ex => appState.completedExercises[ex.id] = true);
+      const wTask = appState.dailyTasks.find(t => t.id === 't4');
+      if (wTask) wTask.done = true;
+      saveState();
+      renderAll();
+      playBeep(880, 0.2);
+      showToast('Ajoyib! Bugungi mashg‘ulot bajarildi!', 'success');
+    }
+
+    function handleAddWeight(e) {
+      e.preventDefault();
+      const w = parseFloat(document.getElementById('weightInput').value);
+      const d = document.getElementById('weightDateInput').value;
+      if (!w || !d || w < 30 || w > 250 || d > localDate()) {
+        showToast('Vazn (30–250 kg) va sana (kelajak emas) to‘g‘ri bo‘lishi kerak', 'error');
+        return;
+      }
+
+      const existingIdx = appState.weightHistory.findIndex(item => item.date === d);
+      if (existingIdx >= 0) {
+        appState.weightHistory[existingIdx].weight = w;
+      } else {
+        appState.weightHistory.push({ date: d, weight: w });
+      }
+      appState.weightHistory.sort((a, b) => a.date.localeCompare(b.date));
+      appState.currentWeight = appState.weightHistory[appState.weightHistory.length - 1].weight;
+      appState.profile.currentWeight = appState.currentWeight;
+      appState.targets = calculateSafeTargets(appState.profile);
+
+      saveState();
+      renderAll();
+      document.getElementById('weightInput').value = '';
+      showToast(`Vazn saqlandi: ${w.toFixed(1)} kg (${d})`, 'success');
+    }
+
+    function deleteWeightEntry(dateStr) {
+      if (appState.weightHistory.length <= 1) return;
+      appState.weightHistory = appState.weightHistory.filter(item => item.date !== dateStr);
+      appState.currentWeight = appState.weightHistory[appState.weightHistory.length - 1].weight;
+      appState.profile.currentWeight = appState.currentWeight;
+      appState.targets = calculateSafeTargets(appState.profile);
+      saveState();
+      renderAll();
+      showToast('Vazn yozuvi o‘chirildi', 'info');
+    }
+
+    let restTimerInterval = null;
+    let restSecondsLeft = 90;
+
+    function playBeep(freq = 520, duration = 0.15) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(restSecondsLeft / 60)).padStart(2, '0');
+      const s = String(restSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('restTimerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function startRestTimer(seconds) {
+      stopRestTimer();
+      restSecondsLeft = seconds;
+      updateTimerDisplay();
+      playBeep(440, 0.1);
+      restTimerInterval = setInterval(() => {
+        restSecondsLeft--;
+        updateTimerDisplay();
+        if (restSecondsLeft <= 0) {
+          stopRestTimer();
+          playBeep(780, 0.25);
+          setTimeout(() => playBeep(980, 0.35), 260);
+          showToast('⏱ Dam olish tugadi! Keyingi setni boshlang!', 'success');
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      if (restTimerInterval) {
+        clearInterval(restTimerInterval);
+        restTimerInterval = null;
+      }
+      restSecondsLeft = 90;
+      updateTimerDisplay();
+    }
+
+    function updateNotificationUI() {
+      const badge = document.getElementById('notifStatusBadge');
+      const bellDot = document.getElementById('bellDot');
+      if (!badge || !bellDot) return;
+
+      if (!('Notification' in window)) {
+        badge.textContent = 'Qo‘llab-quvvatlanmaydi';
+        badge.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        badge.textContent = '✓ Faol (Ruxsat berilgan)';
+        badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold';
+        bellDot.className = 'absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-400';
+      } else if (Notification.permission === 'denied') {
+        badge.textContent = 'Bloklangan';
+        badge.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold';
+      } else {
+        badge.textContent = 'Ruxsat kutilmoqda';
+        badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-bold';
+      }
+    }
+
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('Brauzer bildirishnomalarni qo‘llab-quvvatlamaydi. .ics taqvim faylidan foydalaning.', 'error');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotificationUI();
+      if (perm === 'granted') {
+        sendTestNotification();
+      } else {
+        showToast('Bildirishnoma ruxsati berilmadi.', 'error');
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      playBeep(660, 0.15);
+      setTimeout(() => playBeep(880, 0.2), 180);
+      showToast(`🔔 ${title}: ${body}`, 'success');
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, {
+            body: body,
+            tag: 'smart-bulk-20-premium'
+          });
+        } catch (e) {}
+      }
+    }
+
+    function sendTestNotification() {
+      sendSystemNotification(
+        'SMART BULK 2.0 PREMIUM — Test Eslatma',
+        'Ovqat, suv va mashq vaqti kelganda sizga shunday xabar keladi.'
+      );
+    }
+
+    function toggleReminder(id) {
+      const rem = appState.reminders.find(r => r.id === id);
+      if (rem) {
+        rem.enabled = !rem.enabled;
+        saveState();
+        renderTimeline();
+      }
+    }
+
+    function startScheduleWatcher() {
+      setInterval(() => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        const hhmm = `${hh}:${mm}`;
+
+        const clockEl = document.getElementById('liveClock');
+        if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
+
+        const curMin = now.getHours() * 60 + now.getMinutes();
+        const upcoming = appState.reminders.find(r => {
+          const [rh, rm] = r.time.split(':').map(Number);
+          return r.enabled && (rh * 60 + rm) >= curMin;
+        }) || appState.reminders[0];
+
+        const hintEl = document.getElementById('nextEventHint');
+        if (upcoming && hintEl) {
+          hintEl.textContent = `Keyingi: ${upcoming.time} ${upcoming.title.slice(0, 18)}...`;
+        }
+
+        if (appState.lastActiveDate !== localDate()) {
+          applyDayRollover(appState);
+          saveState();
+          renderAll();
+        }
+
+        {
+          appState.reminders.forEach(r => {
+            if (r.enabled && r.time === hhmm && !appState.triggeredToday[r.id]) {
+              appState.triggeredToday[r.id] = true;
+              saveState();
+              sendSystemNotification(`SMART BULK (${r.time}) — ${r.title}`, r.desc);
+            }
+          });
+        }
+      }, 1000);
+    }
+
+    function downloadCalendarICS() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const dateStamp = `${yyyy}${mm}${dd}`;
+
+      let icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SMART BULK 2.0 PREMIUM//Fitness App//UZ',
+        'CALSCALE:GREGORIAN'
+      ];
+
+      appState.reminders.forEach((r, idx) => {
+        const [rh, rm] = r.time.split(':');
+        icsLines.push(
+          'BEGIN:VEVENT',
+          `UID:smartbulk20-${idx}-${dateStamp}@fitness.uz`,
+          `DTSTAMP:${dateStamp}T000000Z`,
+          `DTSTART:${dateStamp}T${rh}${rm}00`,
+          `DURATION:PT15M`,
+          `RRULE:FREQ=DAILY`,
+          `SUMMARY:💪 ${r.title}`,
+          `DESCRIPTION:${r.desc} (SMART BULK 2.0 PREMIUM)`,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT0M',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${r.title}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+
+      icsLines.push('END:VCALENDAR');
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SMART_BULK_2.0_Eslatmalar.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Taqvim fayli (.ics) yuklandi!', 'success');
+    }
+
+    function exportUserData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SMART_BULK_2.0_Backup_${localDate()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Zaxira nusxa (.json) yuklab olindi!', 'success');
+    }
+
+    function importUserData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === 'object') {
+            appState = sanitizeImported(imported);
+            saveState();
+            renderAll();
+            showToast('Ma’lumotlar muvaffaqiyatli tiklandi!', 'success');
+          }
+        } catch (err) {
+          showToast('Fayl formati noto‘g‘ri!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function initOfflinePWA() {
+      window.addEventListener('online', () => document.getElementById('offlineBadge')?.classList.add('hidden'));
+      window.addEventListener('offline', () => document.getElementById('offlineBadge')?.classList.remove('hidden'));
+      if (!navigator.onLine) document.getElementById('offlineBadge')?.classList.remove('hidden');
+
+      // Eslatma: haqiqiy oflayn rejim uchun alohida sw.js va manifest.json kerak (Android/PWA bosqichida).
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderClass = type === 'success'
+        ? 'border-emerald-500/50 bg-slate-900/95 text-emerald-300'
+        : type === 'error'
+        ? 'border-rose-500/50 bg-slate-900/95 text-rose-300'
+        : 'border-white/15 bg-slate-900/95 text-slate-200';
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-2xl backdrop-blur-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${borderClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      startScheduleWatcher();
+      initOfflinePWA();
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('tab-progress').classList.contains('hidden')) {
+          drawWeightChart();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
