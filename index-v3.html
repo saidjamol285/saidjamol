@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ruxshona uchun... 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #0f1019;
+      --bg-bottom: #1b1829;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --accent: #f4a28c;
+      --accent-soft: rgba(244, 162, 140, 0.25);
+      --text-main: #f8f6f4;
+      --text-muted: #b8b3c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 20%, #241d35 0%, var(--bg-top) 60%, #09090f 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas#particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .intro-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 40px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .intro-card.hidden {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 112px;
+      height: 78px;
+      margin: 0 auto 22px;
+      background: linear-gradient(145deg, #2d253d, #1f192b);
+      border: 1px solid rgba(244, 162, 140, 0.45);
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(244, 162, 140, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: floatPulse 3.2s ease-in-out infinite;
+    }
+
+    .envelope-btn:active {
+      transform: scale(0.94);
+    }
+
+    .envelope-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(180deg, rgba(244, 162, 140, 0.28), transparent);
+      clip-path: polygon(0 0, 50% 85%, 100% 0);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .heart-seal {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(244, 162, 140, 0.5);
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    .letter-card {
+      background: rgba(25, 22, 36, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: left;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      display: none;
+    }
+
+    .letter-card.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .letter-to {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .letter-sticker {
+      font-size: 22px;
+      animation: gentleWave 2.6s ease-in-out infinite;
+    }
+
+    .letter-body p {
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: #ece9f1;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .letter-body p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .footer-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .footer-actions.show {
+      opacity: 1;
+    }
+
+    .btn-soft {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 162, 140, 0.35);
+      background: rgba(244, 162, 140, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.98);
+      background: rgba(244, 162, 140, 0.25);
+    }
+
+    .reaction-toast {
+      text-align: center;
+      font-size: 14px;
+      color: var(--accent);
+      min-height: 22px;
+      margin-top: 4px;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes gentleWave {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <main class="wrapper">
+    <section class="intro-card" id="introCard">
+      <div class="badge">Senga atalgan ✨</div>
+      <h1 class="title">Ruxshon... 🤍</h1>
+      <p class="subtitle">
+        Ichingdagi gaplarni oddiy xabar qilib yozgim kelmadi 💭 Shoshilmasdan, bo‘sh vaqtingda ochib ko‘rarsan 🌙
+      </p>
+
+      <button class="envelope-btn" id="openBtn" aria-label="Xatni ochish">
+        <div class="heart-seal">💌</div>
+      </button>
+      <div class="hint-text">Ochish uchun ustiga bos 👆✨</div>
+    </section>
+
+    <section class="letter-card" id="letterCard">
+      <div class="letter-header">
+        <span class="letter-to">Ruxshon... 🤍</span>
+        <span class="letter-sticker">🧸✨</span>
+      </div>
+
+      <div class="letter-body" id="letterBody">
+        <p>
+          Hozir gaplashmayotgan bo‘lsak ham, bilib qo‘yishingni xohladim — <span class="highlight">seni judayam qattiq sog‘indim 🥺💔</span>
+        </p>
+        <p>
+          Kun bo‘yi nima ish qilmay, baribir xayolim senga ketaveradi 💭 Ovozingni, kulishingni, hattoki oddiy yozishmalarimizni ham juda o‘rni bilinyapti 🥀✨
+        </p>
+        <p>
+          Senga hech qanaqa bosim qilmoqchi emasman, biror narsa talab ham qilmayman 🤍 Shunchaki o‘zingni ehtiyot qil, yaxshi yur 🌸 Qachon gaplashging kelsa, men doim shu yerdaman 🫂💫
+        </p>
+      </div>
+
+      <div class="footer-actions" id="footerActions">
+        <button class="btn-soft" id="warmBtn">O‘zingni ehtiyot qil 🤍✨</button>
+        <div class="reaction-toast" id="toastMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const introCard = document.getElementById('introCard');
+    const letterCard = document.getElementById('letterCard');
+    const paragraphs = document.querySelectorAll('#letterBody p');
+    const footerActions = document.getElementById('footerActions');
+    const warmBtn = document.getElementById('warmBtn');
+    const toastMsg = document.getElementById('toastMsg');
+
+    openBtn.addEventListener('click', () => {
+      introCard.classList.add('hidden');
+      setTimeout(() => {
+        introCard.style.display = 'none';
+        letterCard.classList.add('visible');
+
+        paragraphs.forEach((p, idx) => {
+          setTimeout(() => {
+            p.classList.add('show');
+          }, 350 + idx * 550);
+        });
+
+        setTimeout(() => {
+          footerActions.classList.add('show');
+        }, 550 + paragraphs.length * 550);
+      }, 450);
+    });
+
+    let burstMultiplier = 1;
+    warmBtn.addEventListener('click', () => {
+      burstMultiplier = 3.5;
+      toastMsg.textContent = "Yaxshi ko‘raman seni, Ruxshon ❤️🥺";
+      setTimeout(() => {
+        burstMultiplier = 1;
+      }, 2500);
+    });
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(45, Math.floor((width * height) / 14000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.15,
+        alpha: Math.random() * 0.6 + 0.2
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx * burstMultiplier;
+        p.y += p.vy * burstMultiplier;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 162, 140, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animate();
+  </script>
+</body>
+</html>
