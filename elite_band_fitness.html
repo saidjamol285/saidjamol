@@ -1,0 +1,3855 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ELITE BAND FITNESS — Pro Home Resistance App</title>
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-carbon: #131317;
+      --bg-surface: #1C1C22;
+      --bg-hover: #24242C;
+      --border-subtle: #272730;
+      --border-strong: #383844;
+      --crimson: #EF4444;
+      --crimson-dark: #DC2626;
+      --crimson-glow: rgba(239, 68, 68, 0.22);
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --sky: #0EA5E9;
+      --text-white: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #040405;
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Mobile-first App Frame (Centered on desktop, full-width on mobile) */
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-obsidian);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (max-width: 480px) {
+      .app-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), #991B1B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px var(--crimson-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--text-white);
+    }
+
+    .badge-pro {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--crimson);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-stat {
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--crimson);
+      background: var(--bg-surface);
+    }
+
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+
+    /* Main Content Scroll Area */
+    .main-view {
+      flex: 1;
+      padding: 16px 16px 96px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Sticky Bottom 5-Tab Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 66px;
+      padding: 4px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--crimson);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .nav-item span {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .card-hero {
+      background: linear-gradient(155deg, #18181F 0%, #121216 55%, rgba(239, 68, 68, 0.14) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px var(--crimson-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--crimson);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Weekly 7-Day Selector Strip */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-pill {
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .day-pill.selected {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--crimson-glow);
+    }
+
+    .day-pill .d-name {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .day-pill .d-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 900;
+      margin-top: 3px;
+    }
+
+    .day-pill.rest:not(.selected) .d-tag {
+      color: var(--text-dim);
+    }
+
+    .today-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--crimson);
+      position: absolute;
+      top: 5px;
+      right: 5px;
+    }
+
+    .day-pill.selected .today-dot {
+      background: #FFFFFF;
+    }
+
+    /* KPI Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box .lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-box .val {
+      font-size: 15px;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      color: var(--text-white);
+      margin-top: 3px;
+    }
+
+    /* Exercise List Rows */
+    .ex-row {
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ex-row:hover {
+      background: var(--bg-surface);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .ex-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--crimson);
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ex-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ex-cat {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--crimson);
+      letter-spacing: 0.4px;
+    }
+
+    .ex-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .ex-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ex-play-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Horizontal Category Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      flex-shrink: 0;
+      background: var(--bg-carbon);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .cat-chip.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Inputs & Selects */
+    .input-field {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--crimson);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-obsidian);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 40px;
+    }
+
+    /* Canvas Stage */
+    .canvas-stage {
+      background: #0E0E12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .canvas-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hud-tag {
+      background: rgba(9, 9, 11, 0.82);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-controls {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translate(-50%, -14px);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      z-index: 90;
+      background: var(--bg-carbon);
+      border: 1px solid var(--crimson);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), #F97316);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Tag Pills */
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .code-pre {
+      background: #060608;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #34D399;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">ELITE BAND FITNESS</span>
+            <span class="badge-pro">TAJRIBALI</span>
+          </div>
+          <div class="brand-sub">Muscle Gain • Uy • Uzun Rezinka</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="pill-stat" title="Mashg‘ulot seriyasi">
+          <span>🔥</span>
+          <span id="hdrStreak">0</span>
+        </div>
+        <button class="icon-btn" onclick="switchTab('settings')" aria-label="Bildirishnomalar va APK">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="hdrNotifDot" class="notif-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox" class="toast-box" role="status">
+      <div id="toastIcon" class="toast-icon">✓</div>
+      <div style="flex:1; min-width:0;">
+        <div id="toastTitle" style="font-size:12px; font-weight:800; color:#FFF;">Bildirishnoma</div>
+        <div id="toastMsg" style="font-size:11px; color:#CBD5E1; margin-top:2px;">Xabar</div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC VIEW CONTAINER -->
+    <main id="mainView" class="main-view"></main>
+
+    <!-- STICKY 5-TAB BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Asosiy menyu">
+      <button class="nav-item active" data-tab="plan" onclick="switchTab('plan')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Reja</span>
+      </button>
+
+      <button class="nav-item" data-tab="exercises" onclick="switchTab('exercises')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5h11"></path>
+          <path d="M6.5 17.5h11"></path>
+          <path d="M4 10v4"></path>
+          <path d="M20 10v4"></path>
+          <path d="M8 8v8"></path>
+          <path d="M16 8v8"></path>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>Mashqlar (52)</span>
+      </button>
+
+      <button class="nav-item" data-tab="nutrition" onclick="switchTab('nutrition')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          <line x1="6" y1="1" x2="6" y2="4"></line>
+          <line x1="10" y1="1" x2="10" y2="4"></line>
+          <line x1="14" y1="1" x2="14" y2="4"></line>
+        </svg>
+        <span>Ovqat</span>
+      </button>
+
+      <button class="nav-item" data-tab="stats" onclick="switchTab('stats')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Statistika</span>
+      </button>
+
+      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>APK & Sozlama</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- EXERCISE DETAIL & BIOMECHANICAL ANIMATION MODAL -->
+  <div id="exerciseModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <span id="mCatBadge" class="badge-pro">KO‘KRAK</span>
+          <h2 id="mTitle" style="font-size:15px; font-weight:900; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Mashq nomi</h2>
+        </div>
+        <button class="icon-btn" onclick="closeExerciseModal()" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 2D Biomechanical Kinematics Canvas -->
+        <div class="canvas-stage">
+          <div class="canvas-hud-top">
+            <span id="mPhaseHud" class="hud-tag">FAZA: TORTISH</span>
+            <span id="mTensionHud" class="hud-tag" style="color:#EF4444;">TARANGLIK: 80%</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="exCanvas"></canvas>
+          </div>
+          <div class="canvas-controls">
+            <div style="display:flex; gap:6px;">
+              <button id="btnPlayToggle" class="btn btn-primary" style="padding:7px 12px; font-size:12px;" onclick="toggleAnimPlayback()">⏸ Pauza</button>
+              <button id="btnSlowToggle" class="btn btn-secondary" style="padding:7px 12px; font-size:12px;" onclick="toggleAnimSlow()">🐢 0.5x Sekin</button>
+            </div>
+            <button class="btn btn-secondary" style="padding:7px 12px; font-size:12px;" onclick="restartAnimPlayback()">↻ Qayta</button>
+          </div>
+        </div>
+
+        <!-- Sets, Reps, Tempo & Rest Grid -->
+        <div class="grid-4">
+          <div class="stat-box">
+            <div class="lbl">Setlar</div>
+            <div id="mSets" class="val">4</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Takror</div>
+            <div id="mReps" class="val" style="color:var(--crimson);">10-12</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Tempo</div>
+            <div id="mTempo" class="val" style="font-size:12px; padding-top:3px;">3-1-1-0</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Dam</div>
+            <div id="mRest" class="val">75s</div>
+          </div>
+        </div>
+
+        <!-- Built-in Rest Timer -->
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="lbl" style="font-size:10px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Dam olish taymeri</div>
+            <div id="mTimerClock" style="font-size:24px; font-weight:900; font-family:var(--font-mono); margin-top:2px;">01:15</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="adjustModalRest(-15)">-15s</button>
+            <button class="btn btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="adjustModalRest(15)">+15s</button>
+            <button id="mTimerStartBtn" class="btn btn-primary" style="padding:8px 14px; font-size:12px;" onclick="toggleModalRest()">Boshlash</button>
+          </div>
+        </div>
+
+        <!-- Progressive Overload Set Logger inside Modal -->
+        <div class="card" style="border-color:rgba(239,68,68,0.4);">
+          <div class="section-header" style="margin-bottom:10px;">
+            <span class="section-title" style="color:#FFF;">📈 Natijani qayd qilish (PR)</span>
+            <span id="mLastPrBadge" style="font-size:11px; font-family:var(--font-mono); color:var(--crimson); font-weight:800;">PR: —</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label">Rezinka (kg)</label>
+              <select id="mLogBand" class="input-field" style="padding:8px;">
+                <option value="15">15 kg</option>
+                <option value="25" selected>25 kg</option>
+                <option value="35">35 kg</option>
+                <option value="45">45 kg</option>
+                <option value="60">60 kg+</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Setlar</label>
+              <input id="mLogSets" type="number" value="4" min="1" max="15" class="input-field" style="padding:8px; text-align:center;" />
+            </div>
+            <div>
+              <label class="field-label">Takror</label>
+              <input id="mLogReps" type="number" value="12" min="1" max="100" class="input-field" style="padding:8px; text-align:center;" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="saveModalExerciseLog()">✓ Natijani saqlash va PR tekshirish</button>
+        </div>
+
+        <!-- Target Muscles -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:8px;">Ishlaydigan mushaklar</div>
+          <div id="mMusclesWrap" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+
+        <!-- Step-by-step Execution Technique -->
+        <div class="card">
+          <div class="section-title" style="color:var(--crimson); margin-bottom:8px;">Bajarish texnikasi (Tajribali daraja)</div>
+          <ol id="mTechniqueList" style="padding-left:18px; font-size:12.5px; color:#E2E8F0; display:flex; flex-direction:column; gap:7px;"></ol>
+        </div>
+
+        <!-- Easy & Hard Variations -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag-pill" style="background:rgba(16,185,129,0.15); color:var(--emerald);">Oson variant</span>
+            <p id="mEasyVar" style="font-size:12px; color:#CBD5E1; margin-top:8px;"></p>
+          </div>
+          <div class="card">
+            <span class="tag-pill" style="background:rgba(239,68,68,0.16); color:var(--crimson);">Qiyin variant (Pro)</span>
+            <p id="mHardVar" style="font-size:12px; color:#CBD5E1; margin-top:8px;"></p>
+          </div>
+        </div>
+
+        <!-- Safety Tip -->
+        <div class="card" style="background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.35); display:flex; gap:10px; align-items:flex-start;">
+          <span style="font-size:18px;">⚠️</span>
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--amber); text-transform:uppercase;">Xavfsizlik maslahati</div>
+            <p id="mSafetyTip" style="font-size:12px; color:#E2E8F0; margin-top:3px;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE GUIDED WORKOUT PLAYER MODAL -->
+  <div id="workoutPlayerModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="wpDayTag" class="badge-pro">DUSHANBA — PUSH</span>
+          <div id="wpStepText" style="font-size:14px; font-weight:900; margin-top:3px;">Mashq 1 / 7</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="wpClock" class="pill-stat">00:00</span>
+          <button class="btn btn-secondary" style="padding:7px 12px; font-size:12px;" onclick="closeWorkoutPlayer()">Chiqish</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <h3 id="wpExTitle" style="font-size:16px; font-weight:900;">Mashq nomi</h3>
+              <p id="wpExMuscles" style="font-size:11px; color:var(--text-muted); margin-top:2px;">Ko‘krak • Triseps</p>
+            </div>
+            <button class="btn btn-secondary" style="padding:6px 10px; font-size:11px; color:var(--crimson);" onclick="openCurrentWpDetails()">Texnika ↗</button>
+          </div>
+          <div style="margin-top:10px; padding:10px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); font-size:11.5px; color:#F1F5F9;" id="wpOverloadTip">
+            📈 Progressive Overload tavsiyasi
+          </div>
+        </div>
+
+        <!-- Live Kinematics Canvas -->
+        <div class="canvas-stage">
+          <div class="canvas-wrap" style="height:220px;">
+            <canvas id="wpCanvas"></canvas>
+          </div>
+          <div class="canvas-controls">
+            <div style="display:flex; gap:6px;">
+              <button id="wpSlowBtn" class="btn btn-secondary" style="padding:6px 10px; font-size:11px;" onclick="toggleAnimSlow()">🐢 0.5x Sekin</button>
+              <button class="btn btn-secondary" style="padding:6px 10px; font-size:11px;" onclick="restartAnimPlayback()">↻ Qayta</button>
+            </div>
+            <span id="wpTargetBadge" style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">4 set × 10-12</span>
+          </div>
+        </div>
+
+        <!-- Set Logger -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:10px;">
+            <span class="section-title" style="color:#FFF;">Setni qayd qilish</span>
+            <span id="wpSetCounter" style="font-size:12px; font-family:var(--font-mono); font-weight:900; color:var(--crimson);">0 / 4 set</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label">Rezinka qarshiligi</label>
+              <select id="wpBandSelect" class="input-field">
+                <option value="15">Yengil (~15 kg)</option>
+                <option value="25" selected>O‘rta (~25 kg)</option>
+                <option value="35">Og‘ir (~35 kg)</option>
+                <option value="45">Juda og‘ir (~45 kg)</option>
+                <option value="60">Ikki rezinka (~60 kg+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Takrorlar soni</label>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-secondary" style="padding:8px 12px;" onclick="stepWpReps(-1)">-</button>
+                <input id="wpRepsInput" type="number" value="12" min="1" max="100" class="input-field" style="text-align:center; font-family:var(--font-mono); font-weight:900;" />
+                <button class="btn btn-secondary" style="padding:8px 12px;" onclick="stepWpReps(1)">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="logWpSet()">✓ Setni saqlash va dam taymerini boshlash</button>
+          <div id="wpLoggedPills" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
+        </div>
+
+        <!-- Active Rest Countdown Banner -->
+        <div id="wpRestBanner" class="card" style="display:none; background:rgba(239,68,68,0.14); border-color:var(--crimson); align-items:center; justify-content:space-between;">
+          <div>
+            <div style="font-size:10px; font-weight:800; color:var(--crimson);">DAM OLISH TAYMERI</div>
+            <div id="wpRestClock" style="font-size:28px; font-weight:900; font-family:var(--font-mono);">01:15</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="adjustWpRest(15)">+15s</button>
+            <button class="btn btn-primary" style="padding:8px 12px; font-size:12px;" onclick="skipWpRest()">O‘tkazish →</button>
+          </div>
+        </div>
+
+        <!-- Exercise Prev / Next Navigation -->
+        <div class="grid-2">
+          <button class="btn btn-secondary" onclick="prevWpExercise()">← Oldingi mashq</button>
+          <button id="wpNextBtn" class="btn btn-primary" onclick="nextWpExercise()">Keyingi mashq →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 12 MUSCLE CATEGORIES & 52 DISTINCT EXERCISES (EXPERIENCED ATHLETE SPEC)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', name: 'Barchasi', icon: '⚡' },
+      { id: 'kokrak', name: 'Ko‘krak', icon: '🛡️' },
+      { id: 'yelka', name: 'Yelka', icon: '🔺' },
+      { id: 'triseps', name: 'Triseps', icon: '💪' },
+      { id: 'biseps', name: 'Biseps', icon: '🦾' },
+      { id: 'bilak', name: 'Bilak', icon: '✊' },
+      { id: 'orqa', name: 'Orqa', icon: '🦍' },
+      { id: 'qanot', name: 'Qanot', icon: '🦅' },
+      { id: 'qorin', name: 'Qorin', icon: '🧱' },
+      { id: 'oyoq', name: 'Oyoq', icon: '🦵' },
+      { id: 'son', name: 'Son', icon: '⚡' },
+      { id: 'dumba', name: 'Dumba', icon: '🔥' },
+      { id: 'boldir', name: 'Boldir', icon: '👟' }
+    ];
+
+    // Every single exercise has a unique `animType` + `phaseOffset` + `anchorMode`
+    // so the 2D Kinematics Canvas renders a distinct biomechanical motion for all 52 exercises.
+    const EXERCISES = [
+      // --- 1. KO‘KRAK (CHEST - 5) ---
+      {
+        id: 'ch_1', cat: 'kokrak', catName: 'Ko‘krak',
+        name: 'Rezinkali Push-Up (Banded Push-Up)',
+        muscles: ['Katta ko‘krak mushagi', 'Old deltoid', 'Triseps'],
+        sets: 4, reps: '10-14', tempo: '3-1-1-0', rest: 75,
+        animType: 'pushup_band', phaseOffset: 0.0,
+        technique: [
+          'Uzun rezinkani kurak suyaklari orqasidan o‘tkazing va uchlarini kaftlar ostiga bosing.',
+          'Korpus va dumbani qattiq tarang ushlab, 3 soniyada ko‘krak polga tekkuncha tushing.',
+          'Pastki nuqtada 1 soniya pauza qiling (inersiyani o‘ldiring) va portlovchi kuch bilan itariling.'
+        ],
+        easy: 'Tizzalarni polga qo‘ygan holda bajaring.',
+        hard: 'Rezinkani ikki qavat qilib taqing va yuqorida 2 soniya izometrik siqilish bering.',
+        safety: 'Rezinka bo‘yinga sirpanib ketmasligi uchun uni aniq kuraklar markaziga joylashtiring.'
+      },
+      {
+        id: 'ch_2', cat: 'kokrak', catName: 'Ko‘krak',
+        name: 'Tik turib ko‘krak pressi (Standing Chest Press)',
+        muscles: ['O‘rta ko‘krak', 'Old yelka', 'Triseps'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'chest_press_stand', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani eshik tayanchiga yoki kurak ortidan o‘tkazing, bir oyoq oldinda barqaror turing.',
+          'Tirsaklarni tanadan 45° burchakda tutib qo‘llarni oldinga to‘liq siqing.',
+          'Yuqori nuqtada ko‘krak mushaklarini 1 soniya maksimal qisqartiring.'
+        ],
+        easy: 'Tayanchga bir qadam yaqinroq turing.',
+        hard: 'Bir qo‘l bilan navbatma-navbat bajarib anti-rotatsion yuklamani oshiring.',
+        safety: 'Belni orqaga bukmang; qorin pressi doimo tarang bo‘lsin.'
+      },
+      {
+        id: 'ch_3', cat: 'kokrak', catName: 'Ko‘krak',
+        name: 'Pastdan yuqoriga krossover (Low-to-High Fly)',
+        muscles: ['Yuqori ko‘krak (Klavikulyar)', 'Old yelka'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-2', rest: 60,
+        animType: 'chest_fly_up', phaseOffset: 0.4,
+        technique: [
+          'Rezinka o‘rtasini bir oyoq bilan polga bosing, uchlarini kaftlarda ushlang.',
+          'Tirsaklarni 15° bukkan holda qo‘llarni pastdan iyak darajasigacha yoysimon ko‘taring.',
+          'Yuqorida kaftlarni birlashtirib 2 soniya pauza qiling.'
+        ],
+        easy: 'Bir qo‘l bilan navbatma-navbat ko‘taring.',
+        hard: 'Yuqori nuqtada qo‘llarni bir-birining ustidan o‘tkazing (Cross-over).',
+        safety: 'Tirsak bo‘g‘imlarini qulflamang (to‘liq tekislamang).'
+      },
+      {
+        id: 'ch_4', cat: 'kokrak', catName: 'Ko‘krak',
+        name: 'Polga yotib rezinkali press (Floor Press)',
+        muscles: ['Ko‘krak', 'Triseps (Lockout kuchi)'],
+        sets: 4, reps: '10-12', tempo: '3-1-1-0', rest: 75,
+        animType: 'floor_press', phaseOffset: 0.1,
+        technique: [
+          'Rezinkani belingiz ostidan o‘tkazib polga chalqancha yoting, tizzalar bukilgan.',
+          'Tirsaklar polga yengil tekkanda 1 soniya to‘xtang (Dead-stop).',
+          'Shiftga qarab kuchli press bajaring.'
+        ],
+        easy: 'Yengilroq rezinka tanlang.',
+        hard: 'Rezinkani ikki buklab ushlang.',
+        safety: 'Bilaklarni bukmasdan mushtlarni shiftga tik tuting.'
+      },
+      {
+        id: 'ch_5', cat: 'kokrak', catName: 'Ko‘krak',
+        name: 'Keng razvodka (Standing Wide Chest Fly)',
+        muscles: ['Tashqi va ichki ko‘krak', 'Old deltoid'],
+        sets: 3, reps: '15', tempo: '3-0-1-2', rest: 60,
+        animType: 'chest_fly_mid', phaseOffset: 0.3,
+        technique: [
+          'Rezinkani orqadan o‘tkazib qo‘llarni ikki yonga keng oching.',
+          'Ko‘krak mushaklarini cho‘zilgan holatdan markazga qarab siqing.',
+          '3 soniya ekssentrik nazorat bilan qayting.'
+        ],
+        easy: 'Tirsaklarni ko‘proq buking.',
+        hard: 'Har set oxirida 10 soniyalik izometrik ushlab turish qo‘shing.',
+        safety: 'Yelkalarni oldinga chiqarib yubormang.'
+      },
+
+      // --- 2. YELKA (SHOULDERS - 5) ---
+      {
+        id: 'sh_1', cat: 'yelka', catName: 'Yelka',
+        name: 'Tik turib yelka pressi (Overhead Band Press)',
+        muscles: ['Old va o‘rta deltoid', 'Triseps', 'Trapetsiya'],
+        sets: 4, reps: '10-12', tempo: '3-0-1-1', rest: 75,
+        animType: 'overhead_press', phaseOffset: 0.0,
+        technique: [
+          'Ikki oyoq bilan rezinkani bosing, oyoqlar yelka kengligida.',
+          'Tirsaklarni biroz oldinga yo‘naltirib qo‘llarni bosh uzra to‘liq ko‘taring.',
+          '3 soniyada yelka darajasigacha tushiring.'
+        ],
+        easy: 'Bir oyoq bilan rezinkani bosing.',
+        hard: 'Polga o‘tirgan holda (Z-Press) bajaring — oyoq va bel yordamini butunlay o‘chiradi.',
+        safety: 'Belni orqaga tashlamang, dumba va qorin tarang bo‘lsin.'
+      },
+      {
+        id: 'sh_2', cat: 'yelka', catName: 'Yelka',
+        name: 'Yon tomonga ko‘tarish (Lateral Raise)',
+        muscles: ['O‘rta deltoid (3D yelka kengligi)'],
+        sets: 4, reps: '15-20', tempo: '3-0-1-1', rest: 60,
+        animType: 'lateral_raise', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani oyoq ostiga bosing, qo‘llar yon tomonda.',
+          'Tirsaklar boshchiligida qo‘llarni yelka balandligigacha ko‘taring.',
+          'Yuqorida 1 soniya pauza qiling va sekin tushiring.'
+        ],
+        easy: 'Bir qo‘l bilan navbatma-navbat bajaring.',
+        hard: 'Myo-Reps usuli: 15 takrordan so‘ng 10 soniya dam olib yana 5+5 takror bajaring.',
+        safety: 'Trapetsiyani quloqqa qismang, yelkalarni pastda tuting.'
+      },
+      {
+        id: 'sh_3', cat: 'yelka', catName: 'Yelka',
+        name: 'Oldinga ko‘tarish (Front Band Raise)',
+        muscles: ['Old deltoid', 'Yuqori ko‘krak'],
+        sets: 3, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'front_raise', phaseOffset: 0.35,
+        technique: [
+          'Rezinkani oyoq ostiga bosing va son oldida ushlang.',
+          'Qo‘llarni ko‘z balandligigacha oldinga ko‘taring.',
+          'Inersiyasiz pastga tushiring.'
+        ],
+        easy: 'Qo‘llarni navbatma-navbat ko‘taring.',
+        hard: 'Ikki qo‘l bilan baravar va tepada 2 soniya pauza bilan.',
+        safety: 'Tana bilan orqaga chayqalmang.'
+      },
+      {
+        id: 'sh_4', cat: 'yelka', catName: 'Yelka',
+        name: 'Orqa deltoidga tortish (Band Pull-Apart)',
+        muscles: ['Orqa deltoid', 'Rombosimon mushaklar'],
+        sets: 4, reps: '15-20', tempo: '2-0-1-2', rest: 45,
+        animType: 'pull_apart', phaseOffset: 0.1,
+        technique: [
+          'Rezinkani yelka kengligida oldinga cho‘zilgan qo‘llarda ushlang.',
+          'Qo‘llarni to‘g‘ri tutib rezinkani ko‘krakka tekkuncha ikki yonga torting.',
+          'Kuraklarni 2 soniya qattiq siqing.'
+        ],
+        easy: 'Kengroq ushlash orqali taranglikni kamaytiring.',
+        hard: 'Qo‘llarni yaqinroq ushlab rezinka qarshiligini maksimal oshiring.',
+        safety: 'Bo‘yinni oldinga cho‘zmang.'
+      },
+      {
+        id: 'sh_5', cat: 'yelka', catName: 'Yelka',
+        name: 'Iyakkacha tortish (Upright Band Row)',
+        muscles: ['O‘rta deltoid', 'Yuqori trapetsiya'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'upright_row', phaseOffset: 0.25,
+        technique: [
+          'Rezinkani oyoq ostiga bosing, qo‘llar yelka kengligida.',
+          'Tirsaklarni yuqoriga va yon tomonga yo‘naltirib ko‘krak yuqorisigacha torting.',
+          'Tirsaklar doimo kaftlardan baland bo‘lsin.'
+        ],
+        easy: 'Kengroq ushlash bilan bajaring.',
+        hard: 'Yuqorida 2 soniya izometrik pauza qiling.',
+        safety: 'Yelka bo‘g‘imida og‘riq sezilsa amplitudani biroz qisqartiring.'
+      },
+
+      // --- 3. TRISEPS (TRICEPS - 4) ---
+      {
+        id: 'tr_1', cat: 'triseps', catName: 'Triseps',
+        name: 'Bosh ortidan triseps yozish (Overhead Extension)',
+        muscles: ['Triseps uzun boshchasi (Hajm asosi)'],
+        sets: 4, reps: '12-15', tempo: '3-1-1-0', rest: 60,
+        animType: 'overhead_tri', phaseOffset: 0.0,
+        technique: [
+          'Bir oyoq bilan rezinkani orqadan bosing va qo‘llarni bosh ortiga ko‘taring.',
+          'Tirsaklarni quloq yonida harakatsiz qulflang.',
+          'Bilaklarni yuqoriga to‘liq yozib trisepsni qisqartiring.'
+        ],
+        easy: 'Bir qo‘llab bajaring.',
+        hard: 'Pastki cho‘zilish nuqtasida 2 soniya pauza qiling.',
+        safety: 'Tirsaklarni ikki yonga ochib yubormang.'
+      },
+      {
+        id: 'tr_2', cat: 'triseps', catName: 'Triseps',
+        name: 'Yuqoridan pastga bosish (Triceps Pushdown)',
+        muscles: ['Triseps lateral va medial boshchasi'],
+        sets: 4, reps: '15', tempo: '2-0-1-2', rest: 60,
+        animType: 'tri_pushdown', phaseOffset: 0.15,
+        technique: [
+          'Rezinkani eshik tepasiga yoki turnikka mahkamlang.',
+          'Tirsaklarni biqin oldida harakatsiz ushlang.',
+          'Qo‘llarni pastga to‘liq yozib oxirida 2 soniya siqing.'
+        ],
+        easy: 'Rezinkani yuqoriroqdan ushlang.',
+        hard: 'Ikki qavat rezinka bilan bajaring.',
+        safety: 'Tana bilan oldinga egilib bosmang.'
+      },
+      {
+        id: 'tr_3', cat: 'triseps', catName: 'Triseps',
+        name: 'Tor ushlashli Push-Up (Close-Grip Band Push-Up)',
+        muscles: ['Triseps', 'Ichki ko‘krak'],
+        sets: 3, reps: '10-14', tempo: '3-1-1-0', rest: 75,
+        animType: 'diamond_pushup', phaseOffset: 0.3,
+        technique: [
+          'Rezinkani kurak ortidan o‘tkazing, kaftlar yelka kengligidan torroq.',
+          'Tirsaklarni tanaga mahkam yopishtirgan holda pastga tushing.',
+          'Triseps kuchi bilan yuqoriga itariling.'
+        ],
+        easy: 'Tizzalarni polga qo‘yib bajaring.',
+        hard: 'Oyoqlarni balandlikka (stulga) qo‘ying.',
+        safety: 'Bilaklarni qulay burchakda joylashtiring.'
+      },
+      {
+        id: 'tr_4', cat: 'triseps', catName: 'Triseps',
+        name: 'Egilib triseps Kickback',
+        muscles: ['Triseps barcha boshchalari'],
+        sets: 4, reps: '12-15', tempo: '2-0-1-2', rest: 60,
+        animType: 'tri_kickback', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani oyoq ostiga bosing va belni tekis tutib 45° egiling.',
+          'Tirsaklarni beldan yuqoriga ko‘tarib qulflang.',
+          'Bilaklarni orqaga to‘liq tekislang va 2 soniya ushlab turing.'
+        ],
+        easy: 'Bir qo‘l bilan tizzaga tayanib bajaring.',
+        hard: 'Yuqori nuqtada 3 soniya pauza qiling.',
+        safety: 'Belni bukchaytirmang.'
+      },
+
+      // --- 4. BISEPS (BICEPS - 4) ---
+      {
+        id: 'bi_1', cat: 'biseps', catName: 'Biseps',
+        name: 'Klassik Biseps Curl (Standing Band Curl)',
+        muscles: ['Biseps ikki boshli mushagi', 'Braxialis'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'bicep_curl', phaseOffset: 0.0,
+        technique: [
+          'Ikki oyoq bilan rezinkani bosing, kaftlar oldinga qaragan.',
+          'Tirsaklarni tanaga mahkam tutgan holda qo‘llarni yelka tomon buking.',
+          '3 soniyada to‘liq pastga tushiring.'
+        ],
+        easy: 'Bir oyoq bilan rezinkani bosing.',
+        hard: 'Oyoqlarni kengroq qo‘yib rezinka tarangligini oshiring.',
+        safety: 'Tirsaklarni oldinga siljitmang.'
+      },
+      {
+        id: 'bi_2', cat: 'biseps', catName: 'Biseps',
+        name: 'Bolg‘acha bukish (Hammer Band Curl)',
+        muscles: ['Braxialis', 'Biseps', 'Braxioradialis'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'hammer_curl', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani neytral ushlashda (kaftlar bir-biriga qaragan) ushlang.',
+          'Bosh barmoq yelka tomon yo‘nalgan holda buking.',
+          'Sekin nazorat ostida tushiring.'
+        ],
+        easy: 'Navbatma-navbat bir qo‘llab bajaring.',
+        hard: 'Yuqorida 2 soniya pauza qiling.',
+        safety: 'Bilaklarni bukmasdan to‘g‘ri tuting.'
+      },
+      {
+        id: 'bi_3', cat: 'biseps', catName: 'Biseps',
+        name: 'O‘tirib konsentratsion Curl',
+        muscles: ['Biseps cho‘qqisi (Peak)'],
+        sets: 3, reps: '12 har qo‘lga', tempo: '3-0-1-2', rest: 45,
+        animType: 'conc_curl', phaseOffset: 0.35,
+        technique: [
+          'Stul chetiga o‘tiring, rezinkani bir oyoq ostiga bosing.',
+          'Tirsakni son ichki qismiga tirab harakatsiz qulflang.',
+          'Faqat bilakni bukib bisepsni maksimal siqing.'
+        ],
+        easy: 'Rezinkani biroz uzunroq ushlang.',
+        hard: '4 soniyalik sekin tushirish fazasini qo‘llang.',
+        safety: 'Yelkani oldinga egib yubormang.'
+      },
+      {
+        id: 'bi_4', cat: 'biseps', catName: 'Biseps',
+        name: 'Orqadan cho‘zib Biseps Curl (Bayesian Curl)',
+        muscles: ['Biseps uzun boshchasi (To‘liq cho‘zilish)'],
+        sets: 3, reps: '12-15', tempo: '3-1-1-1', rest: 60,
+        animType: 'bayesian_curl', phaseOffset: 0.15,
+        technique: [
+          'Pastki tayanchga orqa o‘girib bir qadam oldinda turing.',
+          'Tirsaklarni korpusdan biroz orqada ushlagan holda qo‘llarni buking.',
+          'Pastki nuqtada biseps maksimal cho‘zilishini his qiling.'
+        ],
+        easy: 'Tayanchga yaqinroq turing.',
+        hard: 'Yuqori nuqtada 2 soniya pauza qiling.',
+        safety: 'Yelka old qismini oldinga burmang.'
+      },
+
+      // --- 5. BILAK (FOREARMS - 4) ---
+      {
+        id: 'fo_1', cat: 'bilak', catName: 'Bilak',
+        name: 'Teskari ushlashda Curl (Reverse Band Curl)',
+        muscles: ['Braxioradialis', 'Bilak yozuvchi mushaklari'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'rev_curl', phaseOffset: 0.1,
+        technique: [
+          'Rezinkani kaftlar pastga qaragan (pronatsiya) holda ushlang.',
+          'Tirsaklarni biqinda tutib qo‘llarni yuqoriga buking.',
+          'Kaft va bilak bir tekis chiziqda bo‘lsin.'
+        ],
+        easy: 'Bir oyoq bilan rezinkani bosing.',
+        hard: 'Rezinkani qalinroq buklab ushlang.',
+        safety: 'Kaftlarni pastga osiltirib yubormang.'
+      },
+      {
+        id: 'fo_2', cat: 'bilak', catName: 'Bilak',
+        name: 'O‘tirib bilak bukish (Seated Wrist Curl)',
+        muscles: ['Bilak ichki bukuvchi mushaklari'],
+        sets: 4, reps: '15-20', tempo: '2-0-1-1', rest: 45,
+        animType: 'wrist_curl', phaseOffset: 0.0,
+        technique: [
+          'Bilaklarni son ustiga qo‘ying, kaftlar yuqoriga qaragan.',
+          'Rezinkani oyoq ostidan o‘tkazib faqat kaft bo‘g‘imi bilan yuqoriga buking.'
+        ],
+        easy: 'Bir qo‘llab bajaring.',
+        hard: 'Barmoq uchigacha ochib qayta siqing.',
+        safety: 'Keskin siltamang.'
+      },
+      {
+        id: 'fo_3', cat: 'bilak', catName: 'Bilak',
+        name: 'Teskari bilak yozish (Reverse Wrist Extension)',
+        muscles: ['Bilak tashqi yozuvchi mushaklari'],
+        sets: 3, reps: '15-20', tempo: '2-0-1-1', rest: 45,
+        animType: 'rev_wrist_curl', phaseOffset: 0.25,
+        technique: [
+          'Bilaklarni son ustiga qo‘ying, kaftlar pastga qaragan.',
+          'Kaft orqasini yuqoriga ko‘tarib bilak ustki qismini qisqartiring.'
+        ],
+        easy: 'Yengil rezinka tanlang.',
+        hard: 'Yuqorida 2 soniya ushlab turing.',
+        safety: 'Bo‘g‘imni haddan tashqari bukmang.'
+      },
+      {
+        id: 'fo_4', cat: 'bilak', catName: 'Bilak',
+        name: 'Statik siqib turish (Band Isometric Grip Hold)',
+        muscles: ['Kaft siqish kuchi', 'Bilak', 'Trapetsiya'],
+        sets: 3, reps: '35-45 soniya', tempo: 'ISOMETRIK', rest: 60,
+        animType: 'iso_hold', phaseOffset: 0.0,
+        technique: [
+          'Rezinkani juda qisqa ushlab tik turing va kuchli taranglik yarating.',
+          'Kaftlarni maksimal kuch bilan siqib 35-45 soniya harakatsiz ushlang.'
+        ],
+        easy: '20 soniyadan boshlang.',
+        hard: 'Ikki qavat rezinka bilan bajaring.',
+        safety: 'Ravon nafas oling, nafasni qismang.'
+      },
+
+      // --- 6. ORQA (UPPER/MID BACK & TRAPS - 4) ---
+      {
+        id: 'bk_1', cat: 'orqa', catName: 'Orqa',
+        name: 'Egilib tortish (Bent-Over Band Row)',
+        muscles: ['O‘rta orqa', 'Rombosimon mushaklar', 'Qanot'],
+        sets: 4, reps: '10-14', tempo: '3-0-1-1', rest: 75,
+        animType: 'bent_row', phaseOffset: 0.0,
+        technique: [
+          'Ikki oyoq bilan rezinkani bosing, belni tekis tutib 45° oldinga egiling.',
+          'Tirsaklarni orqaga tortib rezinkani bel (kindik) sohasiga olib keling.',
+          'Kuraklarni 1 soniya siqing va 3 soniyada tushiring.'
+        ],
+        easy: 'Kamroq egiling yoki yengil rezinka oling.',
+        hard: 'Rezinkani oyoqlarga bir marta o‘rab qarshilikni oshiring.',
+        safety: 'Bel umurtqasini tekis saqlang, pastga emas 2m oldinga qarang.'
+      },
+      {
+        id: 'bk_2', cat: 'orqa', catName: 'Orqa',
+        name: 'O‘tirib orqaga tortish (Seated Band Row)',
+        muscles: ['Rombosimon mushaklar', 'O‘rta trapetsiya', 'Biseps'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-2', rest: 75,
+        animType: 'seated_row', phaseOffset: 0.2,
+        technique: [
+          'Polga o‘tiring, oyoqlarni oldinga cho‘zing va rezinkani tovonlarga iling.',
+          'Ko‘krakni tik tutib rezinkani qorin tomon torting.',
+          'Kurak suyaklarini orqada 2 soniya birlashtiring.'
+        ],
+        easy: 'Tizzalarni biroz buking.',
+        hard: 'Rezinkani tovonlarga ikki marta o‘rang.',
+        safety: 'Belni bukchaytirmang.'
+      },
+      {
+        id: 'bk_3', cat: 'orqa', catName: 'Orqa',
+        name: 'Yuzga tortish (Band Face Pull)',
+        muscles: ['Yuqori orqa', 'Orqa deltoid', 'Rotator manjet'],
+        sets: 4, reps: '15-20', tempo: '2-0-1-2', rest: 60,
+        animType: 'face_pull', phaseOffset: 0.3,
+        technique: [
+          'Rezinkani ko‘z balandligidagi tayanchga iling.',
+          'Rezinkani peshona va quloqlar tomon torting, tirsaklar baland va keng.',
+          'Oxirida kaftlarni tashqariga burib 2 soniya ushlab turing.'
+        ],
+        easy: 'Tayanchga yaqinroq turing.',
+        hard: 'Og‘ir rezinka bilan bajaring.',
+        safety: 'Bo‘yinni oldinga cho‘zmang.'
+      },
+      {
+        id: 'bk_4', cat: 'orqa', catName: 'Orqa',
+        name: 'Rezinkali Shrugs (Trapetsiya ko‘tarish)',
+        muscles: ['Yuqori trapetsiya'],
+        sets: 4, reps: '15-20', tempo: '2-0-1-2', rest: 60,
+        animType: 'shrugs', phaseOffset: 0.1,
+        technique: [
+          'Rezinkani oyoq ostiga juda qisqa qilib bosing.',
+          'Qo‘llarni to‘g‘ri tutib yelkalarni quloqlar tomon maksimal ko‘taring.',
+          'Yuqorida 2 soniya pauza qiling.'
+        ],
+        easy: 'Rezinkani biroz uzunroq ushlang.',
+        hard: 'Ikki rezinka bilan bajaring.',
+        safety: 'Yelkalarni aylantirmang, faqat tik yuqori-pastga harakatlantiring.'
+      },
+
+      // --- 7. QANOT (LATS - 4) ---
+      {
+        id: 'lt_1', cat: 'qanot', catName: 'Qanot',
+        name: 'Yuqoridan keng tortish (Kneeling Lat Pulldown)',
+        muscles: ['Keng qanot mushaklari (Lats)', 'Biseps', 'Katta yumaloq mushak'],
+        sets: 4, reps: '12-15', tempo: '3-0-1-2', rest: 75,
+        animType: 'lat_pulldown', phaseOffset: 0.0,
+        technique: [
+          'Rezinkani eshik tepasiga mahkamlang va tizzalab o‘tiring.',
+          'Ko‘krakni yuqoriga ko‘tarib, tirsaklarni pastga va yonga bosib o‘mrov suyagigacha torting.',
+          'Pastki nuqtada 2 soniya siqing va 3 soniyada to‘liq cho‘zing.'
+        ],
+        easy: 'Torroq va kaftlar o‘zingizga qaragan holda torting.',
+        hard: 'Ikki qavat rezinka bilan bajaring.',
+        safety: 'Rezinka eshik tayanchidan chiqib ketmasligini tekshiring.'
+      },
+      {
+        id: 'lt_2', cat: 'qanot', catName: 'Qanot',
+        name: 'To‘g‘ri qo‘l bilan pastga bosish (Straight-Arm Pulldown)',
+        muscles: ['Qanot mushaklari (Sof izolyatsiya)', 'Triseps uzun boshi'],
+        sets: 4, reps: '15', tempo: '3-0-1-2', rest: 60,
+        animType: 'straight_pulldown', phaseOffset: 0.25,
+        technique: [
+          'Yuqori tayanchdan rezinkani ushlab bir qadam orqaga chekining.',
+          'Tirsaklarni qulflagan holda qo‘llarni sonlargacha bosib tushiring.',
+          'Bisepsni ishlatmasdan faqat qanot kuchi bilan torting.'
+        ],
+        easy: 'Tayanchga yaqinroq turing.',
+        hard: 'Pastda 2 soniya pauza qiling.',
+        safety: 'Belni bukmasdan qorinni tarang tuting.'
+      },
+      {
+        id: 'lt_3', cat: 'qanot', catName: 'Qanot',
+        name: 'Bir qo‘l bilan qanot tortish (Single-Arm Lat Row)',
+        muscles: ['Qanot pastki va tashqi qismi'],
+        sets: 4, reps: '12 har tomonga', tempo: '3-1-1-1', rest: 60,
+        animType: 'single_lat_row', phaseOffset: 0.15,
+        technique: [
+          'Rezinkani oldingi oyoq ostiga bosing, ikkinchi qo‘l bilan tizzaga tayaning.',
+          'Tirsakni biqin bo‘ylab son tomon yoysimon traektoriyada torting.'
+        ],
+        easy: 'Rezinkani biroz uzunroq ushlang.',
+        hard: 'Cho‘zilish nuqtasida 1 soniya va cho‘qqida 1 soniya pauza qiling.',
+        safety: 'Korpusni burab yubormang.'
+      },
+      {
+        id: 'lt_4', cat: 'qanot', catName: 'Qanot',
+        name: 'Yotib rezinkali Pullover (Supine Band Pullover)',
+        muscles: ['Qanot mushaklari', 'Tishsimon mushaklar (Serratus)'],
+        sets: 3, reps: '12-15', tempo: '3-1-1-0', rest: 60,
+        animType: 'supine_pullover', phaseOffset: 0.3,
+        technique: [
+          'Pastki tayanchdan bosh ortida rezinkani ushlab chalqancha yoting.',
+          'Qo‘llarni bosh ortidan sonlargacha yoysimon ko‘taring.'
+        ],
+        easy: 'Tayanchga yaqinroq yoting.',
+        hard: 'Oyoqlarni havoda 45° ushlab bajaring.',
+        safety: 'Belni poldan ko‘tarmang.'
+      },
+
+      // --- 8. QORIN (ABS / CORE - 5) ---
+      {
+        id: 'ab_1', cat: 'qorin', catName: 'Qorin',
+        name: 'Tizzalab rezinkali Crunch (Kneeling Cable-Style Crunch)',
+        muscles: ['To‘g‘ri qorin mushagi (6-pack)'],
+        sets: 4, reps: '15-20', tempo: '2-0-1-2', rest: 45,
+        animType: 'kneel_crunch', phaseOffset: 0.0,
+        technique: [
+          'Yuqori tayanchdan rezinkani ushlab tizzalang, qo‘llar chakka yonida.',
+          'Chanoqni harakatsiz qulflab umurtqani buking va tirsaklarni songa yaqinlashtiring.',
+          'Nafasni to‘liq chiqarib 2 soniya qorinni siqing.'
+        ],
+        easy: 'Yengil rezinka tanlang.',
+        hard: 'Og‘ir rezinka bilan bajaring.',
+        safety: 'Son bilan orqaga o‘tirib olmang.'
+      },
+      {
+        id: 'ab_2', cat: 'qorin', catName: 'Qorin',
+        name: 'Pallof Press (Anti-rotatsion press)',
+        muscles: ['Qiyshiq qorin mushaklari', 'Chuqur ko‘ndalang mushak'],
+        sets: 4, reps: '12 har tomonga', tempo: '2-0-1-3', rest: 45,
+        animType: 'pallof_press', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani yon tayanchga bel balandligida iling.',
+          'Rezinkani ko‘krak o‘rtasidan oldinga to‘g‘ri cho‘zing va 3 soniya ushlab turing.',
+          'Rezinka tortishiga qarshi turib korpusni burmasdan saqlang.'
+        ],
+        easy: 'Tayanchga yaqinroq turing.',
+        hard: 'Tor oyoq turish (oyoqlar birlashtirilgan) bilan bajaring.',
+        safety: 'Yelkalarni bo‘sh qo‘ying.'
+      },
+      {
+        id: 'ab_3', cat: 'qorin', catName: 'Qorin',
+        name: 'Diagonal Woodchopper (O‘tin yorish)',
+        muscles: ['Tashqi va ichki qiyshiq qorin mushaklari'],
+        sets: 3, reps: '12 har tomonga', tempo: '2-0-1-1', rest: 45,
+        animType: 'woodchopper', phaseOffset: 0.35,
+        technique: [
+          'Rezinkani yuqori yoki pastki tayanchga iling.',
+          'Qo‘llarni deyarli to‘g‘ri tutib korpusni diagonal yo‘nalishda aylantiring.'
+        ],
+        easy: 'Kichikroq amplitudada bajaring.',
+        hard: 'Portlovchi burilish va 3 soniya sekin qaytish.',
+        safety: 'Harakat beldan emas, ko‘krak qafasi aylanishidan kelsin.'
+      },
+      {
+        id: 'ab_4', cat: 'qorin', catName: 'Qorin',
+        name: 'Yotib rezinkali oyoq ko‘tarish (Resisted Leg Raise)',
+        muscles: ['Pastki qorin mushaklari', 'Son bukuvchilar'],
+        sets: 3, reps: '12-15', tempo: '3-0-1-1', rest: 60,
+        animType: 'leg_raise', phaseOffset: 0.15,
+        technique: [
+          'Rezinkani pastki tayanchga iling va oyoq kaftlariga taqing.',
+          'Belni polga mahkam bosgan holda oyoqlarni 90° gacha ko‘taring.'
+        ],
+        easy: 'Tizzalarni biroz buking.',
+        hard: 'Oyoqlarni polga tekkizmasdan keyingi takrorni boshlang.',
+        safety: 'Bel poldan uzilmasligi shart.'
+      },
+      {
+        id: 'ab_5', cat: 'qorin', catName: 'Qorin',
+        name: 'Plank + Rezinka tortish (Plank Pull-Through)',
+        muscles: ['Butun korpus stabilizatorlari', 'Yelka'],
+        sets: 3, reps: '12 har qo‘lga', tempo: '2-1-1-1', rest: 60,
+        animType: 'plank_pull', phaseOffset: 0.25,
+        technique: [
+          'Keng oyoq planka holatida oldindagi tayanchdan rezinkani bir qo‘l bilan torting.',
+          'Chanoqni chayqatmasdan joyiga qaytaring.'
+        ],
+        easy: 'Tizzalarni polga qo‘yib planka qiling.',
+        hard: 'Oyoqlarni bir-biriga yaqin qo‘ying.',
+        safety: 'Chanoq yon tomonga burilmasin.'
+      },
+
+      // --- 9. OYOQ / KVADRITSEPS (QUADS - 5) ---
+      {
+        id: 'qd_1', cat: 'oyoq', catName: 'Oyoq',
+        name: 'Rezinkali Front Squat (Oldindan o‘tirib-turish)',
+        muscles: ['Kvadritseps (Old son)', 'Dumba', 'Korpus'],
+        sets: 4, reps: '12-15', tempo: '3-1-1-0', rest: 90,
+        animType: 'front_squat', phaseOffset: 0.0,
+        technique: [
+          'Oyoqlarni yelka kengligida qo‘yib rezinkani bosing, uchlarini yelka oldiga ko‘taring.',
+          '3 soniyada chuqur o‘tiring, pastda 1 soniya pauza qiling.',
+          'Tovonlardan itarilib kuch bilan turing.'
+        ],
+        easy: 'Stul balandligigacha o‘tiring.',
+        hard: '1.5 takror (pastga + yarim yuqoriga + pastga + to‘liq) usulida bajaring.',
+        safety: 'Tizzalar oyoq uchi yo‘nalishida harakatlansin.'
+      },
+      {
+        id: 'qd_2', cat: 'oyoq', catName: 'Oyoq',
+        name: 'Bulgarian Split Squat rezinka bilan',
+        muscles: ['Kvadritseps', 'Dumba', 'Muvozanat'],
+        sets: 4, reps: '10-12 har oyoqqa', tempo: '3-1-1-0', rest: 75,
+        animType: 'bulgarian_squat', phaseOffset: 0.2,
+        technique: [
+          'Oldingi oyoq bilan rezinkani bosing, orqa oyoq uchini divan/stulga qo‘ying.',
+          'Orqa tizza polga yaqinlashguncha tik pastga tushing.',
+          'Oldingi tovon orqali yuqoriga ko‘tariling.'
+        ],
+        easy: 'Rezinkasiz tana vazni bilan bajaring.',
+        hard: 'Pastki nuqtada 2 soniya pauza qiling.',
+        safety: 'Korpusni tik tuting.'
+      },
+      {
+        id: 'qd_3', cat: 'oyoq', catName: 'Oyoq',
+        name: 'Terminal Knee Extension (TKE)',
+        muscles: ['Kvadritseps ichki tomchi mushagi (VMO)'],
+        sets: 4, reps: '15-20 har oyoqqa', tempo: '2-0-1-2', rest: 45,
+        animType: 'tke_squat', phaseOffset: 0.3,
+        technique: [
+          'Rezinkani oldingi tayanchga iling va bir tizza orqasidan o‘tkazing.',
+          'Tizzani oldinga buking va kvadritsepsni qattiq siqib tizzani to‘liq tekislang.',
+          'Yuqorida 2 soniya ushlab turing.'
+        ],
+        easy: 'Tayanchga yaqinroq turing.',
+        hard: 'Bir oyoqda turib bajaring.',
+        safety: 'Tizza bo‘g‘imi uchun eng xavfsiz reabilitatsion-gipertrofiya mashqi.'
+      },
+      {
+        id: 'qd_4', cat: 'oyoq', catName: 'Oyoq',
+        name: 'Spanish Squat (Tizza orti rezinkali Squat)',
+        muscles: ['Kvadritseps (Maksimal izolyatsiya)'],
+        sets: 4, reps: '15', tempo: '3-1-1-1', rest: 75,
+        animType: 'spanish_squat', phaseOffset: 0.15,
+        technique: [
+          'Kuchli rezinkani oldingi tayanchga iling va ikki tizza orqasidan o‘tkazing.',
+          'Boldirlarni polga 90° tik tutib orqaga o‘tiring.',
+          'Kvadritseps kuchi bilan tizzalarni to‘liq yozing.'
+        ],
+        easy: 'Yarim amplitudada o‘tiring.',
+        hard: 'Qo‘lda qo‘shimcha rezinka ushlab bajaring.',
+        safety: 'Rezinka tizza bo‘g‘imining o‘ziga emas, tizza osti paylariga joylashsin.'
+      },
+      {
+        id: 'qd_5', cat: 'oyoq', catName: 'Oyoq',
+        name: 'Rezinkali Lunge (Qadam tashlash)',
+        muscles: ['Kvadritseps', 'Dumba', 'Son orqasi'],
+        sets: 4, reps: '12 har oyoqqa', tempo: '2-1-1-0', rest: 75,
+        animType: 'band_lunge', phaseOffset: 0.25,
+        technique: [
+          'Rezinkani oldingi oyoq ostiga bosing va yelkalarga iling.',
+          'Orqa oyoqni orqaga tashlab ikkala tizzada 90° burchak hosil qiling.'
+        ],
+        easy: 'Muvozanat uchun devorga yengil tegib turing.',
+        hard: 'Yurib bajariladigan (Walking Lunge) usulida qiling.',
+        safety: 'Oldingi tizza ichkariga tushmasin.'
+      },
+
+      // --- 10. SON ORQASI (HAMSTRINGS - 4) ---
+      {
+        id: 'hm_1', cat: 'son', catName: 'Son',
+        name: 'Rumincha tortish (Banded Romanian Deadlift)',
+        muscles: ['Son ikki boshli mushagi (Hamstrings)', 'Dumba', 'Bel'],
+        sets: 4, reps: '12-15', tempo: '3-1-1-1', rest: 75,
+        animType: 'band_rdl', phaseOffset: 0.0,
+        technique: [
+          'Rezinkani ikki oyoq bilan bosing va qisqa ushlang.',
+          'Tizzalarni 15° bukilgan holda qulflab chanoqni maksimal orqaga suring.',
+          'Son orqasi qattiq cho‘zilganda 1 soniya pauza qilib dumba bilan tortib turing.'
+        ],
+        easy: 'Rezinkani uzunroq ushlang.',
+        hard: 'Rezinkani ikki buklab ushlang.',
+        safety: 'Belni hech qachon bukchaytirmang.'
+      },
+      {
+        id: 'hm_2', cat: 'son', catName: 'Son',
+        name: 'Yotib oyoq bukish (Lying Band Leg Curl)',
+        muscles: ['Son orqasi (Sof izolyatsiya)'],
+        sets: 4, reps: '15', tempo: '3-0-1-2', rest: 60,
+        animType: 'lying_leg_curl', phaseOffset: 0.2,
+        technique: [
+          'Rezinkani pastki tayanchga iling va to‘piqlarga o‘tkazing, qorin bilan yoting.',
+          'Chanoqni polga bosib tovonlarni dumba tomon buking va 2 soniya siqing.'
+        ],
+        easy: 'Bir oyoq bilan navbatma-navbat bajaring.',
+        hard: '4 soniyalik sekin tushirish fazasi qo‘shing.',
+        safety: 'Belni poldan ko‘tarmang.'
+      },
+      {
+        id: 'hm_3', cat: 'son', catName: 'Son',
+        name: 'Rezinkali Good Morning',
+        muscles: ['Son orqasi', 'Bel umurtqa yozuvchi mushaklari', 'Dumba'],
+        sets: 3, reps: '12-15', tempo: '3-1-1-0', rest: 75,
+        animType: 'good_morning', phaseOffset: 0.3,
+        technique: [
+          'Rezinkani oyoq ostiga bosing va ikkinchi uchini bo‘yin orqasiga (trapetsiyaga) qo‘ying.',
+          'Chanoqni orqaga surgan holda korpusni gorizontal holatgacha eging.'
+        ],
+        easy: 'Yengil rezinka bilan bajaring.',
+        hard: 'Pastda 2 soniya pauza qiling.',
+        safety: 'Ko‘krak doimo ochiq va bel tekis bo‘lsin.'
+      },
+      {
+        id: 'hm_4', cat: 'son', catName: 'Son',
+        name: 'Bir oyoqli RDL (Single-Leg Band RDL)',
+        muscles: ['Son orqasi', 'O‘rta dumba', 'Korpus'],
+        sets: 3, reps: '10 har oyoqqa', tempo: '3-1-1-0', rest: 60,
+        animType: 'single_rdl', phaseOffset: 0.15,
+        technique: [
+          'Bir oyoq bilan rezinkani bosing, ikkinchi oyoqni orqaga cho‘zib T-shakl hosil qiling.',
+          'Tayanch oyoq son orqasi kuchi bilan tik holatga qayting.'
+        ],
+        easy: 'Orqa oyoq uchini polga yengil tekkizib muvozanat saqlang.',
+        hard: 'Og‘ir rezinka bilan bajaring.',
+        safety: 'Chanoqni yon tomonga ochib yubormang.'
+      },
+
+      // --- 11. DUMBA (GLUTES - 4) ---
+      {
+        id: 'gl_1', cat: 'dumba', catName: 'Dumba',
+        name: 'Divanga tayanib Hip Thrust',
+        muscles: ['Katta dumba mushagi (Maksimal gipertrofiya)'],
+        sets: 4, reps: '12-15', tempo: '2-0-1-2', rest: 75,
+        animType: 'hip_thrust', phaseOffset: 0.0,
+        technique: [
+          'Kuraklarni divan chetiga qo‘ying, rezinkani chanoq ustidan o‘tkazib oyoq ostiga bosing.',
+          'Chanoqni gorizontal holatgacha ko‘tarib yuqorida 2 soniya qattiq siqing.'
+        ],
+        easy: 'Poldan Glute Bridge bajaring.',
+        hard: 'Bir oyoqda (Single-Leg Hip Thrust) bajaring.',
+        safety: 'Iyagingizni ko‘krakka yaqin tuting, belni bukmang.'
+      },
+      {
+        id: 'gl_2', cat: 'dumba', catName: 'Dumba',
+        name: 'To‘rt oyoqlab Donkey Kick rezinka bilan',
+        muscles: ['Katta dumba mushagi'],
+        sets: 3, reps: '15 har oyoqqa', tempo: '2-0-1-2', rest: 45,
+        animType: 'donkey_kick', phaseOffset: 0.2,
+        technique: [
+          'To‘rt oyoqlab turing, rezinka bir uchi kaftlar ostida, ikkinchisi tovonda.',
+          'Tizzani 90° bukilgan holda tovonni shiftga itaring va 2 soniya siqing.'
+        ],
+        easy: 'Yengil rezinka tanlang.',
+        hard: 'Og‘ir rezinka bilan bajaring.',
+        safety: 'Bel umurtqasini egib yubormang.'
+      },
+      {
+        id: 'gl_3', cat: 'dumba', catName: 'Dumba',
+        name: 'Rezinkali Sumo Squat',
+        muscles: ['Katta dumba mushagi', 'Ichki son (Adduktorlar)'],
+        sets: 4, reps: '15', tempo: '3-1-1-1', rest: 75,
+        animType: 'sumo_squat', phaseOffset: 0.3,
+        technique: [
+          'Oyoqlarni yelkadan ancha keng qo‘ying, oyoq uchlari 45° tashqariga qaragan.',
+          'Chuqur o‘tirib dumba va ichki son kuchi bilan ko‘tariling.'
+        ],
+        easy: 'Rezinkani qo‘lda ushlab bajaring.',
+        hard: 'Pastda 2 soniya pauza qiling.',
+        safety: 'Tizzalar oyoq uchlari tomon ochilsin.'
+      },
+      {
+        id: 'gl_4', cat: 'dumba', catName: 'Dumba',
+        name: 'Yon qadam (Banded Monster Walk)',
+        muscles: ['O‘rta va kichik dumba mushaklari'],
+        sets: 3, reps: '15 qadam har tomonga', tempo: '2-0-1-0', rest: 45,
+        animType: 'monster_walk', phaseOffset: 0.1,
+        technique: [
+          'Rezinkani to‘piqlar atrofiga ikki marta o‘rang.',
+          'Yarim o‘tirgan atletik holatda yon tomonga keng qadamlar tashlang.'
+        ],
+        easy: 'Rezinkani tizzadan yuqoriga taqing.',
+        hard: 'Rezinkani oyoq kaftlariga taqing.',
+        safety: 'Tizzalarni ichkariga egmang.'
+      },
+
+      // --- 12. BOLDIR (CALVES - 4) ---
+      {
+        id: 'cf_1', cat: 'boldir', catName: 'Boldir',
+        name: 'Bir oyoqli Calf Raise rezinka bilan',
+        muscles: ['Ikra mushagi (Gastrocnemius)'],
+        sets: 4, reps: '12-15 har oyoqqa', tempo: '2-2-1-2', rest: 45,
+        animType: 'single_calf', phaseOffset: 0.0,
+        technique: [
+          'Bir oyoq uchini qalin kitob/zinaga qo‘ying, rezinkani oyoq ostiga bosing.',
+          'Pastda 2 soniya cho‘zing, maksimal baland ko‘tarilib 2 soniya pauza qiling.'
+        ],
+        easy: 'Ikki oyoqda baravar bajaring.',
+        hard: 'Og‘ir rezinka bilan bajaring.',
+        safety: 'To‘piqni yon tomonga burib yubormang.'
+      },
+      {
+        id: 'cf_2', cat: 'boldir', catName: 'Boldir',
+        name: 'O‘tirib boldir ko‘tarish (Seated Calf Raise)',
+        muscles: ['Kambalasimon mushak (Soleus)'],
+        sets: 4, reps: '20', tempo: '2-1-1-2', rest: 45,
+        animType: 'seated_calf', phaseOffset: 0.2,
+        technique: [
+          'Stulga o‘tiring, rezinkani oyoq uchlari ostidan o‘tkazib tizzalar ustiga torting.',
+          'Tovonlarni maksimal baland ko‘tarib 2 soniya siqing.'
+        ],
+        easy: 'Yengil rezinka ishlating.',
+        hard: 'Yuqori nuqtada 3 soniya pauza qiling.',
+        safety: 'Tizza ustidagi rezinka sirpanmasin.'
+      },
+      {
+        id: 'cf_3', cat: 'boldir', catName: 'Boldir',
+        name: 'Donkey Calf Raise rezinka bilan',
+        muscles: ['Ikra mushagi (Chuqur cho‘zilish)'],
+        sets: 3, reps: '15-20', tempo: '3-1-1-2', rest: 45,
+        animType: 'donkey_calf', phaseOffset: 0.3,
+        technique: [
+          'Belni 90° egib qo‘llar bilan stulga tayaning, rezinka bel/chanoq ustidan oyoq ostiga o‘tgan.',
+          'Oyoq uchiga maksimal baland ko‘tariling.'
+        ],
+        easy: 'Tik turib bajaring.',
+        hard: 'Bir oyoqda bajaring.',
+        safety: 'Belni tekis tuting.'
+      },
+      {
+        id: 'cf_4', cat: 'boldir', catName: 'Boldir',
+        name: 'Old boldir ko‘tarish (Tibialis Band Raise)',
+        muscles: ['Old boldir mushagi (Tibialis Anterior)'],
+        sets: 3, reps: '20', tempo: '2-0-1-1', rest: 45,
+        animType: 'tibialis_raise', phaseOffset: 0.15,
+        technique: [
+          'Polga o‘tiring, rezinkani oldingi tayanchga iling va oyoq uchlari ustiga taqing.',
+          'Tovonlarni polga tiragan holda oyoq uchlarini o‘zingizga torting.'
+        ],
+        easy: 'Tayanchga yaqinroq o‘tiring.',
+        hard: 'Yuqori nuqtada 2 soniya ushlab turing.',
+        safety: 'Tizza va to‘piq og‘riqlarini oldini oluvchi muhim mashq.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. AUTO-REPEATING WEEKLY SPLIT (4 WORKOUT DAYS / 3 REST DAYS)
+    // =========================================================================
+    const WEEKLY_SPLIT = [
+      {
+        dayIndex: 1, dayName: 'Dushanba', type: 'PUSH', isRest: false,
+        title: 'PUSH — Ko‘krak, Yelka, Triseps',
+        subtitle: 'Itaruvchi mushaklar gipertrofiyasi (Tempo + RPE 9)',
+        duration: '55 daq',
+        exerciseIds: ['ch_1', 'ch_2', 'ch_3', 'sh_1', 'sh_2', 'tr_1', 'tr_2']
+      },
+      {
+        dayIndex: 2, dayName: 'Seshanba', type: 'PULL', isRest: false,
+        title: 'PULL — Orqa, Qanot, Biseps, Bilak',
+        subtitle: 'Keng qanotlar va kuchli qo‘llar uchun tortish kuni',
+        duration: '55 daq',
+        exerciseIds: ['lt_1', 'bk_1', 'bk_2', 'bk_3', 'bi_1', 'bi_2', 'fo_1']
+      },
+      {
+        dayIndex: 3, dayName: 'Chorshanba', type: 'REST', isRest: true,
+        title: 'REST — Dam olish va Tiklanish',
+        subtitle: 'Mushak tolalari tiklanishi va oqsil sintezi kuni',
+        tips: [
+          'Kuniga kamida 2.5 - 3 litr suv iching va oqsil normasini to‘liq bajaring.',
+          '15 daqiqa yelka va ko‘krak mobilligi (stretching) mashqlarini bajaring.',
+          '7.5 - 8.5 soat sifatli uyqu markaziy asab tizimini tiklaydi.'
+        ]
+      },
+      {
+        dayIndex: 4, dayName: 'Payshanba', type: 'LEGS', isRest: false,
+        title: 'LEGS — Oyoq, Son, Dumba, Boldir',
+        subtitle: 'Pastki tana kuchi va maksimal anabolik javob',
+        duration: '60 daq',
+        exerciseIds: ['qd_1', 'qd_2', 'hm_1', 'hm_2', 'gl_1', 'gl_3', 'cf_1']
+      },
+      {
+        dayIndex: 5, dayName: 'Juma', type: 'REST', isRest: true,
+        title: 'REST — Dam olish va Tiklanish',
+        subtitle: 'Oyoq mashg‘ulotidan keyingi faol hordiq',
+        tips: [
+          '20 daqiqa toza havoda piyoda yurish oyoq mushaklaridagi qon aylanishini tezlashtiradi.',
+          'Murakkab uglevodlar (guruch, grechka, suli) glikogen zaxirasini to‘ldiradi.',
+          'Ertaga Shanba — Full Body mashg‘ulotiga tayyorlaning.'
+        ]
+      },
+      {
+        dayIndex: 6, dayName: 'Shanba', type: 'FULL BODY', isRest: false,
+        title: 'FULL BODY — Butun tana va Qorin',
+        subtitle: 'Barcha mushaklarni ikkinchi bor stimullash + Press',
+        duration: '60 daq',
+        exerciseIds: ['ch_5', 'lt_2', 'sh_4', 'qd_4', 'bi_4', 'ab_1', 'ab_2', 'ab_3']
+      },
+      {
+        dayIndex: 0, dayName: 'Yakshanba', type: 'REST', isRest: true,
+        title: 'REST — To‘liq Dam Olish',
+        subtitle: 'Haftalik natijalarni sarhisob qilish va yangi haftaga start',
+        tips: [
+          'Ertalab och qoringa vazningizni o‘lchab Statistika bo‘limiga kiriting.',
+          'Haftalik rekordlaringizni ko‘rib chiqing va kelasi hafta uchun maqsad qo‘ying.',
+          'Dushanba kungi PUSH eslatma vaqtini tekshirib qo‘ying.'
+        ]
+      }
+    ];
+
+    const DAILY_MEALS = [
+      {
+        id: 'm1', time: '08:00', name: 'Nonushta — Anabolik Start',
+        desc: '4 dona tuxum + 2 tuxum oqi, 80g suli yormasi, 1 banan, 15g yong‘oq.',
+        kcal: 680, p: 42, c: 74, f: 22
+      },
+      {
+        id: 'm2', time: '11:30', name: 'Tamaddi #1 — Oqsil va Energiya',
+        desc: '200g tvorog (5%), 1 osh qoshiq asal, 1 dona olma.',
+        kcal: 340, p: 34, c: 32, f: 8
+      },
+      {
+        id: 'm3', time: '14:30', name: 'Tushlik — Asosiy Massa',
+        desc: '220g tovuq ko‘kragi yoki mol go‘shti, 120g guruch/grechka, sabzavotli salat + zaytun yog‘i.',
+        kcal: 790, p: 56, c: 92, f: 18
+      },
+      {
+        id: 'm4', time: '17:30', name: 'Mashqdan Oldingi Energiya',
+        desc: '2 bo‘lak qora non, 35g yeryong‘oq pastasi, 1 stakan sut/kefir.',
+        kcal: 430, p: 20, c: 42, f: 19
+      },
+      {
+        id: 'm5', time: '20:30', name: 'Kechki Ovqat — Tiklanish',
+        desc: '200g baliq yoki tovuq filesi, 200g pishirilgan kartoshka, brokkoli yoki bodring-pomidor.',
+        kcal: 560, p: 46, c: 54, f: 14
+      }
+    ];
+
+    // =========================================================================
+    // 3. SAFE PERSISTENT STATE (localStorage WITH MEMORY FALLBACK)
+    // =========================================================================
+    const STORAGE_KEY = 'elite_band_fitness_pro_v2';
+    let memoryFallbackStorage = {};
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return memoryFallbackStorage[key] || null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        memoryFallbackStorage[key] = value;
+      }
+    }
+
+    function createInitialState() {
+      const today = new Date().toISOString().split('T')[0];
+      return {
+        activeTab: 'plan',
+        selectedDay: new Date().getDay(),
+        profile: {
+          weight: 77.0,
+          height: 178,
+          age: 26,
+          multiplier: 1.65
+        },
+        streak: 6,
+        lastWorkoutDate: today,
+        logs: [
+          { id: 101, date: '2026-12-10', exId: 'ch_1', exName: 'Rezinkali Push-Up (Banded Push-Up)', cat: 'kokrak', sets: 4, reps: 12, bandKg: 25, vol: 1200 },
+          { id: 102, date: '2026-12-11', exId: 'lt_1', exName: 'Yuqoridan keng tortish (Kneeling Lat Pulldown)', cat: 'qanot', sets: 4, reps: 14, bandKg: 35, vol: 1960 },
+          { id: 103, date: '2026-12-13', exId: 'qd_1', exName: 'Rezinkali Front Squat (Oldindan o‘tirib-turish)', cat: 'oyoq', sets: 4, reps: 15, bandKg: 45, vol: 2700 },
+          { id: 104, date: '2026-12-15', exId: 'sh_1', exName: 'Tik turib yelka pressi (Overhead Band Press)', cat: 'yelka', sets: 4, reps: 12, bandKg: 25, vol: 1200 }
+        ],
+        weights: [
+          { date: '2026-11-18', weight: 74.5 },
+          { date: '2026-11-25', weight: 75.2 },
+          { date: '2026-12-02', weight: 75.8 },
+          { date: '2026-12-09', weight: 76.4 },
+          { date: '2026-12-16', weight: 77.0 }
+        ],
+        nutrition: {
+          date: today,
+          waterMl: 1750,
+          waterGoal: 3000,
+          doneMeals: ['m1', 'm2']
+        },
+        notifications: {
+          enabled: true,
+          workoutTime: '18:00',
+          restTime: '10:00',
+          waterEvery2h: true,
+          lastAlertMinute: ''
+        }
+      };
+    }
+
+    let state = (function loadState() {
+      const def = createInitialState();
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (!raw) return def;
+      try {
+        const parsed = JSON.parse(raw);
+        const today = new Date().toISOString().split('T')[0];
+        if (!parsed.nutrition || parsed.nutrition.date !== today) {
+          parsed.nutrition = { date: today, waterMl: 0, waterGoal: 3000, doneMeals: [] };
+        }
+        return Object.assign({}, def, parsed);
+      } catch (e) {
+        return def;
+      }
+    })();
+
+    function saveState() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+      const streakEl = document.getElementById('hdrStreak');
+      if (streakEl) streakEl.textContent = state.streak;
+    }
+
+    // =========================================================================
+    // 4. SAFE AUDIO & TOAST NOTIFICATION ENGINE
+    // =========================================================================
+    let sharedAudioCtx = null;
+    function playTone(freq = 880, dur = 0.16) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, sharedAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(title, msg, icon = '✓') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3400);
+    }
+
+    // =========================================================================
+    // 5. UNIQUE BIOMECHANICAL 2D CANVAS KINEMATICS ENGINE (ALL 52 EXERCISES)
+    // =========================================================================
+    const animState = {
+      exercise: null,
+      canvasId: 'exCanvas',
+      playing: true,
+      slowMo: false,
+      phase: 0,
+      lastTs: 0,
+      rafId: null
+    };
+
+    function startAnim(exercise, canvasId) {
+      animState.exercise = exercise;
+      animState.canvasId = canvasId;
+      animState.playing = true;
+      animState.phase = 0;
+      animState.lastTs = performance.now();
+      updateAnimButtonsUI();
+      if (animState.rafId) cancelAnimationFrame(animState.rafId);
+      animState.rafId = requestAnimationFrame(animLoop);
+    }
+
+    function stopAnim() {
+      if (animState.rafId) {
+        cancelAnimationFrame(animState.rafId);
+        animState.rafId = null;
+      }
+    }
+
+    function toggleAnimPlayback() {
+      animState.playing = !animState.playing;
+      updateAnimButtonsUI();
+    }
+
+    function toggleAnimSlow() {
+      animState.slowMo = !animState.slowMo;
+      updateAnimButtonsUI();
+    }
+
+    function restartAnimPlayback() {
+      animState.phase = 0;
+      animState.playing = true;
+      updateAnimButtonsUI();
+    }
+
+    function updateAnimButtonsUI() {
+      const pBtn = document.getElementById('btnPlayToggle');
+      if (pBtn) pBtn.textContent = animState.playing ? '⏸ Pauza' : '▶ Davom';
+      const sBtn = document.getElementById('btnSlowToggle');
+      if (sBtn) {
+        sBtn.style.borderColor = animState.slowMo ? '#EF4444' : '';
+        sBtn.style.color = animState.slowMo ? '#EF4444' : '';
+      }
+      const wpSlow = document.getElementById('wpSlowBtn');
+      if (wpSlow) {
+        wpSlow.style.borderColor = animState.slowMo ? '#EF4444' : '';
+        wpSlow.style.color = animState.slowMo ? '#EF4444' : '';
+      }
+    }
+
+    function animLoop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - animState.lastTs) / 1000));
+      animState.lastTs = now;
+      if (animState.playing) {
+        const speed = animState.slowMo ? 1.1 : 2.4;
+        animState.phase = (animState.phase + dt * speed) % (Math.PI * 2);
+      }
+      const canvas = document.getElementById(animState.canvasId);
+      if (canvas && animState.exercise) {
+        drawExerciseKinematics(canvas, animState.exercise, animState.phase);
+      }
+      animState.rafId = requestAnimationFrame(animLoop);
+    }
+
+    function drawExerciseKinematics(canvas, ex, phase) {
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width || 360;
+      const H = rect.height || 240;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Background & subtle biomechanical grid
+      ctx.fillStyle = '#0E0E12';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 24) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 24) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Floor line
+      const floorY = H - 24;
+      ctx.strokeStyle = '#272730';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(16, floorY);
+      ctx.lineTo(W - 16, floorY);
+      ctx.stroke();
+
+      // Smooth contraction factor t in [0..1]
+      const offset = ex.phaseOffset || 0;
+      const t = (1 - Math.cos(phase + offset)) * 0.5;
+      const wave = Math.sin(phase + offset);
+
+      // Update HUD tags in Detail Modal
+      if (animState.canvasId === 'exCanvas') {
+        const pHud = document.getElementById('mPhaseHud');
+        const tHud = document.getElementById('mTensionHud');
+        if (pHud) pHud.textContent = wave >= 0 ? 'FAZA: QISQARISH' : 'FAZA: EKSSENTRIK';
+        if (tHud) tHud.textContent = `TARANGLIK: ${Math.round(35 + t * 65)}%`;
+      }
+
+      const cx = W * 0.5;
+      // Default standing athlete rig
+      let j = {
+        head: { x: cx, y: floorY - 150 },
+        neck: { x: cx, y: floorY - 132 },
+        sh: { x: cx, y: floorY - 126 },
+        el: { x: cx + 14, y: floorY - 94 },
+        ha: { x: cx + 22, y: floorY - 64 },
+        el2: { x: cx - 14, y: floorY - 94 },
+        ha2: { x: cx - 22, y: floorY - 64 },
+        hip: { x: cx, y: floorY - 80 },
+        kn: { x: cx + 5, y: floorY - 40 },
+        an: { x: cx + 5, y: floorY - 4 },
+        kn2: { x: cx - 7, y: floorY - 40 },
+        an2: { x: cx - 7, y: floorY - 4 }
+      };
+
+      let band = [];
+      let anchor = null;
+      let bench = null;
+
+      switch (ex.animType) {
+        case 'pushup_band':
+        case 'diamond_pushup': {
+          const lift = t * 32;
+          const handShift = ex.animType === 'diamond_pushup' ? 8 : 0;
+          j.an = { x: cx - 74, y: floorY - 5 }; j.an2 = j.an;
+          j.kn = { x: cx - 34, y: floorY - 11 - lift * 0.35 }; j.kn2 = j.kn;
+          j.hip = { x: cx + 6, y: floorY - 17 - lift * 0.65 };
+          j.sh = { x: cx + 52, y: floorY - 21 - lift };
+          j.neck = { x: cx + 60, y: floorY - 23 - lift };
+          j.head = { x: cx + 75, y: floorY - 25 - lift };
+          j.ha = { x: cx + 52 - handShift, y: floorY - 4 }; j.ha2 = j.ha;
+          j.el = { x: cx + 34 - t * 10, y: floorY - 13 - lift * 0.55 }; j.el2 = j.el;
+          band = [j.ha, { x: j.sh.x - 4, y: j.sh.y - 6 }, j.ha2];
+          break;
+        }
+        case 'chest_press_stand': {
+          anchor = { x: cx - 90, y: floorY - 122 };
+          j.kn = { x: cx + 14, y: floorY - 40 }; j.an = { x: cx + 18, y: floorY - 4 };
+          j.kn2 = { x: cx - 18, y: floorY - 40 }; j.an2 = { x: cx - 24, y: floorY - 4 };
+          j.el = { x: cx - 14 + t * 34, y: floorY - 114 };
+          j.ha = { x: cx + 12 + t * 50, y: floorY - 122 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'chest_fly_up': {
+          j.el = { x: cx + 12 + t * 24, y: floorY - 88 - t * 38 };
+          j.ha = { x: cx + 22 + t * 42, y: floorY - 60 - t * 72 };
+          j.el2 = { x: cx - 12, y: floorY - 90 }; j.ha2 = { x: cx - 18, y: floorY - 62 };
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'floor_press': {
+          j.head = { x: cx - 66, y: floorY - 11 };
+          j.neck = { x: cx - 50, y: floorY - 9 };
+          j.sh = { x: cx - 40, y: floorY - 9 };
+          j.hip = { x: cx + 8, y: floorY - 9 };
+          j.kn = { x: cx + 38, y: floorY - 44 }; j.an = { x: cx + 56, y: floorY - 4 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.el = { x: cx - 40, y: floorY - 8 - t * 22 };
+          j.ha = { x: cx - 38, y: floorY - 32 - t * 42 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [{ x: cx - 40, y: floorY - 3 }, j.ha];
+          break;
+        }
+        case 'chest_fly_mid': {
+          anchor = { x: cx - 88, y: floorY - 122 };
+          j.el = { x: cx - 8 + t * 30, y: floorY - 120 };
+          j.ha = { x: cx - 2 + t * 58, y: floorY - 122 };
+          j.el2 = { x: cx + 14 + t * 20, y: floorY - 118 };
+          j.ha2 = { x: cx + 28 + t * 28, y: floorY - 122 };
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'overhead_press': {
+          j.el = { x: cx + 18, y: floorY - 112 - t * 36 };
+          j.ha = { x: cx + 14, y: floorY - 138 - t * 44 };
+          j.el2 = { x: cx - 18, y: floorY - 112 - t * 36 };
+          j.ha2 = { x: cx - 14, y: floorY - 138 - t * 44 };
+          band = [j.an, j.ha, j.ha2, j.an2];
+          break;
+        }
+        case 'lateral_raise': {
+          const a = t * 1.45;
+          j.el = { x: cx + Math.sin(a) * 26, y: floorY - 126 + Math.cos(a) * 26 };
+          j.ha = { x: cx + Math.sin(a) * 54, y: floorY - 126 + Math.cos(a) * 54 };
+          j.el2 = { x: cx - Math.sin(a) * 26, y: floorY - 126 + Math.cos(a) * 26 };
+          j.ha2 = { x: cx - Math.sin(a) * 54, y: floorY - 126 + Math.cos(a) * 54 };
+          band = [j.an, j.ha, j.ha2, j.an2];
+          break;
+        }
+        case 'front_raise': {
+          const a = t * 1.5;
+          j.el = { x: cx + Math.sin(a) * 28, y: floorY - 126 + Math.cos(a) * 28 };
+          j.ha = { x: cx + Math.sin(a) * 56, y: floorY - 126 + Math.cos(a) * 56 };
+          j.el2 = { x: cx - 8, y: floorY - 94 }; j.ha2 = { x: cx - 8, y: floorY - 64 };
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'pull_apart': {
+          j.el = { x: cx + 26 - t * 24, y: floorY - 124 };
+          j.ha = { x: cx + 52 - t * 46, y: floorY - 124 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [{ x: j.ha.x, y: j.ha.y - 12 - t * 16 }, { x: j.ha.x, y: j.ha.y + 12 + t * 16 }];
+          break;
+        }
+        case 'upright_row': {
+          j.el = { x: cx + 16 + t * 18, y: floorY - 100 - t * 40 };
+          j.ha = { x: cx + 10, y: floorY - 70 - t * 54 };
+          j.el2 = { x: cx - 16 - t * 18, y: floorY - 100 - t * 40 };
+          j.ha2 = { x: cx - 10, y: floorY - 70 - t * 54 };
+          band = [j.an, j.ha, j.ha2, j.an2];
+          break;
+        }
+        case 'overhead_tri': {
+          j.el = { x: cx + 6, y: floorY - 160 };
+          j.ha = { x: cx - 12 + t * 18, y: floorY - 138 - t * 44 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an2, j.ha];
+          break;
+        }
+        case 'tri_pushdown': {
+          anchor = { x: cx + 58, y: floorY - 180 };
+          j.el = { x: cx + 6, y: floorY - 96 };
+          j.ha = { x: cx + 30 - t * 18, y: floorY - 104 + t * 38 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'tri_kickback': {
+          j.hip = { x: cx - 12, y: floorY - 80 };
+          j.sh = { x: cx + 22, y: floorY - 110 };
+          j.neck = { x: cx + 28, y: floorY - 114 };
+          j.head = { x: cx + 42, y: floorY - 122 };
+          j.el = { x: cx + 4, y: floorY - 102 };
+          j.ha = { x: cx + 10 - t * 32, y: floorY - 74 - t * 24 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'bicep_curl':
+        case 'hammer_curl':
+        case 'rev_curl': {
+          const swing = Math.sin(t * 2.2) * 22;
+          j.el = { x: cx + 4, y: floorY - 94 };
+          j.ha = { x: cx + 10 + swing, y: floorY - 64 - t * 54 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'conc_curl':
+        case 'wrist_curl':
+        case 'rev_wrist_curl': {
+          j.hip = { x: cx - 22, y: floorY - 50 };
+          j.kn = { x: cx + 18, y: floorY - 50 }; j.an = { x: cx + 22, y: floorY - 4 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.sh = { x: cx - 8, y: floorY - 96 };
+          j.neck = { x: cx - 4, y: floorY - 102 };
+          j.head = { x: cx + 2, y: floorY - 118 };
+          j.el = { x: cx + 14, y: floorY - 56 };
+          const amp = ex.animType === 'conc_curl' ? 36 : 16;
+          j.ha = { x: cx + 22 - t * 10, y: floorY - 56 - t * amp };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'bayesian_curl': {
+          anchor = { x: cx - 75, y: floorY - 16 };
+          j.el = { x: cx - 14, y: floorY - 94 };
+          j.ha = { x: cx - 24 + t * 34, y: floorY - 66 - t * 46 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'iso_hold': {
+          const vib = Math.sin(phase * 5) * 1.8;
+          j.el = { x: cx + 4, y: floorY - 92 + vib };
+          j.ha = { x: cx + 8, y: floorY - 62 + vib };
+          j.el2 = { x: cx - 4, y: floorY - 92 - vib };
+          j.ha2 = { x: cx - 8, y: floorY - 62 - vib };
+          band = [j.an, j.ha, j.ha2, j.an2];
+          break;
+        }
+        case 'bent_row':
+        case 'single_lat_row': {
+          j.hip = { x: cx - 16, y: floorY - 80 };
+          j.sh = { x: cx + 22, y: floorY - 108 };
+          j.neck = { x: cx + 28, y: floorY - 112 };
+          j.head = { x: cx + 42, y: floorY - 120 };
+          j.el = { x: cx + 16 - t * 24, y: floorY - 78 - t * 34 };
+          j.ha = { x: cx + 22 - t * 18, y: floorY - 46 - t * 42 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'seated_row': {
+          j.hip = { x: cx - 44, y: floorY - 11 };
+          j.kn = { x: cx + 2, y: floorY - 13 }; j.an = { x: cx + 46, y: floorY - 11 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.sh = { x: cx - 44, y: floorY - 60 };
+          j.neck = { x: cx - 44, y: floorY - 66 };
+          j.head = { x: cx - 44, y: floorY - 82 };
+          j.el = { x: cx - 20 - t * 34, y: floorY - 36 };
+          j.ha = { x: cx + 14 - t * 48, y: floorY - 34 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'face_pull': {
+          anchor = { x: cx + 84, y: floorY - 144 };
+          j.el = { x: cx + 24 - t * 32, y: floorY - 130 };
+          j.ha = { x: cx + 48 - t * 42, y: floorY - 142 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'shrugs': {
+          const sy = t * 13;
+          j.sh = { x: cx, y: floorY - 126 - sy };
+          j.el = { x: cx + 6, y: floorY - 94 - sy };
+          j.ha = { x: cx + 8, y: floorY - 62 - sy };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'lat_pulldown': {
+          anchor = { x: cx + 10, y: floorY - 184 };
+          j.an = { x: cx - 30, y: floorY - 5 }; j.kn = { x: cx, y: floorY - 7 };
+          j.an2 = j.an; j.kn2 = j.kn;
+          j.hip = { x: cx - 4, y: floorY - 50 };
+          j.sh = { x: cx, y: floorY - 95 };
+          j.neck = { x: cx, y: floorY - 101 };
+          j.head = { x: cx, y: floorY - 118 };
+          j.el = { x: cx + 18, y: floorY - 122 + t * 42 };
+          j.ha = { x: cx + 10, y: floorY - 148 + t * 50 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'straight_pulldown': {
+          anchor = { x: cx + 76, y: floorY - 176 };
+          const a = 0.4 + t * 1.05;
+          j.el = { x: cx + Math.sin(a) * 26, y: floorY - 126 + Math.cos(a) * 26 };
+          j.ha = { x: cx + Math.sin(a) * 54, y: floorY - 126 + Math.cos(a) * 54 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'supine_pullover': {
+          anchor = { x: cx - 90, y: floorY - 20 };
+          j.head = { x: cx - 54, y: floorY - 11 };
+          j.neck = { x: cx - 38, y: floorY - 9 };
+          j.sh = { x: cx - 28, y: floorY - 9 };
+          j.hip = { x: cx + 18, y: floorY - 9 };
+          j.kn = { x: cx + 44, y: floorY - 40 }; j.an = { x: cx + 62, y: floorY - 4 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          const a = -1.3 + t * 1.45;
+          j.ha = { x: j.sh.x + Math.cos(a) * 50, y: j.sh.y + Math.sin(a) * 50 };
+          j.el = { x: j.sh.x + Math.cos(a) * 25, y: j.sh.y + Math.sin(a) * 25 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'kneel_crunch': {
+          anchor = { x: cx - 54, y: floorY - 170 };
+          j.an = { x: cx - 30, y: floorY - 5 }; j.kn = { x: cx, y: floorY - 7 };
+          j.an2 = j.an; j.kn2 = j.kn;
+          j.hip = { x: cx - 4, y: floorY - 50 };
+          const cr = t * 0.82;
+          j.sh = { x: j.hip.x + Math.sin(cr) * 42, y: j.hip.y - Math.cos(cr) * 42 };
+          j.neck = { x: j.hip.x + Math.sin(cr) * 48, y: j.hip.y - Math.cos(cr) * 48 };
+          j.head = { x: j.hip.x + Math.sin(cr) * 64, y: j.hip.y - Math.cos(cr) * 64 };
+          j.el = { x: j.sh.x + 12, y: j.sh.y + 8 };
+          j.ha = { x: j.head.x - 4, y: j.head.y + 4 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'pallof_press': {
+          anchor = { x: cx - 84, y: floorY - 104 };
+          j.el = { x: cx + 8 + t * 22, y: floorY - 104 };
+          j.ha = { x: cx + 14 + t * 42, y: floorY - 104 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'woodchopper': {
+          anchor = { x: cx - 78, y: floorY - 170 };
+          j.el = { x: cx - 12 + t * 34, y: floorY - 134 + t * 38 };
+          j.ha = { x: cx - 26 + t * 66, y: floorY - 148 + t * 64 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'leg_raise': {
+          anchor = { x: cx + 84, y: floorY - 8 };
+          j.head = { x: cx - 64, y: floorY - 11 };
+          j.neck = { x: cx - 48, y: floorY - 9 };
+          j.sh = { x: cx - 38, y: floorY - 9 };
+          j.el = { x: cx - 22, y: floorY - 6 }; j.ha = { x: cx - 4, y: floorY - 6 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          j.hip = { x: cx + 2, y: floorY - 9 };
+          const liftAng = t * 1.35;
+          j.kn = { x: j.hip.x + Math.cos(liftAng) * 38, y: j.hip.y - Math.sin(liftAng) * 38 };
+          j.an = { x: j.hip.x + Math.cos(liftAng) * 74, y: j.hip.y - Math.sin(liftAng) * 74 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          band = [anchor, j.an];
+          break;
+        }
+        case 'plank_pull': {
+          anchor = { x: cx + 86, y: floorY - 6 };
+          j.an = { x: cx - 70, y: floorY - 5 }; j.an2 = j.an;
+          j.kn = { x: cx - 30, y: floorY - 21 }; j.kn2 = j.kn;
+          j.hip = { x: cx + 8, y: floorY - 37 };
+          j.sh = { x: cx + 50, y: floorY - 50 };
+          j.neck = { x: cx + 58, y: floorY - 53 };
+          j.head = { x: cx + 74, y: floorY - 56 };
+          j.ha2 = { x: cx + 50, y: floorY - 4 }; j.el2 = { x: cx + 50, y: floorY - 27 };
+          j.el = { x: cx + 34 - t * 22, y: floorY - 40 };
+          j.ha = { x: cx + 54 - t * 42, y: floorY - 16 - t * 18 };
+          band = [anchor, j.ha];
+          break;
+        }
+        case 'front_squat':
+        case 'sumo_squat':
+        case 'spanish_squat': {
+          const depth = t * 40;
+          j.hip = { x: cx - 14 - t * 14, y: floorY - 80 + depth };
+          j.kn = { x: cx + 10 + t * 10, y: floorY - 40 + depth * 0.35 };
+          j.an = { x: cx + 4, y: floorY - 4 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.sh = { x: cx - 6, y: floorY - 126 + depth };
+          j.neck = { x: cx - 5, y: floorY - 132 + depth };
+          j.head = { x: cx - 3, y: floorY - 150 + depth };
+          j.el = { x: cx + 20, y: floorY - 114 + depth };
+          j.ha = { x: cx + 8, y: floorY - 128 + depth };
+          j.el2 = j.el; j.ha2 = j.ha;
+          if (ex.animType === 'spanish_squat') {
+            anchor = { x: cx + 80, y: floorY - 36 };
+            band = [anchor, j.kn];
+          } else {
+            band = [j.an, j.ha];
+          }
+          break;
+        }
+        case 'bulgarian_squat':
+        case 'band_lunge': {
+          const depth = t * 34;
+          j.hip = { x: cx - 6, y: floorY - 80 + depth };
+          j.kn = { x: cx + 26, y: floorY - 42 + depth * 0.25 };
+          j.an = { x: cx + 26, y: floorY - 4 };
+          j.kn2 = { x: cx - 26, y: floorY - 42 + depth * 0.85 };
+          j.an2 = { x: cx - 54, y: ex.animType === 'bulgarian_squat' ? floorY - 32 : floorY - 4 };
+          j.sh = { x: cx - 2, y: floorY - 126 + depth };
+          j.neck = { x: cx - 2, y: floorY - 132 + depth };
+          j.head = { x: cx, y: floorY - 150 + depth };
+          j.el = { x: cx + 14, y: floorY - 108 + depth };
+          j.ha = { x: cx + 4, y: floorY - 126 + depth };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.sh];
+          break;
+        }
+        case 'tke_squat': {
+          anchor = { x: cx + 76, y: floorY - 38 };
+          const bend = (1 - t) * 14;
+          j.kn = { x: cx + 6 + bend, y: floorY - 40 };
+          j.an = { x: cx + 5, y: floorY - 4 };
+          band = [anchor, j.kn];
+          break;
+        }
+        case 'band_rdl':
+        case 'good_morning': {
+          const hinge = t * 1.2;
+          j.hip = { x: cx - 12 - t * 10, y: floorY - 80 };
+          j.sh = { x: j.hip.x + Math.sin(hinge) * 46, y: j.hip.y - Math.cos(hinge) * 46 };
+          j.neck = { x: j.hip.x + Math.sin(hinge) * 52, y: j.hip.y - Math.cos(hinge) * 52 };
+          j.head = { x: j.hip.x + Math.sin(hinge) * 68, y: j.hip.y - Math.cos(hinge) * 68 };
+          if (ex.animType === 'good_morning') {
+            j.el = { x: j.sh.x - 4, y: j.sh.y - 10 };
+            j.ha = { x: j.neck.x + 4, y: j.neck.y - 4 };
+            j.el2 = j.el; j.ha2 = j.ha;
+            band = [j.an, j.neck];
+          } else {
+            j.el = { x: j.sh.x + 2, y: j.sh.y + 26 };
+            j.ha = { x: j.sh.x + 4, y: j.sh.y + 52 };
+            j.el2 = j.el; j.ha2 = j.ha;
+            band = [j.an, j.ha];
+          }
+          break;
+        }
+        case 'lying_leg_curl': {
+          anchor = { x: cx - 90, y: floorY - 8 };
+          j.head = { x: cx + 66, y: floorY - 15 };
+          j.neck = { x: cx + 50, y: floorY - 11 };
+          j.sh = { x: cx + 40, y: floorY - 9 };
+          j.hip = { x: cx - 6, y: floorY - 9 };
+          j.kn = { x: cx - 42, y: floorY - 9 }; j.kn2 = j.kn;
+          const ca = t * 1.85;
+          j.an = { x: j.kn.x - Math.cos(ca) * 36, y: j.kn.y - Math.sin(ca) * 36 };
+          j.an2 = j.an;
+          j.el = { x: cx + 50, y: floorY - 4 }; j.ha = { x: cx + 64, y: floorY - 6 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.an];
+          break;
+        }
+        case 'single_rdl': {
+          const hinge = t * 1.25;
+          j.hip = { x: cx - 8, y: floorY - 80 };
+          j.sh = { x: j.hip.x + Math.sin(hinge) * 46, y: j.hip.y - Math.cos(hinge) * 46 };
+          j.neck = { x: j.hip.x + Math.sin(hinge) * 52, y: j.hip.y - Math.cos(hinge) * 52 };
+          j.head = { x: j.hip.x + Math.sin(hinge) * 68, y: j.hip.y - Math.cos(hinge) * 68 };
+          j.kn2 = { x: j.hip.x - Math.sin(hinge) * 36, y: j.hip.y + Math.cos(hinge) * 36 };
+          j.an2 = { x: j.hip.x - Math.sin(hinge) * 72, y: j.hip.y + Math.cos(hinge) * 72 };
+          j.el = { x: j.sh.x + 2, y: j.sh.y + 26 };
+          j.ha = { x: j.sh.x + 4, y: j.sh.y + 52 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [j.an, j.ha];
+          break;
+        }
+        case 'hip_thrust': {
+          bench = { x: cx - 72, y: floorY - 42, w: 40, h: 42 };
+          const lift = t * 32;
+          j.head = { x: cx - 64, y: floorY - 52 };
+          j.neck = { x: cx - 48, y: floorY - 44 };
+          j.sh = { x: cx - 38, y: floorY - 40 };
+          j.hip = { x: cx + 6, y: floorY - 12 - lift };
+          j.kn = { x: cx + 42, y: floorY - 42 }; j.an = { x: cx + 46, y: floorY - 4 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.el = { x: cx - 16, y: floorY - 4 }; j.ha = { x: cx + 6, y: floorY - 4 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [{ x: cx + 6, y: floorY - 4 }, j.hip];
+          break;
+        }
+        case 'donkey_kick': {
+          j.ha = { x: cx + 40, y: floorY - 4 }; j.el = { x: cx + 40, y: floorY - 25 };
+          j.ha2 = j.ha; j.el2 = j.el;
+          j.sh = { x: cx + 40, y: floorY - 46 };
+          j.neck = { x: cx + 48, y: floorY - 50 };
+          j.head = { x: cx + 64, y: floorY - 54 };
+          j.hip = { x: cx - 6, y: floorY - 46 };
+          j.kn2 = { x: cx - 6, y: floorY - 8 }; j.an2 = { x: cx - 32, y: floorY - 6 };
+          const ka = t * 1.2;
+          j.kn = { x: j.hip.x - Math.sin(ka) * 34, y: j.hip.y + Math.cos(ka) * 34 };
+          j.an = { x: j.kn.x - Math.cos(ka) * 30, y: j.kn.y - Math.sin(ka) * 30 };
+          band = [j.ha, j.an];
+          break;
+        }
+        case 'monster_walk': {
+          const st = wave * 18;
+          j.hip = { x: cx, y: floorY - 70 };
+          j.sh = { x: cx, y: floorY - 116 };
+          j.neck = { x: cx, y: floorY - 122 };
+          j.head = { x: cx, y: floorY - 140 };
+          j.kn = { x: cx + 14 + st * 0.6, y: floorY - 36 };
+          j.an = { x: cx + 18 + st, y: floorY - 4 };
+          j.kn2 = { x: cx - 14 - st * 0.6, y: floorY - 36 };
+          j.an2 = { x: cx - 18 - st, y: floorY - 4 };
+          band = [j.an2, j.an];
+          break;
+        }
+        case 'single_calf':
+        case 'donkey_calf': {
+          const hl = t * 16;
+          j.an = { x: cx + 4, y: floorY - 6 - hl }; j.an2 = j.an;
+          j.kn = { x: cx + 4, y: floorY - 42 - hl }; j.kn2 = j.kn;
+          j.hip = { x: cx, y: floorY - 82 - hl };
+          j.sh = { x: cx, y: floorY - 128 - hl };
+          j.neck = { x: cx, y: floorY - 134 - hl };
+          j.head = { x: cx, y: floorY - 152 - hl };
+          j.el = { x: cx + 14, y: floorY - 110 - hl };
+          j.ha = { x: cx + 6, y: floorY - 126 - hl };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [{ x: cx + 10, y: floorY - 4 }, j.sh];
+          break;
+        }
+        case 'seated_calf': {
+          const hl = t * 14;
+          j.hip = { x: cx - 24, y: floorY - 50 };
+          j.sh = { x: cx - 24, y: floorY - 96 };
+          j.neck = { x: cx - 24, y: floorY - 102 };
+          j.head = { x: cx - 24, y: floorY - 120 };
+          j.kn = { x: cx + 18, y: floorY - 50 - hl };
+          j.an = { x: cx + 18, y: floorY - 6 - hl };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.el = { x: cx - 4, y: floorY - 72 };
+          j.ha = { x: cx + 16, y: floorY - 54 - hl };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [{ x: cx + 24, y: floorY - 4 }, j.kn];
+          break;
+        }
+        case 'tibialis_raise': {
+          anchor = { x: cx + 84, y: floorY - 10 };
+          j.hip = { x: cx - 42, y: floorY - 11 };
+          j.kn = { x: cx + 2, y: floorY - 13 };
+          j.an = { x: cx + 44, y: floorY - 10 - t * 10 };
+          j.kn2 = j.kn; j.an2 = j.an;
+          j.sh = { x: cx - 44, y: floorY - 58 };
+          j.neck = { x: cx - 44, y: floorY - 64 };
+          j.head = { x: cx - 44, y: floorY - 80 };
+          j.el = { x: cx - 54, y: floorY - 32 }; j.ha = { x: cx - 62, y: floorY - 6 };
+          j.el2 = j.el; j.ha2 = j.ha;
+          band = [anchor, j.an];
+          break;
+        }
+      }
+
+      // Draw Bench if applicable
+      if (bench) {
+        ctx.fillStyle = '#1C1C22';
+        ctx.strokeStyle = '#383844';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(bench.x, bench.y, bench.w, bench.h);
+        ctx.strokeRect(bench.x, bench.y, bench.w, bench.h);
+      }
+
+      // Draw Anchor Node
+      if (anchor) {
+        ctx.fillStyle = '#272730';
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(anchor.x, anchor.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Draw Resistance Band (Dynamic tension color shift: Crimson -> Glowing Orange at peak)
+      if (band.length >= 2) {
+        ctx.save();
+        const bandColor = t > 0.72 ? '#F97316' : '#EF4444';
+        ctx.strokeStyle = bandColor;
+        ctx.lineWidth = 4.5 - t * 1.1;
+        ctx.shadowColor = bandColor;
+        ctx.shadowBlur = 8 + t * 10;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(band[0].x, band[0].y);
+        for (let i = 1; i < band.length; i++) {
+          ctx.lineTo(band[i].x, band[i].y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Helper to draw anatomical segments
+      const limb = (a, b, w, col) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      };
+
+      // Back limbs (depth layer)
+      limb(j.hip, j.kn2, 8.5, '#475569');
+      limb(j.kn2, j.an2, 7.5, '#475569');
+      limb(j.sh, j.el2, 7.5, '#64748B');
+      limb(j.el2, j.ha2, 6.5, '#64748B');
+
+      // Torso & Neck
+      limb(j.hip, j.sh, 13, '#E2E8F0');
+      limb(j.sh, j.neck, 7, '#E2E8F0');
+
+      // Head + Pro Headband
+      ctx.fillStyle = '#F8FAFC';
+      ctx.beginPath();
+      ctx.arc(j.head.x, j.head.y, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(j.head.x - 8, j.head.y - 3);
+      ctx.lineTo(j.head.x + 8, j.head.y - 3);
+      ctx.stroke();
+
+      // Front limbs (foreground layer)
+      limb(j.hip, j.kn, 9.5, '#F8FAFC');
+      limb(j.kn, j.an, 8, '#CBD5E1');
+      limb(j.sh, j.el, 8, '#F8FAFC');
+      limb(j.el, j.ha, 7, '#E2E8F0');
+
+      // Joint articulation points
+      [j.sh, j.el, j.hip, j.kn].forEach(pt => {
+        ctx.fillStyle = '#09090B';
+        ctx.strokeStyle = '#EF4444';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 6. TAB NAVIGATION & VIEW RENDERERS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      const view = document.getElementById('mainView');
+      if (!view) return;
+      if (state.activeTab === 'plan') renderPlanView(view);
+      else if (state.activeTab === 'exercises') renderExercisesView(view);
+      else if (state.activeTab === 'nutrition') renderNutritionView(view);
+      else if (state.activeTab === 'stats') {
+        renderStatsView(view);
+        requestAnimationFrame(drawCharts);
+      } else if (state.activeTab === 'settings') renderSettingsView(view);
+    }
+
+    // --- TAB 1: WEEKLY SPLIT (REJA) ---
+    function renderPlanView(container) {
+      const todayIdx = new Date().getDay();
+      const selected = WEEKLY_SPLIT.find(d => d.dayIndex === state.selectedDay) || WEEKLY_SPLIT[0];
+      const orderedDays = [1, 2, 3, 4, 5, 6, 0].map(idx => WEEKLY_SPLIT.find(d => d.dayIndex === idx));
+
+      const stripHtml = orderedDays.map(d => {
+        const isSel = d.dayIndex === selected.dayIndex;
+        const isToday = d.dayIndex === todayIdx;
+        return `
+          <button class="day-pill ${isSel ? 'selected' : ''} ${d.isRest ? 'rest' : ''}" onclick="selectDay(${d.dayIndex})">
+            ${isToday ? '<span class="today-dot"></span>' : ''}
+            <span class="d-name">${d.dayName.slice(0, 3)}</span>
+            <span class="d-tag">${d.isRest ? 'DAM' : d.type.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      let contentHtml = '';
+      if (selected.isRest) {
+        contentHtml = `
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:46px; height:46px; border-radius:14px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; font-size:22px;">🔋</div>
+              <div>
+                <span class="tag-pill" style="background:rgba(16,185,129,0.15); color:var(--emerald);">TIKLANISH KUNI</span>
+                <h2 style="font-size:17px; font-weight:900; margin-top:4px;">${selected.title}</h2>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:#CBD5E1;">${selected.subtitle}. Mushak o‘sishi aynan tiklanish vaqtida yuz beradi.</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${selected.tips.map(t => `
+                <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:12px; padding:11px; display:flex; gap:10px; font-size:12px; color:#E2E8F0;">
+                  <span style="color:var(--crimson); font-weight:900;">✓</span>
+                  <span>${t}</span>
+                </div>
+              `).join('')}
+            </div>
+            <button class="btn btn-secondary btn-block" onclick="switchTab('nutrition')">Bugungi oqsil va suv normasini ko‘rish →</button>
+          </div>
+        `;
+      } else {
+        const dayExercises = selected.exerciseIds.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
+        contentHtml = `
+          <div class="card-hero">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="tag-pill" style="background:var(--crimson); color:#FFF;">${selected.type}</span>
+              <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">⏱ ${selected.duration}</span>
+              <span style="font-size:11px; font-family:var(--font-mono); color:var(--amber);">RPE 9</span>
+            </div>
+            <h2 style="font-size:19px; font-weight:900; line-height:1.25;">${selected.title}</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">${selected.subtitle}</p>
+
+            <div class="grid-3" style="margin:14px 0;">
+              <div class="stat-box">
+                <div class="lbl">Mashqlar</div>
+                <div class="val">${dayExercises.length} ta</div>
+              </div>
+              <div class="stat-box">
+                <div class="lbl">Jihoz</div>
+                <div class="val" style="font-size:12px; color:var(--crimson); padding-top:2px;">Rezinka</div>
+              </div>
+              <div class="stat-box">
+                <div class="lbl">Maqsad</div>
+                <div class="val" style="font-size:12px; padding-top:2px;">Muscle Gain</div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" style="padding:14px; font-size:14px; letter-spacing:0.4px;" onclick="startWorkoutPlayer(${selected.dayIndex})">
+              ▶ MASHG‘ULOTNI BOSHLASH
+            </button>
+          </div>
+
+          <div class="section-header">
+            <span class="section-title">Kunlik dastur (${dayExercises.length} mashq)</span>
+            <span style="font-size:11px; font-weight:700; color:var(--crimson);">Animatsiya uchun bosing</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${dayExercises.map((ex, i) => {
+              const pr = getExercisePR(ex.id);
+              return `
+                <div class="ex-row" onclick="openExerciseModal('${ex.id}')">
+                  <div class="ex-num">0${i + 1}</div>
+                  <div class="ex-info">
+                    <div class="ex-cat">${ex.catName} • Tempo ${ex.tempo}</div>
+                    <div class="ex-name">${ex.name}</div>
+                    <div class="ex-meta">
+                      <b style="color:#FFF; font-family:var(--font-mono);">${ex.sets}×${ex.reps}</b> • Dam: ${ex.rest}s
+                      ${pr ? `<span style="color:var(--crimson); font-weight:800;"> • PR: ${pr.bandKg}kg×${pr.reps}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="ex-play-badge">▶</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="section-header">
+          <span class="section-title">Haftalik Avto-Jadval (4 mashq / 3 dam)</span>
+          <span class="tag-pill" style="background:rgba(16,185,129,0.12); color:var(--emerald); font-size:10px;">Avto-takrorlanuvchi</span>
+        </div>
+        <div class="week-strip">${stripHtml}</div>
+        ${contentHtml}
+      `;
+    }
+
+    function selectDay(dayIdx) {
+      state.selectedDay = dayIdx;
+      saveState();
+      renderPlanView(document.getElementById('mainView'));
+    }
+
+    // --- TAB 2: 52 EXERCISES DATABASE ---
+    let filterCategory = 'all';
+    let searchQuery = '';
+
+    function renderExercisesView(container) {
+      const q = searchQuery.trim().toLowerCase();
+      const list = EXERCISES.filter(ex => {
+        const catOk = filterCategory === 'all' || ex.cat === filterCategory;
+        const qOk = !q || ex.name.toLowerCase().includes(q) || ex.catName.toLowerCase().includes(q) || ex.muscles.some(m => m.toLowerCase().includes(q));
+        return catOk && qOk;
+      });
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 style="font-size:17px; font-weight:900;">Mashqlar Bazasi (${EXERCISES.length} ta)</h2>
+            <p style="font-size:11px; color:var(--text-muted);">Har bir mashq uchun alohida 2D biomexanik animatsiya</p>
+          </div>
+          <span class="badge-pro" style="font-family:var(--font-mono);">${list.length} ta</span>
+        </div>
+
+        <input type="text" class="input-field" value="${searchQuery}" oninput="handleExerciseSearch(this.value)" placeholder="Mashq yoki mushak nomini qidiring (Ko‘krak, Squat, Biseps)..." />
+
+        <div class="chips-scroll">
+          ${CATEGORIES.map(c => {
+            const cnt = c.id === 'all' ? EXERCISES.length : EXERCISES.filter(e => e.cat === c.id).length;
+            return `
+              <button class="cat-chip ${filterCategory === c.id ? 'active' : ''}" onclick="setFilterCategory('${c.id}')">
+                <span>${c.icon}</span>
+                <span>${c.name}</span>
+                <span style="font-family:var(--font-mono); font-size:10px; opacity:0.8;">(${cnt})</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${list.length === 0 ? `
+            <div class="card" style="text-align:center; padding:32px 16px;">
+              <p style="font-size:13px; font-weight:700;">Mashq topilmadi</p>
+              <button class="btn btn-primary" style="margin-top:12px;" onclick="setFilterCategory('all'); handleExerciseSearch('');">Barchasini ko‘rsatish</button>
+            </div>
+          ` : list.map(ex => `
+            <div class="ex-row" onclick="openExerciseModal('${ex.id}')">
+              <div class="ex-info">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="ex-cat">${ex.catName}</span>
+                  <span style="font-size:10px; font-family:var(--font-mono); color:var(--text-muted);">• ${ex.sets}×${ex.reps} • Tempo ${ex.tempo}</span>
+                </div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-meta">${ex.muscles.join(' • ')}</div>
+              </div>
+              <div class="ex-play-badge">▶</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setFilterCategory(catId) {
+      filterCategory = catId;
+      renderExercisesView(document.getElementById('mainView'));
+    }
+
+    function handleExerciseSearch(val) {
+      searchQuery = val;
+      renderExercisesView(document.getElementById('mainView'));
+    }
+
+    // --- TAB 3: NUTRITION & HYDRATION ---
+    function renderNutritionView(container) {
+      const p = state.profile;
+      const bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + 5;
+      const tdee = Math.round(bmr * p.multiplier);
+      const targetKcal = tdee + 380;
+      const proteinG = Math.round(p.weight * 2.1);
+      const fatsG = Math.round(p.weight * 0.95);
+      const carbsG = Math.round((targetKcal - (proteinG * 4 + fatsG * 9)) / 4);
+
+      const waterPct = Math.min(100, Math.round((state.nutrition.waterMl / state.nutrition.waterGoal) * 100));
+
+      container.innerHTML = `
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="section-header">
+            <div>
+              <span class="badge-pro">MUSCLE GAIN (+380 KKAL)</span>
+              <h2 style="font-size:16px; font-weight:900; margin-top:4px;">Kaloriya va Oqsil Kalkulyatori</h2>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">${p.weight} kg</span>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label">Vazn (kg)</label>
+              <input type="number" step="0.5" value="${p.weight}" onchange="updateMacroParam('weight', this.value)" class="input-field" style="text-align:center;" />
+            </div>
+            <div>
+              <label class="field-label">Bo‘y (sm)</label>
+              <input type="number" value="${p.height}" onchange="updateMacroParam('height', this.value)" class="input-field" style="text-align:center;" />
+            </div>
+            <div>
+              <label class="field-label">Yosh</label>
+              <input type="number" value="${p.age}" onchange="updateMacroParam('age', this.value)" class="input-field" style="text-align:center;" />
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-box" style="border-color:rgba(239,68,68,0.45);">
+              <div class="lbl">Kaloriya</div>
+              <div class="val" style="color:var(--crimson);">${targetKcal}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Oqsil</div>
+              <div class="val">${proteinG}g</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Uglevod</div>
+              <div class="val">${carbsG}g</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Yog‘lar</div>
+              <div class="val">${fatsG}g</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water Tracker -->
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:14px; font-weight:800;">💧 Kunlik Suv Balansi</h3>
+              <p style="font-size:11px; color:var(--text-muted);">${state.nutrition.waterMl} ml / ${state.nutrition.waterGoal} ml (${waterPct}%)</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary" style="padding:7px 10px; font-size:11px; color:var(--sky);" onclick="addWaterIntake(250)">+250ml</button>
+              <button class="btn btn-primary" style="padding:7px 10px; font-size:11px; background:var(--sky); box-shadow:none; color:#09090B;" onclick="addWaterIntake(500)">+500ml</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${waterPct}%; background:linear-gradient(90deg, #0284C7, #38BDF8);"></div>
+          </div>
+        </div>
+
+        <!-- Weight Logger -->
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Vaznni qayd qilish</div>
+            <div style="font-size:12px; color:#E2E8F0; margin-top:2px;">Joriy vazn: <b style="font-family:var(--font-mono);">${p.weight} kg</b></div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input id="weightLogInput" type="number" step="0.1" value="${p.weight}" class="input-field" style="width:76px; text-align:center; padding:8px;" />
+            <button class="btn btn-primary" style="padding:8px 14px;" onclick="saveBodyWeight()">Saqlash</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Kunlik ovqatlanish jadvali (5 mahal)</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${DAILY_MEALS.map(m => {
+            const done = state.nutrition.doneMeals.includes(m.id);
+            return `
+              <div class="card" onclick="toggleMealCheck('${m.id}')" style="cursor:pointer; border-color:${done ? 'rgba(16,185,129,0.5)' : 'var(--border-subtle)'}; background:${done ? 'rgba(16,185,129,0.06)' : 'var(--bg-carbon)'};">
+                <div class="section-header">
+                  <div>
+                    <span style="font-size:11px; font-family:var(--font-mono); font-weight:800; color:var(--crimson);">${m.time}</span>
+                    <h4 style="font-size:13.5px; font-weight:800; margin-top:2px;">${m.name}</h4>
+                  </div>
+                  <span style="width:24px; height:24px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; background:${done ? 'var(--emerald)' : 'var(--bg-surface)'}; color:${done ? '#09090B' : 'var(--text-dim)'};">
+                    ${done ? '✓' : ''}
+                  </span>
+                </div>
+                <p style="font-size:12px; color:#CBD5E1; margin-top:6px;">${m.desc}</p>
+                <div style="display:flex; gap:12px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border-subtle); font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">
+                  <b style="color:#FFF;">${m.kcal} kkal</b>
+                  <span>Oqsil: <b style="color:var(--emerald);">${m.p}g</b></span>
+                  <span>Ugl: <b>${m.c}g</b></span>
+                  <span>Yog‘: <b>${m.f}g</b></span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function updateMacroParam(key, val) {
+      const n = parseFloat(val);
+      if (!isNaN(n) && n > 0) {
+        state.profile[key] = n;
+        saveState();
+        renderNutritionView(document.getElementById('mainView'));
+      }
+    }
+
+    function addWaterIntake(ml) {
+      state.nutrition.waterMl += ml;
+      saveState();
+      playTone(660, 0.12);
+      showToast('Suv qo‘shildi', `+${ml} ml qayd qilindi. Jami: ${state.nutrition.waterMl} ml`, '💧');
+      renderNutritionView(document.getElementById('mainView'));
+    }
+
+    function saveBodyWeight() {
+      const inp = document.getElementById('weightLogInput');
+      const w = parseFloat(inp.value);
+      if (isNaN(w) || w < 30 || w > 250) {
+        showToast('Xatolik', 'To‘g‘ri vazn qiymatini kiriting.', '⚠️');
+        return;
+      }
+      const today = new Date().toISOString().split('T')[0];
+      state.profile.weight = w;
+      const idx = state.weights.findIndex(x => x.date === today);
+      if (idx >= 0) state.weights[idx].weight = w;
+      else state.weights.push({ date: today, weight: w });
+      saveState();
+      playTone(880, 0.15);
+      showToast('Vazn saqlandi', `Yangi vazn: ${w} kg grafikga qo‘shildi.`, '⚖️');
+      renderNutritionView(document.getElementById('mainView'));
+    }
+
+    function toggleMealCheck(id) {
+      const idx = state.nutrition.doneMeals.indexOf(id);
+      if (idx >= 0) state.nutrition.doneMeals.splice(idx, 1);
+      else {
+        state.nutrition.doneMeals.push(id);
+        playTone(740, 0.1);
+      }
+      saveState();
+      renderNutritionView(document.getElementById('mainView'));
+    }
+
+    // --- TAB 4: STATISTICS & PROGRESSIVE OVERLOAD ---
+    function renderStatsView(container) {
+      const workoutDays = new Set(state.logs.map(l => l.date)).size;
+      const totalSets = state.logs.reduce((s, l) => s + l.sets, 0);
+      const totalTons = (state.logs.reduce((s, l) => s + (l.vol || l.sets * l.reps * l.bandKg), 0) / 1000).toFixed(1);
+
+      const prByEx = {};
+      state.logs.forEach(l => {
+        const score = l.bandKg * l.reps;
+        if (!prByEx[l.exId] || score > prByEx[l.exId].score) {
+          prByEx[l.exId] = Object.assign({}, l, { score });
+        }
+      });
+      const prList = Object.values(prByEx).sort((a, b) => b.score - a.score).slice(0, 6);
+
+      container.innerHTML = `
+        <div class="section-header">
+          <h2 style="font-size:17px; font-weight:900;">Statistika & Rivojlanish</h2>
+          <span class="badge-pro">PROGRESSIVE OVERLOAD</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="lbl">Mashq kunlari</div>
+            <div class="val">${workoutDays}</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Jami Setlar</div>
+            <div class="val" style="color:var(--crimson);">${totalSets}</div>
+          </div>
+          <div class="stat-box">
+            <div class="lbl">Umumiy Yuk</div>
+            <div class="val">${totalTons}t</div>
+          </div>
+        </div>
+
+        <!-- Weight Progression Line Chart -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <span class="section-title">Vazn o‘sish grafigi (kg)</span>
+            <span style="font-family:var(--font-mono); font-size:12px; font-weight:900; color:var(--crimson);">${state.profile.weight} kg</span>
+          </div>
+          <div style="width:100%; height:160px;">
+            <canvas id="weightChart" style="width:100%; height:100%; display:block;"></canvas>
+          </div>
+        </div>
+
+        <!-- Muscle Group Workload Bar Chart -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:8px;">
+            <span class="section-title">Mushak guruhlari bo‘yicha rivojlanish</span>
+            <span style="font-size:10px; color:var(--text-muted);">Setlar</span>
+          </div>
+          <div style="width:100%; height:170px;">
+            <canvas id="muscleChart" style="width:100%; height:100%; display:block;"></canvas>
+          </div>
+        </div>
+
+        <!-- Personal Records -->
+        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--amber);">🏆 Shaxsiy Rekordlar (PR)</span>
+            <span style="font-size:10px; color:var(--text-muted);">Qarshilik × Takror</span>
+          </div>
+          ${prList.map(pr => `
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:12px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="min-width:0;">
+                <div style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pr.exName}</div>
+                <div style="font-size:10px; color:var(--text-muted);">${pr.date}</div>
+              </div>
+              <span class="badge-pro" style="font-family:var(--font-mono); flex-shrink:0;">${pr.bandKg}kg × ${pr.reps}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Workout History -->
+        <div class="section-header">
+          <span class="section-title">Mashqlar tarixi</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${state.logs.slice().reverse().slice(0, 10).map(l => `
+            <div class="card" style="padding:11px 13px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0;">
+                <div style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${l.exName}</div>
+                <div style="font-size:10.5px; color:var(--text-muted);">${l.date} • ${l.sets} set × ${l.reps} takror</div>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:12px; font-weight:800; flex-shrink:0;">${l.bandKg} kg</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function drawCharts() {
+      // Weight Line Chart
+      const wc = document.getElementById('weightChart');
+      if (wc) {
+        const r = wc.getBoundingClientRect();
+        const W = r.width || 340, H = r.height || 160;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        wc.width = W * dpr; wc.height = H * dpr;
+        const ctx = wc.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const pts = state.weights.slice(-8);
+        if (pts.length > 0) {
+          const vals = pts.map(p => p.weight);
+          const minV = Math.min(...vals) - 1;
+          const maxV = Math.max(...vals) + 1;
+          const pL = 34, pR = 14, pT = 14, pB = 22;
+          const pw = W - pL - pR, ph = H - pT - pB;
+
+          ctx.strokeStyle = '#272730';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pL, pT); ctx.lineTo(pL, H - pB); ctx.lineTo(W - pR, H - pB);
+          ctx.stroke();
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '10px monospace';
+          ctx.fillText(maxV.toFixed(1), 2, pT + 6);
+          ctx.fillText(minV.toFixed(1), 2, H - pB);
+
+          const coords = pts.map((p, i) => ({
+            x: pL + (pts.length === 1 ? pw / 2 : (i / (pts.length - 1)) * pw),
+            y: pT + (1 - (p.weight - minV) / (maxV - minV)) * ph,
+            lbl: p.date.slice(5)
+          }));
+
+          const grad = ctx.createLinearGradient(0, pT, 0, H - pB);
+          grad.addColorStop(0, 'rgba(239, 68, 68, 0.35)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0.0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(coords[0].x, H - pB);
+          coords.forEach(c => ctx.lineTo(c.x, c.y));
+          ctx.lineTo(coords[coords.length - 1].x, H - pB);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+          ctx.stroke();
+
+          coords.forEach(c => {
+            ctx.fillStyle = '#F8FAFC';
+            ctx.beginPath(); ctx.arc(c.x, c.y, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#94A3B8';
+            ctx.fillText(c.lbl, c.x - 14, H - 6);
+          });
+        }
+      }
+
+      // Muscle Workload Bar Chart
+      const mc = document.getElementById('muscleChart');
+      if (mc) {
+        const r = mc.getBoundingClientRect();
+        const W = r.width || 340, H = r.height || 170;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        mc.width = W * dpr; mc.height = H * dpr;
+        const ctx = mc.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const cats = CATEGORIES.filter(c => c.id !== 'all');
+        const data = cats.map(c => {
+          const s = state.logs.filter(l => l.cat === c.id).reduce((acc, l) => acc + l.sets, 0);
+          return { lbl: c.name.slice(0, 4), val: Math.max(2, s), active: s > 0 };
+        });
+        const maxVal = Math.max(...data.map(d => d.val), 12);
+        const bw = (W - 20) / data.length - 5;
+
+        data.forEach((d, i) => {
+          const x = 12 + i * (bw + 5);
+          const bh = (d.val / maxVal) * (H - 38);
+          const y = H - 22 - bh;
+          ctx.fillStyle = d.active ? '#EF4444' : '#272730';
+          ctx.fillRect(x, y, bw, bh);
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '9px sans-serif';
+          ctx.fillText(d.lbl, x, H - 7);
+        });
+      }
+    }
+
+    // --- TAB 5: NOTIFICATIONS & ANDROID APK BUILD ---
+    function renderSettingsView(container) {
+      const n = state.notifications;
+      container.innerHTML = `
+        <h2 style="font-size:17px; font-weight:900;">Eslatmalar va Android APK</h2>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="section-header">
+            <div>
+              <h3 style="font-size:14px; font-weight:800;">🔔 Avtomatik Bildirishnomalar</h3>
+              <p style="font-size:11px; color:var(--text-muted);">Mashq va dam olish kunlari eslatmasi</p>
+            </div>
+            <button class="btn ${n.enabled ? 'btn-primary' : 'btn-secondary'}" style="padding:7px 12px; font-size:11px;" onclick="toggleNotifSystem()">
+              ${n.enabled ? 'YOQILGAN' : 'O‘CHIQ'}
+            </button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Mashq kunlari vaqti</label>
+              <input type="time" value="${n.workoutTime}" onchange="setNotifTime('workoutTime', this.value)" class="input-field" />
+            </div>
+            <div>
+              <label class="field-label">Dam kunlari vaqti</label>
+              <input type="time" value="${n.restTime}" onchange="setNotifTime('restTime', this.value)" class="input-field" />
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-block" onclick="sendTestNotification()">📲 Test bildirishnoma yuborish</button>
+        </div>
+
+        <!-- ANDROID APK EXPORT BUNDLE -->
+        <div class="card" style="border-color:rgba(239,68,68,0.4); display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:40px; height:40px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); display:flex; align-items:center; justify-content:center; font-size:20px;">🤖</div>
+            <div>
+              <span class="tag-pill" style="background:rgba(16,185,129,0.15); color:var(--emerald); font-size:10px;">ANDROID APK + CAPACITOR</span>
+              <h3 style="font-size:15px; font-weight:900; margin-top:2px;">APK Yig‘ish Fayllari va Qo‘llanma</h3>
+            </div>
+          </div>
+
+          <p style="font-size:12px; color:#CBD5E1;">
+            Ushbu ilova 100% oflayn ishlaydi. Quyidagi tugmalar orqali tayyor Android loyiha fayllarini yuklab olib, bir nechta buyruq bilan <b>.apk</b> yaratishingiz mumkin:
+          </p>
+
+          <div class="grid-2">
+            <button class="btn btn-primary" style="font-size:11.5px; padding:11px 8px;" onclick="downloadApkConfigs()">⬇ APK Config Fayllar</button>
+            <button class="btn btn-secondary" style="font-size:11.5px; padding:11px 8px;" onclick="downloadSourceHtml()">⬇ To‘liq index.html</button>
+          </div>
+
+          <div>
+            <div class="section-header" style="margin-bottom:6px;">
+              <span class="section-title">Terminal buyruqlari (.APK yaratish)</span>
+              <button style="background:none; border:none; color:var(--crimson); font-size:11px; font-weight:800; cursor:pointer;" onclick="copyBuildCmds()">Nusxa olish</button>
+            </div>
+            <pre id="buildCmdPre" class="code-pre">npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
+npx cap init "ELITE BAND FITNESS" "uz.eliteband.fitness" --web-dir=www
+mkdir www && cp index.html www/index.html
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+# Tayyor APK: android/app/build/outputs/apk/debug/app-debug.apk</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleNotifSystem() {
+      state.notifications.enabled = !state.notifications.enabled;
+      if (state.notifications.enabled && 'Notification' in window && Notification.permission !== 'granted') {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+      saveState();
+      renderSettingsView(document.getElementById('mainView'));
+    }
+
+    function setNotifTime(key, val) {
+      state.notifications[key] = val;
+      saveState();
+      showToast('Vaqt saqlandi', `Eslatma vaqti ${val} ga sozlandi.`, '⏰');
+    }
+
+    function sendTestNotification() {
+      const todayPlan = WEEKLY_SPLIT.find(d => d.dayIndex === new Date().getDay());
+      const title = 'ELITE BAND FITNESS 🔥';
+      const body = todayPlan.isRest
+        ? 'Bugun Tiklanish kuni! Oqsil va 3L suv normasini unutmang.'
+        : `Bugun ${todayPlan.title}! Rezinkalarni tayyorlang!`;
+      playTone(880, 0.2);
+      showToast(title, body, '🔔');
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (e) {}
+      }
+    }
+
+    setInterval(() => {
+      if (!state.notifications.enabled) return;
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+      if (state.notifications.lastAlertMinute === hhmm) return;
+      const todayPlan = WEEKLY_SPLIT.find(d => d.dayIndex === now.getDay());
+      const target = todayPlan.isRest ? state.notifications.restTime : state.notifications.workoutTime;
+      if (hhmm === target) {
+        state.notifications.lastAlertMinute = hhmm;
+        saveState();
+        sendTestNotification();
+      }
+    }, 20000);
+
+    function copyBuildCmds() {
+      const text = document.getElementById('buildCmdPre').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Nusxa olindi', 'Terminal buyruqlari buferga nusxalandi.', '📋');
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSourceHtml() {
+      downloadFile('index.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      showToast('Yuklab olindi', 'www/index.html fayli tayyor!', '⬇️');
+    }
+
+    function downloadApkConfigs() {
+      const cfg = `=== FILE 1: package.json ===
+{
+  "name": "elite-band-fitness",
+  "version": "1.0.0",
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
+
+=== FILE 2: capacitor.config.json ===
+{
+  "appId": "uz.eliteband.fitness",
+  "appName": "ELITE BAND FITNESS",
+  "webDir": "www",
+  "android": { "backgroundColor": "#09090B" },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#EF4444"
+    }
+  }
+}
+
+=== FILE 3: AndroidManifest.xml Permissions ===
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+<uses-permission android:name="android.permission.VIBRATE" />
+`;
+      downloadFile('ELITE_BAND_APK_CONFIGS.txt', cfg);
+      showToast('Yuklab olindi', 'package.json, capacitor.config.json va AndroidManifest saqlandi.', '🤖');
+    }
+
+    // =========================================================================
+    // 7. EXERCISE DETAIL MODAL & PROGRESSIVE OVERLOAD LOGGER
+    // =========================================================================
+    let modalEx = null;
+    let modalRestSec = 75;
+    let modalRestTimer = null;
+    let modalRestRunning = false;
+
+    function getExercisePR(exId) {
+      const list = state.logs.filter(l => l.exId === exId);
+      if (list.length === 0) return null;
+      return list.reduce((best, cur) => (cur.bandKg * cur.reps > best.bandKg * best.reps ? cur : best), list[0]);
+    }
+
+    function openExerciseModal(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      modalEx = ex;
+
+      document.getElementById('mCatBadge').textContent = ex.catName.toUpperCase();
+      document.getElementById('mTitle').textContent = ex.name;
+      document.getElementById('mSets').textContent = ex.sets;
+      document.getElementById('mReps').textContent = ex.reps;
+      document.getElementById('mTempo').textContent = ex.tempo;
+      document.getElementById('mRest').textContent = ex.rest + 's';
+
+      const pr = getExercisePR(ex.id);
+      document.getElementById('mLastPrBadge').textContent = pr ? `PR: ${pr.bandKg}kg × ${pr.reps}` : 'PR: Yangi';
+      document.getElementById('mLogSets').value = ex.sets;
+      document.getElementById('mLogReps').value = parseInt(ex.reps) || 12;
+      if (pr) document.getElementById('mLogBand').value = String(pr.bandKg);
+
+      document.getElementById('mMusclesWrap').innerHTML = ex.muscles.map((m, i) => `
+        <span class="tag-pill" style="background:${i === 0 ? 'var(--crimson)' : 'var(--bg-surface)'}; color:${i === 0 ? '#FFF' : '#CBD5E1'}; border:1px solid ${i === 0 ? 'var(--crimson)' : 'var(--border-subtle)'};">
+          ${i === 0 ? '🎯 ' : ''}${m}
+        </span>
+      `).join('');
+
+      document.getElementById('mTechniqueList').innerHTML = ex.technique.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('mEasyVar').textContent = ex.easy;
+      document.getElementById('mHardVar').textContent = ex.hard;
+      document.getElementById('mSafetyTip').textContent = ex.safety;
+
+      stopModalRest();
+      modalRestSec = ex.rest;
+      renderModalRestClock();
+
+      document.getElementById('exerciseModal').classList.add('open');
+      startAnim(ex, 'exCanvas');
+    }
+
+    function closeExerciseModal() {
+      stopModalRest();
+      stopAnim();
+      document.getElementById('exerciseModal').classList.remove('open');
+      if (document.getElementById('workoutPlayerModal').classList.contains('open') && wpState.exercises[wpState.idx]) {
+        startAnim(wpState.exercises[wpState.idx], 'wpCanvas');
+      }
+    }
+
+    function renderModalRestClock() {
+      const m = String(Math.floor(modalRestSec / 60)).padStart(2, '0');
+      const s = String(modalRestSec % 60).padStart(2, '0');
+      document.getElementById('mTimerClock').textContent = `${m}:${s}`;
+    }
+
+    function adjustModalRest(delta) {
+      modalRestSec = Math.max(5, modalRestSec + delta);
+      renderModalRestClock();
+    }
+
+    function toggleModalRest() {
+      if (modalRestRunning) {
+        stopModalRest();
+      } else {
+        modalRestRunning = true;
+        document.getElementById('mTimerStartBtn').textContent = 'Pauza';
+        modalRestTimer = setInterval(() => {
+          modalRestSec--;
+          renderModalRestClock();
+          if (modalRestSec <= 0) {
+            stopModalRest();
+            playTone(980, 0.3);
+            showToast('Dam olish tugadi!', 'Keyingi setni boshlashga tayyormisiz?', '⏱');
+            modalRestSec = modalEx ? modalEx.rest : 60;
+            renderModalRestClock();
+          }
+        }, 1000);
+      }
+    }
+
+    function stopModalRest() {
+      modalRestRunning = false;
+      clearInterval(modalRestTimer);
+      const btn = document.getElementById('mTimerStartBtn');
+      if (btn) btn.textContent = 'Boshlash';
+    }
+
+    function logSetRecord(ex, sets, reps, bandKg) {
+      const prev = getExercisePR(ex.id);
+      const score = bandKg * reps;
+      const isPR = !prev || score > (prev.bandKg * prev.reps);
+      const today = new Date().toISOString().split('T')[0];
+
+      state.logs.push({
+        id: Date.now(),
+        date: today,
+        exId: ex.id,
+        exName: ex.name,
+        cat: ex.cat,
+        sets,
+        reps,
+        bandKg,
+        vol: sets * reps * bandKg
+      });
+
+      if (state.lastWorkoutDate !== today) {
+        state.streak += 1;
+        state.lastWorkoutDate = today;
+      }
+
+      saveState();
+      playTone(isPR ? 1046 : 784, 0.22);
+
+      if (isPR) {
+        showToast('🏆 YANGI SHAXSIY REKORD (PR)!', `${ex.name}: ${bandKg}kg × ${reps} takror!`, '🔥');
+      } else {
+        showToast('Natija saqlandi', `${ex.name}: ${sets} set × ${reps} (${bandKg}kg)`, '✓');
+      }
+    }
+
+    function saveModalExerciseLog() {
+      if (!modalEx) return;
+      const bandKg = parseInt(document.getElementById('mLogBand').value) || 25;
+      const sets = parseInt(document.getElementById('mLogSets').value) || 4;
+      const reps = parseInt(document.getElementById('mLogReps').value) || 12;
+      logSetRecord(modalEx, sets, reps, bandKg);
+      const pr = getExercisePR(modalEx.id);
+      if (pr) document.getElementById('mLastPrBadge').textContent = `PR: ${pr.bandKg}kg × ${pr.reps}`;
+    }
+
+    // =========================================================================
+    // 8. ACTIVE GUIDED WORKOUT PLAYER
+    // =========================================================================
+    const wpState = {
+      plan: null,
+      exercises: [],
+      idx: 0,
+      loggedSets: [],
+      elapsed: 0,
+      clockTimer: null,
+      restSec: 0,
+      restTimer: null
+    };
+
+    function startWorkoutPlayer(dayIndex) {
+      const plan = WEEKLY_SPLIT.find(d => d.dayIndex === dayIndex);
+      if (!plan || plan.isRest) return;
+
+      wpState.plan = plan;
+      wpState.exercises = plan.exerciseIds.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
+      wpState.idx = 0;
+      wpState.loggedSets = [];
+      wpState.elapsed = 0;
+
+      clearInterval(wpState.clockTimer);
+      wpState.clockTimer = setInterval(() => {
+        wpState.elapsed++;
+        const m = String(Math.floor(wpState.elapsed / 60)).padStart(2, '0');
+        const s = String(wpState.elapsed % 60).padStart(2, '0');
+        document.getElementById('wpClock').textContent = `${m}:${s}`;
+      }, 1000);
+
+      document.getElementById('workoutPlayerModal').classList.add('open');
+      renderWpExercise();
+    }
+
+    function renderWpExercise() {
+      const ex = wpState.exercises[wpState.idx];
+      if (!ex) return;
+
+      document.getElementById('wpDayTag').textContent = `${wpState.plan.dayName.toUpperCase()} — ${wpState.plan.type}`;
+      document.getElementById('wpStepText').textContent = `Mashq ${wpState.idx + 1} / ${wpState.exercises.length}`;
+      document.getElementById('wpExTitle').textContent = ex.name;
+      document.getElementById('wpExMuscles').textContent = `${ex.muscles.join(' • ')} • Tempo ${ex.tempo}`;
+      document.getElementById('wpTargetBadge').textContent = `${ex.sets} set × ${ex.reps}`;
+
+      const pr = getExercisePR(ex.id);
+      const tipEl = document.getElementById('wpOverloadTip');
+      if (pr) {
+        tipEl.textContent = `📈 Oldingi rekord: ${pr.bandKg}kg × ${pr.reps} takror. Bugun ${pr.reps + 1}-${pr.reps + 2} takror yoki og‘irroq rezinka bilan PR yangilang!`;
+        document.getElementById('wpBandSelect').value = String(pr.bandKg);
+        document.getElementById('wpRepsInput').value = pr.reps + 1;
+      } else {
+        tipEl.textContent = `📈 Yangi mashq! Toza texnika va ${ex.tempo} tempoda ${ex.reps} takror bajarib boshlang‘ich rekord o‘rnating.`;
+        document.getElementById('wpRepsInput').value = parseInt(ex.reps) || 12;
+      }
+
+      renderWpSetsUI();
+      skipWpRest();
+
+      document.getElementById('wpNextBtn').textContent =
+        wpState.idx === wpState.exercises.length - 1 ? '🏁 Mashg‘ulotni yakunlash' : 'Keyingi mashq →';
+
+      startAnim(ex, 'wpCanvas');
+    }
+
+    function stepWpReps(delta) {
+      const inp = document.getElementById('wpRepsInput');
+      inp.value = Math.max(1, (parseInt(inp.value) || 10) + delta);
+    }
+
+    function logWpSet() {
+      const ex = wpState.exercises[wpState.idx];
+      const bandKg = parseInt(document.getElementById('wpBandSelect').value) || 25;
+      const reps = parseInt(document.getElementById('wpRepsInput').value) || 12;
+
+      wpState.loggedSets.push({ bandKg, reps });
+      renderWpSetsUI();
+      logSetRecord(ex, 1, reps, bandKg);
+      startWpRest(ex.rest);
+    }
+
+    function renderWpSetsUI() {
+      const ex = wpState.exercises[wpState.idx];
+      document.getElementById('wpSetCounter').textContent = `${wpState.loggedSets.length} / ${ex.sets} set`;
+      document.getElementById('wpLoggedPills').innerHTML = wpState.loggedSets.map((s, i) => `
+        <span class="tag-pill" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); color:var(--emerald); font-family:var(--font-mono);">
+          Set ${i + 1}: ${s.bandKg}kg × ${s.reps}
+        </span>
+      `).join('');
+    }
+
+    function startWpRest(sec) {
+      clearInterval(wpState.restTimer);
+      wpState.restSec = sec;
+      document.getElementById('wpRestBanner').style.display = 'flex';
+      renderWpRestClock();
+      wpState.restTimer = setInterval(() => {
+        wpState.restSec--;
+        renderWpRestClock();
+        if (wpState.restSec <= 0) {
+          skipWpRest();
+          playTone(980, 0.3);
+          showToast('Dam olish tugadi!', 'Navbatdagi setni boshlang!', '🔥');
+        }
+      }, 1000);
+    }
+
+    function renderWpRestClock() {
+      const m = String(Math.floor(wpState.restSec / 60)).padStart(2, '0');
+      const s = String(wpState.restSec % 60).padStart(2, '0');
+      document.getElementById('wpRestClock').textContent = `${m}:${s}`;
+    }
+
+    function adjustWpRest(d) {
+      wpState.restSec = Math.max(5, wpState.restSec + d);
+      renderWpRestClock();
+    }
+
+    function skipWpRest() {
+      clearInterval(wpState.restTimer);
+      document.getElementById('wpRestBanner').style.display = 'none';
+    }
+
+    function prevWpExercise() {
+      if (wpState.idx > 0) {
+        wpState.idx--;
+        wpState.loggedSets = [];
+        renderWpExercise();
+      }
+    }
+
+    function nextWpExercise() {
+      if (wpState.idx < wpState.exercises.length - 1) {
+        wpState.idx++;
+        wpState.loggedSets = [];
+        renderWpExercise();
+      } else {
+        closeWorkoutPlayer();
+        playTone(1046, 0.35);
+        showToast('TABRIKLAYMIZ! 🏆', 'Bugungi mashg‘ulot yakunlandi va barcha natijalar saqlandi!', '🎉');
+        switchTab('stats');
+      }
+    }
+
+    function openCurrentWpDetails() {
+      const ex = wpState.exercises[wpState.idx];
+      if (ex) openExerciseModal(ex.id);
+    }
+
+    function closeWorkoutPlayer() {
+      clearInterval(wpState.clockTimer);
+      skipWpRest();
+      stopAnim();
+      document.getElementById('workoutPlayerModal').classList.remove('open');
+      renderActiveView();
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP APPLICATION IMMEDIATELY ON DOM READY
+    // =========================================================================
+    function initApp() {
+      const streakEl = document.getElementById('hdrStreak');
+      if (streakEl) streakEl.textContent = state.streak;
+      switchTab(state.activeTab || 'plan');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
